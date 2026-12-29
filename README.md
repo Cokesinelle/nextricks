@@ -96,7 +96,7 @@ Les règles, valables pour tout le monde, sans exception :
 - Pas de push forcé sur `main`, et on ne supprime pas `main`.
 - Aucune donnée privée dans les fichiers ni dans les commits : e-mail, mot de passe, chemin de PC, identifiant de compte.
 
-Le dépôt est privé et gratuit, donc GitHub ne bloque pas les erreurs : c'est à chacun de respecter ces règles.
+GitHub applique les trois premières règles tout seul. La dernière dépend de chacun : le dépôt est public, tout ce qui est envoyé est visible.
 
 Les étapes :
 
