@@ -1,0 +1,32 @@
+/* Lecteur 3D des figures */
+demo-trick{display:block;position:relative;height:200px;margin-bottom:10px;border-radius:4px;overflow:hidden}
+demo-trick canvas{display:block;width:100%;height:calc(100% - 42px);border-radius:4px;color:color-mix(in oklab,var(--logo-vif) 32%,var(--purple));background:color-mix(in srgb,var(--purple) 7%,#fff);cursor:grab;touch-action:pan-y}
+demo-trick canvas:active{cursor:grabbing}
+demo-trick canvas:focus-visible{outline:2px solid var(--logo-vif);outline-offset:-2px}
+.d3-barre{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:6px;height:38px;padding:0 4px}
+.d3-barre button{flex:none;display:grid;place-items:center;min-width:38px;height:36px;padding:0 6px;border:0;border-radius:8px;background:color-mix(in srgb,var(--text) 9%,transparent);color:var(--text);font:700 13px/1 inherit;font-family:inherit;cursor:pointer}
+.d3-barre button:hover{background:color-mix(in srgb,var(--purple) 40%,transparent)}
+.d3-barre svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.d3-barre input[type=range]{flex:1;min-width:0;width:auto;height:36px;margin:0;padding:0;border:0;background:none;accent-color:var(--purple)}
+/* sens de vrille : sur la vignette, posé sur l'image juste au-dessus des commandes (la barre est pleine) ; en grand, dans la barre */
+.d3-vrille{position:absolute;right:6px;bottom:48px;display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px 0 10px;border:1px solid color-mix(in srgb,var(--purple) 55%,transparent);border-radius:99px;background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--text);font-family:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.d3-vrille:hover{background:color-mix(in srgb,var(--purple) 16%,var(--bg))}}
+.d3-vrille:active{scale:.94}
+.d3-vrille[aria-pressed=true]{background:color-mix(in srgb,var(--purple) 28%,var(--bg));border-color:var(--purple);box-shadow:0 0 0 1px var(--purple)}
+.d3-vrille:focus-visible{outline:2px solid var(--logo-vif);outline-offset:1px}
+.d3-vrille svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:scale .35s ease}
+.d3-vrille[data-retourne] svg{scale:-1 1}
+/* fiche étroite sur PC : bouton plus ramassé, pour cacher le moins possible le bonhomme */
+@media(min-width:621px){.fiche .d3-vrille{right:2px;bottom:44px;height:40px;gap:4px;padding:0 8px 0 7px}}
+@media(max-width:620px){.fiche .d3-vrille{right:4px;bottom:50px;gap:5px;padding:0 10px 0 9px}}
+demo-trick[grand] .d3-barre .d3-vrille{position:static;display:flex;height:44px;border:1px solid color-mix(in srgb,var(--purple) 55%,transparent);border-radius:99px;padding:0 10px 0 9px}
+demo-trick[grand] .d3-barre .d3-vrille[aria-pressed=true]{background:color-mix(in srgb,var(--purple) 28%,var(--bg));border-color:var(--purple)}
+/* au doigt, le survol reste collé après l'appui : il ferait croire que le miroir est encore actif */
+@media(hover:none){demo-trick[grand] .d3-barre .d3-vrille[aria-pressed=false]{background:color-mix(in srgb,var(--text) 9%,transparent)}}
+.modal demo-trick[grand] .d3-barre{height:46px}
+.modal demo-trick[grand] canvas{height:calc(100% - 50px)}
+@media(prefers-reduced-motion:reduce){.d3-vrille svg{transition:none}}
+.d3-note{position:absolute;top:6px;left:8px;padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--text);font-size:11px;pointer-events:none}
+demo-trick[grand]{height:min(62vh,560px);margin:12px 0}
+demo-trick[grand] canvas{touch-action:none}
+.fiche>.close{background:color-mix(in srgb,var(--bg) 88%,transparent)!important;color:var(--text)!important}

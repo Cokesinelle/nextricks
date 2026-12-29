@@ -1,0 +1,6 @@
+/* Restes de mise en page des anciennes illustrations (personnages retirés). */
+/* emplacements */
+.t-niveau>*{position:relative}
+.eventcover{overflow:hidden}
+.hero.compact>div{position:static}
+.hero.compact>div>*{position:relative}

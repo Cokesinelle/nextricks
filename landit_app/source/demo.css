@@ -1,0 +1,22 @@
+/* visite guidée de LandIt_Demo.exe */
+#guide{position:fixed;left:84px;bottom:24px;z-index:95;width:360px;padding:14px 16px 16px;border:1px solid var(--purple);border-radius:14px;background:var(--panel);color:var(--text);box-shadow:0 18px 50px #000a;font-family:Outfit,Inter,sans-serif}
+#guide.replie{width:auto;padding:0}
+#guide b{display:block;margin-top:4px;font-size:20px;font-weight:700;line-height:1.2}
+#guide p{margin:5px 0 13px;font-size:15px;line-height:1.4;color:var(--muted)}
+#guide button{min-height:44px;padding:0 16px;border:1px solid color-mix(in srgb,var(--text) 22%,transparent);border-radius:11px;background:none;color:inherit;font:600 15px Outfit,Inter,sans-serif}
+#guide.replie button{border:0}
+#guide button:disabled{opacity:.4}
+#guide .plein{flex:1;border:0;background:var(--t-cta);color:#fff;font-weight:700}
+.g-haut,.g-bas{display:flex;align-items:center;gap:9px}
+.g-haut{justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted)}
+#guide .g-haut button{min-height:32px;padding:0 4px;border:0;font-size:13px}
+@media(max-width:620px){
+  #guide{left:10px;right:10px;top:74px;bottom:auto;width:auto;padding:9px 13px 11px}
+  #guide.replie{right:auto}
+  #guide b{margin:0;font-size:17px}
+  #guide p{margin:2px 0 9px;font-size:14px}
+  .demo .wrap{margin-top:calc(var(--guide-h,0px) + 10px)}
+  .demo #ouverture{padding-top:calc(var(--guide-h,0px) + 90px)}
+}
+/* le guide occupe déjà le bas de l’écran */
+.demo .btn.t-large{position:static}

@@ -1,0 +1,491 @@
+/* Barres de défilement et listes natives sombres, sauf en thème clair (plus bas). */
+html{color-scheme:dark}
+/* Bibliothèque & Atelier : thèmes de l'appli + animations. « violet » = rendu d'origine. */
+
+/* ---------- thèmes : biblio.js recopie les variables de base du parent, le reste en dérive ---------- */
+html[data-theme]:not([data-theme="violet"]){
+  --violet-3:color-mix(in srgb,var(--violet) 65%,var(--text));
+  --violet-soft:color-mix(in srgb,var(--violet) 14%,transparent);
+  --violet-line:color-mix(in srgb,var(--violet) 40%,transparent);
+  --violet-glow:color-mix(in srgb,var(--violet) 35%,transparent);
+  --bg-2:color-mix(in srgb,var(--surface) 55%,var(--bg));
+  --line-2:color-mix(in srgb,var(--text) 18%,transparent);
+  --faint:var(--muted);
+  --silver-2:color-mix(in srgb,var(--silver) 70%,var(--muted));
+  --ok-soft:color-mix(in srgb,var(--ok) 13%,transparent);
+  --warn-soft:color-mix(in srgb,var(--warn) 13%,transparent);
+  --danger-soft:color-mix(in srgb,var(--danger) 13%,transparent);
+  --glow:0 0 0 1px var(--violet-line),0 8px 28px -6px var(--violet-glow);
+  --glow-soft:0 0 0 4px var(--violet-soft);
+}
+html[data-theme="clair"]{color-scheme:light;--shadow:0 10px 30px rgba(30,20,50,.18)}
+html[data-theme]:not([data-theme="violet"]){
+  .screen::before,.app::before{background:radial-gradient(90% 100% at 85% -10%,var(--violet-soft),transparent 70%)}
+  .btn-primary:not([disabled]){background:linear-gradient(180deg,color-mix(in srgb,var(--violet) 88%,var(--hi,#000)),var(--violet));color:var(--on-violet)}
+  .btn-primary:not([disabled]):active{background:var(--violet-2)}
+  .avatar.lg,.tab .badge{color:var(--on-violet)}
+  .card.hero{background:linear-gradient(160deg,color-mix(in srgb,var(--violet) 18%,var(--surface)) 0%,var(--surface) 62%)}
+  .chip.on,.node.done .dot,.pre.done .st,.podium .p1 .step,.days button.on,.days button.on b{color:var(--on-silver)}
+  .node.ready .dot{color:var(--text)}
+  .tree .edge.done{stroke:color-mix(in srgb,var(--silver) 55%,transparent)}
+  .progress,.steps4 i:not(.on),.scale7 i{background-color:color-mix(in srgb,var(--text) 10%,transparent)}
+  .scale7 .on i{background:linear-gradient(90deg,var(--violet),var(--violet-3))}
+  .sticky-cta{background:linear-gradient(180deg,transparent,var(--bg) 28%,var(--bg))}
+  .viewfinder .hint{color:#cfc9dd}
+  .role-sel{opacity:1;color:var(--muted)}
+  .brand svg [stroke="#a78bfa"]{stroke:var(--violet-3)}
+  .brand svg [stroke="#e6e3ee"]{stroke:var(--silver)}
+}
+
+/* ---------- animations ---------- */
+:root{--bx-elan:cubic-bezier(.2,.9,.3,1.25)}
+.toast{transition:opacity .2s,translate .3s var(--bx-elan),display .3s allow-discrete}
+.toast[hidden]{display:none;opacity:0;translate:0 -12px}
+@starting-style{.toast:not([hidden]){opacity:0;translate:0 -12px}}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.chip,.iconbtn,.tab,.opt,.at-tile,.fav-pill,.fin,.row.tap,.card.tap,.node,.seg button,.days button,.match button,.at-check,.scan-btn{
+    transition:translate .18s var(--bx-elan),scale .18s var(--bx-elan),background-color .16s,border-color .16s,color .16s,box-shadow .2s}
+  :focus-visible{transition:outline-offset .18s var(--bx-elan)}
+  :focus:not(:focus-visible){outline-offset:6px}
+  .row .chev,.tab .ico{transition:translate .2s var(--bx-elan),scale .2s var(--bx-elan)}
+  .tab.on .ico{scale:1.12}
+  @media (hover:hover){
+    .btn:not([disabled]):hover,.iconbtn:hover,.opt:hover,.at-tile:hover,.card.tap:hover,.fav-pill:hover,.fin:hover,.scan-btn:hover{translate:0 -2px}
+    .node:hover{translate:0 -3px}
+    .row.tap:hover .chev{translate:4px 0}
+  }
+  .btn:not([disabled]):active,.chip:active,.iconbtn:active,.tab:active,.opt:active,.at-tile:active,.fav-pill:active,.fin:active,.node:active,.seg button:active,.days button:active,.match button:active,.at-check:active,.scan-btn:active{scale:.96;transition-duration:.12s}
+  .sheet-bg{animation:bx-fade .2s backwards}
+  .sheet{animation:bx-up .34s var(--bx-elan) backwards}
+  .sheet-bg.bx-swap,.bx-swap .sheet{animation:none}
+}
+@keyframes bx-fade{from{opacity:0}}
+@keyframes bx-up{from{opacity:0;translate:0 28px;scale:.97}}
+
+/* ---------- défilement : une seule barre quand la bibliothèque est dans l'appli ---------- */
+*{scrollbar-color:color-mix(in srgb,var(--violet) 55%,var(--bg)) transparent}
+html.bx-embed{scrollbar-width:none}
+main{overflow-x:clip}
+
+/* ---------- logo officiel ---------- */
+.brand svg.official-mark{width:38px;height:36px}
+
+/* ---------- indicateur glissant ---------- */
+.chips,.seg{position:relative}
+.bx-ind{position:absolute;pointer-events:none;z-index:0;margin:0}
+.bx-has>:not(.bx-ind){position:relative;z-index:1}
+.chips.bx-has>.on,.seg.bx-has>.on{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+.tabbar>.bx-ind{background:var(--violet-3);border-radius:4px}
+.tabbar.bx-has>.on::before{display:none}
+
+/* ---------- liens de l'arbre ---------- */
+.bx-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.bx-links path{fill:none;stroke:var(--violet-3);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;opacity:.75}
+.bx-links path.done{stroke:var(--silver);opacity:.6}
+.tnodes .node{position:relative;z-index:1}
+.bx-links path.halo{display:none}
+
+/* ---------- chemin mis en avant : un voile efface tout le reste (biblio.js) ----------
+   main perd son z-index pour que les tricks reliés passent au-dessus du voile ; rien d'autre ne bouge. */
+html{--bx-voile:color-mix(in srgb,color-mix(in srgb,var(--bg) 45%,#000) 82%,transparent)}
+html[data-theme="clair"]{--bx-voile:color-mix(in srgb,var(--bg) 84%,transparent)}
+.bx-voile{position:fixed;inset:0;z-index:40;background:var(--bx-voile);opacity:0;pointer-events:none}
+.bx-chemin main{z-index:auto}
+.bx-chemin main>.bx-links{z-index:41}
+.bx-chemin .tnodes .node.bx-lit{z-index:42}
+/* la barre d'onglets reste devant ce qui défile sous elle, et s'efface à part */
+.bx-chemin .tabbar{z-index:43}
+.bx-chemin .tabbar::after{content:"";position:absolute;inset:0;z-index:2;background:var(--bx-voile);opacity:0;pointer-events:none}
+.bx-chemin-on .bx-voile,.bx-chemin-on .tabbar::after{opacity:1}
+.bx-chemin .bx-links path{stroke-width:3;opacity:1}
+.bx-chemin .bx-links path.halo{display:inline;stroke:var(--violet-3);stroke-width:10;stroke-dasharray:none;opacity:.26}
+.bx-chemin-on .node.bx-lit .dot{border-color:var(--violet-3);box-shadow:0 0 0 3px var(--violet-soft),0 0 18px 1px var(--violet-glow)}
+.bx-chemin-on .node.bx-lit .lab{color:var(--text)}
+.bx-chemin-on .node.bx-lui .dot{box-shadow:0 0 0 2px var(--violet-3),0 0 0 6px var(--violet-soft),0 0 26px 4px var(--violet-glow)}
+@media (prefers-reduced-motion:no-preference){
+  .bx-voile,.bx-chemin .tabbar::after{transition:opacity .18s ease-out}
+  .node .dot{transition:box-shadow .18s,border-color .18s}
+}
+
+/* ---------- célébration ---------- */
+.bx-burst{position:fixed;z-index:80;pointer-events:none}
+.bx-burst i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:2px}
+
+.sheet{overscroll-behavior:contain}
+.sheet:focus{outline:none}
+.bx-from .sheet{animation:none}
+@media (max-width:360px){.tierrow{grid-template-columns:1fr}}
+/* le viseur reste sombre dans tous les thèmes : ses coins restent clairs */
+html[data-theme]:not([data-theme="violet"]) .viewfinder .c{border-color:#e6e3ee}
+/* vue téléphone : pas de barre de défilement qui mange la largeur */
+@media (max-width:620px){html,.scroll{scrollbar-width:none}html::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none}}
+
+/* ---------- accueil de l'appli : seul l'écran, la page de l'appli porte les barres et le défilement ---------- */
+html.bx-accueil{color-scheme:dark;overflow:hidden}
+html.bx-accueil[data-theme="clair"]{color-scheme:light}
+html.bx-accueil,html.bx-accueil body{background:transparent}
+.bx-accueil .app{min-height:0;padding:0}
+.bx-accueil .app::before,.bx-accueil .brandbar,.bx-accueil .tabbar{display:none}
+.bx-accueil main{padding:0 2px 8px}
+/* dans l'appli, la seule flèche retour est celle de son en-tête (page.html) */
+.bx-fleche .topbar .iconbtn[data-act="back"][aria-label="Retour"]{display:none}
+/* le cadre a la hauteur de son contenu : fiches et messages se placent dans la partie visible */
+.bx-accueil .sheet-bg{top:var(--vt,0px);bottom:auto;height:var(--vh,100%)}
+.bx-accueil .toast{top:calc(var(--vt,0px) + 12px)}
+
+/* ---------- missions à l'accueil : la carte de l'onglet Missions, en compact ---------- */
+.missions>.mis{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.missions>.mis+.mis{margin-top:6px}
+.missions>.mis>h3{grid-column:1;min-width:0;align-self:stretch;display:flex}
+.missions .mis-tete{gap:11px;min-height:56px;padding:8px 10px}
+.missions .mis-pastille{width:36px;height:36px;font-size:15px}
+.missions .mis-texte{gap:2px}
+.missions .mis-titre{font-size:14px;line-height:1.25}
+.missions .mis-meta{line-height:1.35}
+.missions .mis.une:not(.mis-fantome){border-color:var(--violet-line);background:linear-gradient(120deg,color-mix(in srgb,var(--violet) 14%,var(--surface)),var(--surface) 70%)}
+.missions .mis.une:not(.mis-fantome) .mis-pastille{border-color:transparent;background:var(--violet);color:var(--on-violet)}
+.mis-valider{grid-column:2;display:grid;place-items:center;width:44px;height:44px;margin-right:10px;border:1.5px solid var(--violet-line);border-radius:50%;background:var(--violet-soft);color:var(--violet-3);cursor:pointer}
+.mis-valider .ico{width:20px;height:20px;stroke-width:2.2}
+@media(hover:hover){.mis-valider:hover{border-color:var(--violet-3);background:var(--violet);color:var(--on-violet)}}
+@media(prefers-reduced-motion:no-preference){.mis-valider{transition:scale .18s var(--bx-elan),background-color .16s,border-color .16s}.mis-valider:active{scale:.9}}
+.missions .mis-detail{grid-column:1/-1;margin:0 12px;padding:10px 0 12px}
+.missions .mis-detail .mis-etapes{margin:0}
+.missions .mis-fantome .mis-valider.mis-btn-ok{border-color:transparent;background:var(--ok);color:var(--bg)}
+.missions>.mis-vide{margin-top:0;padding:20px}
+.missions>.mis-vide .mis-pastille{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+
+/* ---------- téléphone : même affichage dézoomé que l'appli (fin de telephone.css) ----------
+   L'essentiel passe par les variables de la charte ; ni « zoom », ni réduction du cadre. */
+@media(max-width:620px){
+  :root{
+    --fs-xs:11.5px;--fs-sm:13px;--fs-md:14px;--fs-lg:16px;--fs-xl:19px;--fs-2xl:23px;--fs-3xl:31px;
+    --s2:7px;--s3:10px;--s4:14px;--s5:16px;--s6:20px;--s8:27px;--s10:34px;
+    --pad:16px;--radius-sm:9px;--radius:14px;--radius-lg:19px;--tap:40px;
+  }
+  .bx-embed{--tabbar-h:46px}
+  input,select,textarea,.at-form-grid>.field :is(input,select),.at-field :is(input,select,textarea){font-size:16px}
+
+  /* logo, rôle et onglets : une ligne fine chacun */
+  .brandbar{padding-top:calc(6px + env(safe-area-inset-top))}
+  .brand{gap:6px}
+  .brand svg.official-mark{width:21px;height:20px}
+  .wordmark{font-size:15px}
+  .role-sel{padding:0 10px}
+  .bx-embed .tabbar{padding:2px var(--s2)}
+  .bx-embed .tab{flex-direction:row;gap:7px}
+  .bx-embed .tab .ico{width:18px;height:18px}
+  .bx-embed .tab .badge{position:static}
+  /* coach, salle, organisateur : quatre onglets ou plus, le nom repasse sous l'icône */
+  .bx-embed .tabbar:has(.tab:nth-of-type(4)) .tab{flex-direction:column;gap:0;font-size:11px;line-height:1.3}
+  .bx-embed .tabbar:has(.tab:nth-of-type(4)) .badge{position:absolute}
+  .bx-embed .tab.on::before{top:-3px}
+
+  /* écrans */
+  .topbar{min-height:48px;padding:4px 0 12px}
+  .btn{min-height:44px;padding:0 18px}
+  .btn.sm{padding:0 14px}
+  .btn-ghost{min-height:var(--tap);padding:0 var(--s3)}
+  .ico{width:21px;height:21px}
+  .ico.sm{width:16px;height:16px}
+  .ico.xs{width:14px;height:14px}
+  .card+.card,.card+.section,.section+.card{margin-top:14px}
+  .section+.card{margin-top:0}
+  .section{margin:22px 0 10px}
+  .section .link{min-height:var(--tap)}
+  .row,.pre{min-height:50px}
+  .row .lead,.champ .lead{width:35px;height:35px;border-radius:11px}
+  .inner .lead{width:32px;height:32px}
+  .scan-btn .lead{width:38px;height:38px}
+  .tag{height:22px}
+  .lvl .nm{font-size:11px}
+  .kpi{font-size:24px}
+  .avatar.lg{width:58px;height:58px;font-size:21px}
+  .input,.field{height:44px}
+  .at-field,.at-form-grid>.field{height:auto} /* Atelier : libellé + champ empilés, hauteur libre */
+  p.cap{font-size:13px}
+  .table td{padding:11px var(--s4)}
+  .ob .btn{min-height:46px}
+
+  /* arbre */
+  .tierrow{grid-template-columns:66px 1fr}
+  .tier,.node .lab,.scale7 span,.progress .thr-lab,.gauge .g-pct small{font-size:11px}
+  .node{width:75px}
+  .node .lab{max-width:75px;margin-top:4px}
+  .node.target .lab{font-size:12px}
+  .node .dot{width:42px;height:42px;border-radius:14px}
+  .node.target .dot{width:46px;height:46px;border-radius:15px}
+
+  /* atelier */
+  .at-tile{min-height:92px;padding:12px}
+  .at-tile .at-ico{width:30px;height:30px}
+  .at-tile b,.at-task b,.at-safe-note b{font-size:13.5px}
+  .at-tile small,.at-task small,.at-draft small,.at-field label,.at-form-grid>.field label{font-size:11.5px}
+  .at-task small{font-size:13px}
+  .chips+.card{margin-top:12px}
+  .at-stat{padding:10px 6px}
+  .at-stat b{font-size:20px}
+  .at-stat span,.at-bar-col :is(b,small){font-size:11px}
+  .at-setline .btn{min-width:40px}
+  .at-form-grid>.field :is(input,select),.at-field :is(input,select){min-height:40px;margin:-5px 0 -9px} /* le toucher prend toute la hauteur du cadre */
+  .at-inline{min-height:40px;margin-top:0}
+  .at-check{position:relative}
+  .at-check::after{content:"";position:absolute;inset:-7px} /* cible de 40px */
+
+}
+
+/* ---------- filtres de l'arbre : trois cases et leur menu maison ---------- */
+.filtres{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.filtre{position:relative;display:block;min-width:0;padding:8px 28px 8px 13px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:scale .18s var(--bx-elan),border-color .16s,background-color .16s}
+.filtre span{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+.filtre b{display:block;overflow:hidden;color:var(--text);font-size:15px;font-weight:600;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
+.filtre::after{content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;translate:0 -70%;rotate:45deg}
+@media(prefers-reduced-motion:no-preference){.filtre::after{transition:rotate .2s var(--bx-elan),translate .2s var(--bx-elan)}}
+.filtre.on{border-color:var(--violet-3);background:var(--violet-soft)}
+.filtre:active{scale:.96}
+.filtre[aria-expanded="true"]{border-color:var(--violet-3)}
+.filtre[aria-expanded="true"]::after{border-color:var(--violet-3);translate:0 -30%;rotate:225deg}
+@media(hover:hover){.filtre:hover{border-color:var(--violet-3)}}
+.filtre.choisi{animation:bx-choisi .22s ease-out}
+.filtre.choisi b,.filtres-bilan.choisi span{animation:bx-valeur .2s ease-out backwards}
+.field.bx-entre{animation:bx-valeur .18s ease-out backwards}
+/* la liste : au-dessus des cartes et des onglets (30), sous les fiches (50) */
+.menu-filtre{position:fixed;z-index:40;width:max-content;max-width:calc(100vw - 16px);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;padding:6px;border:1px solid var(--line-2);border-radius:16px;background:var(--surface-2);box-shadow:var(--shadow);color:var(--text);animation:bx-menu .17s var(--bx-elan) backwards}
+.menu-filtre.monte{--dy:6px}
+.menu-filtre.ferme{pointer-events:none;animation:bx-menu-out .12s ease-in forwards}
+.menu-filtre button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:42px;padding:0 10px 0 12px;border-radius:11px;color:var(--text);font:inherit;font-size:14px;text-align:left;white-space:nowrap;cursor:pointer;transition:background-color .12s,scale .12s;animation:bx-option .15s ease-out backwards;animation-delay:calc(min(var(--k),6) * 14ms)}
+.menu-filtre button:focus{background:var(--violet-soft)}
+.menu-filtre button:focus-visible{outline-offset:-2px}
+.menu-filtre button:active{scale:.98}
+.menu-filtre button[aria-selected="true"]{color:var(--violet-3);font-weight:600}
+.menu-filtre button .ico{flex:none;visibility:hidden;color:var(--violet-3)}
+.menu-filtre button[aria-selected="true"] .ico{visibility:visible}
+.menu-groupe{margin:4px 6px 0;padding:10px 6px 4px;border-top:1px solid var(--line-2);color:var(--muted);font-size:12px;font-weight:600}
+@keyframes bx-menu{from{opacity:0;scale:.9;translate:0 var(--dy,-6px)}}
+@keyframes bx-menu-out{to{opacity:0;scale:.94;translate:0 var(--dy,-4px)}}
+@keyframes bx-option{from{opacity:0;translate:0 var(--dy,-6px)}}
+@keyframes bx-choisi{45%{scale:1.05}}
+@keyframes bx-valeur{from{opacity:0;translate:0 6px}}
+.filtres-bilan{display:flex;align-items:center;justify-content:space-between;margin-top:6px;color:var(--muted);font-size:13px}
+.filtres-bilan button{min-height:40px;padding:0 4px;color:var(--violet-3);font-size:13px;font-weight:600}
+@media(max-width:620px){.filtres{gap:6px}.filtre{padding:5px 20px 5px 10px;border-radius:12px}.filtre span{font-size:11px}.filtre b{font-size:13px}.filtre::after{right:10px;width:6px;height:6px}}
+@media(max-width:350px){.filtre{padding:5px 15px 5px 7px}.filtre b{font-size:12px}.filtre::after{right:6px}}
+.tab span{line-height:1.15}
+.tab span:first-of-type{text-align:center}
+@media(min-width:621px){.tab span:first-of-type{text-align:left}}
+@media(max-width:350px){.bx-embed .tab span{font-size:12px}}
+@media(max-width:350px){.topbar .title{font-size:21px}}
+
+/* ---------- onglet Missions : progression, filtre et cartes repliables (l'accueil a ses propres règles « .missions ») ---------- */
+.mis-page{max-width:720px;margin:0 auto}
+.mis-page .topbar{padding-bottom:var(--s3)}
+.mis-parcours{display:flex;align-items:center;gap:12px;margin-bottom:var(--s3)}
+.mis-barre{flex:1;display:flex;gap:3px;min-width:0}
+.mis-barre i{position:relative;flex:1;height:6px;border-radius:4px;background:color-mix(in srgb,var(--text) 11%,transparent)}
+.mis-barre .faite::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--ok);transform-origin:left}
+.mis-score{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.mis-score b{display:inline-block;margin-right:1px;color:var(--text);font-size:20px}
+.seg.mis-seg{border-color:var(--line-2);border-radius:14px}
+.mis-seg button{height:40px;border-radius:10px}
+.mis-seg button.on{background:var(--violet-soft);box-shadow:inset 0 0 0 1px var(--violet-3);color:var(--text)}
+
+.mis-niveau{display:flex;align-items:baseline;gap:8px;margin:20px 2px 8px;font-size:13px;font-weight:600;line-height:1.3;color:var(--text)}
+.mis-niveau .ico{align-self:center;color:var(--muted)}
+.mis-niveau small{color:var(--muted);font-size:12px;font-weight:500}
+.mis-niveau em{margin-left:auto;color:var(--muted);font-size:12px;font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}
+
+.mis{border:1px solid var(--line);border-radius:18px;background:var(--surface);transition:border-color .16s}
+.mis+.mis{margin-top:8px}
+.mis h3{margin:0;font:inherit}
+.mis-tete{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:11px 14px 11px 12px;border-radius:inherit;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.mis-pastille{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--violet-line);border-radius:50%;color:var(--violet-3);font:italic 800 17px/1 var(--font-d);font-variant-numeric:tabular-nums}
+.mis-pastille .ico{width:19px;height:19px}
+.mis-texte{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mis-titre{font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;text-wrap:pretty}
+.mis-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;color:var(--muted);font-size:12px;line-height:1.5}
+.mis-meta b{color:var(--violet-3);font-weight:600;font-variant-numeric:tabular-nums}
+.mis-meta span{display:inline-flex;align-items:center;gap:4px}
+.mis-sur{color:var(--violet-3);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.mis-tete .chev{flex:none;color:var(--muted);transition:rotate .2s var(--bx-elan)}
+.mis.ouverte .mis-tete .chev{rotate:90deg}
+.mis.ouverte{border-color:var(--violet-line)}
+
+/* à faire maintenant : la seule carte colorée, avec son bouton sous la main */
+.mis.jour{border:1.5px solid var(--violet-3);background:linear-gradient(160deg,color-mix(in srgb,var(--violet) 24%,var(--surface)),var(--surface) 80%);box-shadow:var(--glow)}
+.mis.jour .mis-tete{padding-top:14px}
+.mis.jour .mis-titre{font-size:17px}
+.mis.jour .mis-pastille{border-color:transparent;background:var(--violet);color:var(--on-violet)}
+.mis-action{display:flex;padding:0 12px 12px}
+.mis-action .btn{flex:1}
+.mis-action .tag{margin-left:52px}
+
+.mis.faite{background:transparent}
+.mis.faite .mis-titre{color:var(--muted);font-weight:500}
+.mis.faite .mis-meta b{color:var(--muted)}
+.mis.faite .mis-pastille{border-color:transparent;background:var(--ok-soft);color:var(--ok)}
+.mis.faite .mis-mot{color:var(--ok)}
+.mis.attente .mis-pastille{border-color:transparent;background:var(--warn-soft);color:var(--warn)}
+.mis.attente .mis-mot{color:var(--warn)}
+.mis.verrou{border-style:dashed;background:transparent}
+.mis.verrou .mis-titre{color:var(--muted);font-weight:500}
+.mis.verrou .mis-meta b{color:var(--muted)}
+.mis.verrou .mis-pastille{border:1.5px dashed var(--line-2);color:var(--muted)}
+
+.mis-detail{margin:0 14px;padding:12px 0 14px;border-top:1px solid var(--line-2);font-size:14px}
+.mis-but{margin:0;color:var(--muted);line-height:1.5}
+.mis-etapes{margin:12px 0 0;padding:0;list-style:none;counter-reset:etape;line-height:1.45}
+.mis-etapes li{position:relative;padding-left:32px;counter-increment:etape}
+.mis-etapes li+li{margin-top:8px}
+.mis-etapes li::before{content:counter(etape);position:absolute;left:0;top:-1px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--violet-soft);color:var(--violet-3);font-size:12px;font-weight:600}
+.mis-detail .tags{margin-top:14px;gap:6px}
+.mis-detail .chip{padding:0 13px;border-color:var(--line-2);background:transparent;color:var(--text);font-size:13px}
+.mis-pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:14px}
+.mis-pied .btn{margin-left:auto}
+
+.mis-vide{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:14px;padding:32px 20px;border:1px dashed var(--line-2);border-radius:18px;color:var(--muted);font-size:14px;text-align:center}
+.mis-vide p{margin:0}
+
+@media(hover:hover){.mis:not(.jour):hover{border-color:var(--violet-line)}}
+@media(prefers-reduced-motion:no-preference){
+  .mis-tete{transition:scale .18s var(--bx-elan)}
+  .mis-tete:active{scale:.98}
+  .mis.ouvre .mis-detail{animation:mis-ouvre .2s ease-out backwards}
+  .mis.attente.neuf .mis-pastille{animation:mis-valide .35s var(--bx-elan) .05s backwards}
+  .mis.jour{transition:border-color .35s,box-shadow .45s}
+}
+@keyframes mis-ouvre{from{opacity:0;translate:0 -6px}}
+@keyframes mis-valide{from{opacity:0;scale:.4}}
+
+/* ---------- mission terminée : décor temporaire posé par biblio.js, rien ici ne change l'écran au repos ---------- */
+.mis-annonce{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mis-cachee{display:none!important}
+.mis-page:has(.mis-fantome){-webkit-user-select:none;user-select:none}
+/* la nouvelle prochaine mission ne prend ses couleurs qu'après la fête ; au-dessus de la carte fêtée, elle reste aussi
+   une carte ordinaire (mis-compacte) pour que la carte touchée ne bouge pas sous le doigt */
+.mis.jour.mis-attend{border:1px solid var(--line);background:var(--surface);box-shadow:none}
+.mis.jour.mis-compacte :is(.mis-sur,.mis-action){display:none}
+.mis.jour.mis-compacte .mis-tete{padding-top:11px}
+.mis.jour.mis-compacte .mis-titre{font-size:15px}
+.mis.jour.mis-attend .mis-pastille{border:1.5px solid var(--violet-line);background:transparent;color:var(--violet-3)}
+.mis-fantome{position:relative;pointer-events:none;user-select:none}
+.mis.mis-fantome{border-color:var(--ok);background:linear-gradient(160deg,color-mix(in srgb,var(--ok) 17%,var(--surface)),var(--surface) 75%);box-shadow:0 0 0 1px var(--ok),0 8px 30px -4px color-mix(in srgb,var(--ok) 42%,transparent)}
+.mis-fantome .mis-mot,.mis-fantome .mis-sur{color:var(--ok)}
+.mis-fantome .mis-ok{position:relative;border-color:transparent!important;background:var(--ok)!important;color:var(--bg)!important}
+.mis-coche{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.mis-coche path{stroke-dasharray:1}
+.mis-onde{position:absolute;inset:-2px;border:2px solid var(--ok);border-radius:inherit;opacity:0;pointer-events:none}
+.mis-fantome .btn.mis-btn-ok{border-color:transparent!important;background:var(--ok)!important;color:var(--bg)!important;box-shadow:none!important}
+.mis-btn-ok .mis-coche{width:24px;height:24px}
+.mis-reflet{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.mis-reflet::after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--ok) 34%,transparent),transparent);translate:-110% 0}
+.mis-envol{position:fixed;z-index:81;pointer-events:none;padding:5px 15px;border-radius:999px;background:var(--violet);color:var(--on-violet);font:italic 800 19px/1.25 var(--font-d);font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 8px 22px -4px color-mix(in srgb,var(--violet) 60%,transparent)}
+.mis-bravo{position:fixed;left:50%;z-index:82;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:12px 22px 12px 12px;border:1.5px solid var(--ok);border-radius:20px;background:var(--surface-2);color:var(--text);box-shadow:0 18px 44px -8px rgba(0,0,0,.45),0 0 26px -6px color-mix(in srgb,var(--ok) 55%,transparent);pointer-events:none}
+.mis-bravo span{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ok);color:var(--bg)}
+.mis-bravo .mis-coche{width:26px;height:26px}
+.mis-bravo b{display:block;font:italic 800 19px/1.2 var(--font-d);text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
+.mis-bravo small{display:block;margin-top:2px;color:var(--muted);font-size:13px}
+.mis-niveau em.mis-plein{color:var(--ok);font-weight:700}
+
+/* photo du profil dans l'avatar rond */
+.avatar:has(>img){position:relative;overflow:hidden}
+.avatar>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ---------- fiche trick : les prérequis en tête ---------- */
+.card.rq{margin-top:var(--s3);border-color:var(--violet-line)}
+.rq-tete{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px var(--s3);padding:10px var(--s4) 0}
+.rq-tete h2{font:700 var(--fs-md)/1.2 var(--font);margin:0}
+.rq-bilan{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-sm);font-weight:600;color:var(--warn)}
+.rq-bilan.ok{color:var(--ok)}
+.rq-suite{padding:8px var(--s3) 4px;text-align:center}
+.rq-suite .btn{min-height:48px;white-space:normal;line-height:1.2;padding-block:6px}
+.rq-suite .cap{margin-top:4px}
+.rq-go{display:flex;align-items:center;gap:var(--s2);margin:8px var(--s3) var(--s2);padding:10px var(--s3);border-radius:var(--radius);background:var(--ok-soft);color:var(--ok);font-weight:700}
+.rq-go.vide{background:var(--surface-2);color:var(--muted);font-weight:500}
+.rq .voie{padding-top:6px}
+.rq .voie.rq-voie{display:flex;align-items:center;gap:8px}
+.rq .rq-ou{font-size:var(--fs-xs);padding:1px 8px;border-radius:var(--radius-pill);border:1px solid var(--line-2);color:var(--text)}
+.rq .pre{padding-block:6px;min-height:52px}
+.rq .pre .n{min-width:0}
+.rq .pre.tap:hover{background:var(--surface-2)}
+.rq .pre.rq-ici{background:var(--violet-soft);box-shadow:inset 3px 0 0 var(--violet-3)}
+@media (max-width:360px){
+  .rq .pre{gap:8px;padding-inline:var(--s3)}
+  .rq .pre .tag{padding:0 6px}
+}
+
+/* ---------- arbre, au doigt : appui long pour garder le chemin ---------- */
+.bx-astuce{display:none;margin:6px 0 0}
+@media (any-pointer:coarse){
+  .bx-astuce{display:block}
+  .tnodes .node{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+}
+/* chemin verrouillé : les cases ne bougent plus sous le doigt, les traits restent alignés ;
+   le curseur permet à iOS d'envoyer le clic d'un appui sur le fond */
+.bx-verrou .tnodes .node{translate:none;scale:none}
+.bx-verrou body{cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* ---------- emblèmes de rang <nx-rang> : une image par niveau, embarquée une seule fois ici (source/images.json).
+   Gabarit carré, même taille pour les 7 (aucun réglage propre à un rang). Taille : --rang, le côté ;
+   28 px au moins pour que les chevrons se comptent. ---------- */
+nx-rang{display:inline-block;flex:none;width:var(--rang,28px);height:var(--rang,28px);vertical-align:middle;background:center/contain no-repeat}
+/* un liseré détache le cadre du fond : clair sur les thèmes sombres, foncé sur le thème clair */
+nx-rang{filter:drop-shadow(0 0 1px rgba(255,255,255,.3))}
+html[data-theme="clair"] nx-rang{filter:drop-shadow(0 0 1px rgba(20,17,28,.55))}
+nx-rang[data-l="1"]{background-image:url("@@IMG_5@@")}
+nx-rang[data-l="2"]{background-image:url("@@IMG_6@@")}
+nx-rang[data-l="3"]{background-image:url("@@IMG_7@@")}
+nx-rang[data-l="4"]{background-image:url("@@IMG_8@@")}
+nx-rang[data-l="5"]{background-image:url("@@IMG_9@@")}
+nx-rang[data-l="6"]{background-image:url("@@IMG_10@@")}
+nx-rang[data-l="7"]{background-image:url("@@IMG_11@@")}
+.rang-nomme{display:flex;align-items:center;gap:6px;--rang:28px}
+/* case du filtre « Niveau » : emblème + nom ; sur téléphone la case est trop étroite pour le nom, l'emblème reste seul */
+.filtre b i{font-style:normal}
+.filtre b nx-rang{--rang:28px;margin:-6px 6px -6px 0;vertical-align:top}
+.menu-filtre button>span{display:flex;align-items:center;gap:10px}
+.menu-filtre nx-rang{--rang:32px}
+/* liste de tricks : bouton qui remplace le <select> ; chaque ligne = emblème, mouvement, nom du niveau */
+.choix{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:2px 26px 2px 0;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.choix::after{content:"";position:absolute;right:8px;top:50%;width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;translate:0 -70%;rotate:45deg}
+.choix[aria-expanded="true"]::after{translate:0 -30%;rotate:225deg}
+.choix.input{height:auto;min-height:56px;padding:6px 34px 6px 12px;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--surface-2)}
+.choix.input::after{right:14px}
+.choix nx-rang{--rang:36px}
+.choix-txt{min-width:0;line-height:1.3;overflow-wrap:anywhere}
+.choix-txt small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.choix-menu button{white-space:normal}
+.choix-menu button>span{min-width:0;padding:4px 0}
+.choix-menu nx-rang{--rang:36px}
+/* arbre : grand écran, emblème au-dessus du nom dans une colonne assez large pour « Intermédiaire » ;
+   téléphone, emblème et nom sur une ligne au-dessus des tricks, qui gardent toute la largeur */
+.tierrow{grid-template-columns:112px 1fr}
+.tierrow .tier{text-align:center}
+.tier nx-rang{display:block;--rang:44px;margin:0 auto 4px}
+.mis-niveau{align-items:center}
+.mis-niveau nx-rang{--rang:32px}
+.chip nx-rang{--rang:28px;margin-left:-6px}
+.row .s nx-rang{--rang:28px;margin:-4px 0}
+.at-draft small nx-rang{--rang:28px}
+.scale7-boite{container-type:inline-size}
+.scale7 nx-rang{display:block;--rang:36px;margin:6px auto 0}
+.scale7 div:not(.on) nx-rang[data-l]{opacity:.5;filter:grayscale(1)}
+.scale7 .cur nx-rang{scale:1.2}
+/* carte étroite : les 7 noms ne tiennent pas côte à côte, l'échelle passe en liste */
+@container (max-width:600px){
+  .scale7{grid-template-columns:1fr;gap:2px}
+  .scale7>div{display:flex;align-items:center;gap:12px;min-height:38px}
+  .scale7 nx-rang{margin:0;--rang:34px}
+  .scale7 span{margin:0;font-size:14px;text-align:left}
+  .scale7 i{order:3;flex:none;width:64px;margin-left:auto}
+}
+p nx-rang{--rang:28px;margin:-6px 1px}
+@media (max-width:620px){
+  .filtres{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filtres #fNiveau{grid-column:1/-1}
+  .filtre b nx-rang{--rang:28px;margin:-6px 8px -6px 0}
+  .menu-filtre nx-rang{--rang:36px}
+}
+@media (max-width:620px){
+  .tierrow{grid-template-columns:1fr}
+  .tierrow .tier{display:flex;align-items:center;gap:8px;text-align:left}
+  .tier nx-rang{--rang:40px;margin:0}
+}

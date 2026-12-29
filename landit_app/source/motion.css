@@ -1,0 +1,127 @@
+/* Motion Nextricks : élan (départ sec), réception (léger rebond), précision (arrêt net).
+   On anime translate/scale (propriétés séparées) pour ne jamais écraser un transform existant. */
+:root{--mo-elan:cubic-bezier(.5,0,.75,0);--mo-land:cubic-bezier(.22,1.25,.36,1);--mo-net:cubic-bezier(.16,1,.3,1)}
+.mo-ghost{position:fixed;margin:0!important;z-index:5;pointer-events:none}
+
+/* survol, appui, focus */
+.btn,.rolebtn,.close,.node,.event,.rolecard,.certitem,.topnav button,.tabs button,.mobilebar button,.discovery-switch button{transition:transform .2s var(--mo-net),translate .2s var(--mo-net),scale .14s var(--mo-net),filter .14s,opacity .2s,color .2s,background-color .2s,border-color .2s,box-shadow .2s}
+.btn:active,.rolebtn:active,.close:active,.topnav button:active,.tabs button:active,.discovery-switch button:active{scale:.95}
+.mobilebar button:active span{scale:.8}
+.mobilebar span{transition:scale .2s var(--mo-land),translate .2s var(--mo-land)}
+.mobilebar button.active span{translate:0 -2px}
+.event:active{scale:.98}
+.node:active{filter:brightness(1.35)}
+.rolecard:hover,.certitem:hover{translate:0 -3px;border-color:var(--purple)}
+:where(button,a,input,select,textarea,.event):focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+/* clip-path rognerait un contour extérieur */
+:where(.btn,.node,.discovery-switch button,.event):focus-visible{outline:2px solid var(--text);outline-offset:-5px}
+.progress i{transform-origin:left}
+.barcol i{transform-origin:bottom}
+
+/* indicateur de menu */
+@media(min-width:901px){.topnav{position:relative}}
+.mo-ind{position:absolute;left:0;top:0;width:100px;height:2px;background:var(--purple);box-shadow:0 0 10px var(--purple);transform-origin:0 0;pointer-events:none;transition:translate .38s var(--mo-land),scale .38s var(--mo-land),opacity .2s}
+html.mo-nav .topnav button.active{box-shadow:none}
+
+/* modale : entrée en CSS, sortie pilotée par motion.js (.mo-closing) */
+.modalback.show{animation:mo-fade .2s ease-out}
+.modalback.show .modal{animation:mo-pop .34s var(--mo-land)}
+.modalback.mo-closing{display:flex;pointer-events:none;animation:mo-fade .18s ease-in reverse forwards}
+.modalback.mo-closing .modal{animation:mo-drop .18s var(--mo-elan) forwards}
+@keyframes mo-fade{from{opacity:0}}
+@keyframes mo-pop{from{opacity:0;translate:0 26px;scale:.95}}
+@keyframes mo-drop{to{opacity:0;translate:0 14px;scale:.97}}
+
+/* seule boucle permanente : le losange de la bannière flotte */
+.hero:before{animation:mo-float 9s ease-in-out infinite alternate}
+@keyframes mo-float{to{translate:-14px 12px}}
+html.mo-pause .hero:before{animation-play-state:paused}
+
+/* ouverture : disparaît seule en CSS même si le minuteur échoue */
+#mo-intro{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--bg);animation:mo-sort .9s linear forwards;cursor:pointer}
+#mo-intro .official-mark{width:150px;height:138px}
+#mo-intro .official-wordmark{width:230px;height:96px;animation:mo-volet .32s var(--mo-net) .34s backwards}
+#mo-intro .official-mark path{stroke:var(--logo-vif);stroke-width:7;stroke-dasharray:1;animation:mo-trace .46s var(--mo-net) backwards,mo-plein .3s ease-out .3s backwards}
+@keyframes mo-sort{0%,78%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes mo-trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mo-plein{from{fill-opacity:0}}
+@keyframes mo-volet{from{clip-path:inset(0 100% 0 0);translate:-16px 0}to{clip-path:inset(0)}}
+
+/* logo vivant au survol */
+.official-mark path,.official-wordmark{transform-box:fill-box;transform-origin:center;transition:scale .3s var(--mo-land),translate .3s var(--mo-land),filter .3s}
+.official-brand{cursor:default}
+.official-brand:hover .official-mark g path:first-child{scale:1.07}
+.official-brand:hover .official-mark g path+path{translate:0 -22px}
+.official-brand:hover .official-mark>path{scale:.9;filter:brightness(1.35)}
+.official-brand:hover .official-wordmark{translate:4px 0}
+
+/* thème : l'onde remplace le fondu ; les clics passent au travers */
+html.theming *{transition:background-color .28s,color .28s,border-color .28s,fill .28s,stroke .28s!important}
+.mo-onde-theme{position:fixed;z-index:200;opacity:0;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,transparent 62%,color-mix(in srgb,var(--logo-vif) 34%,transparent) 88%,var(--logo-vif) 97%,transparent)}
+
+/* cartes : lumière sous le contenu */
+.card.mo-lit,.rolecard.mo-lit{isolation:isolate;transition:transform .18s var(--mo-net),border-color .2s,box-shadow .2s}
+.mo-lumiere{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(190px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--purple) 11%,transparent),transparent 70%);animation:mo-fade .2s}
+.mo-fond{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:translate .45s var(--mo-net)}
+.mo-fond:before,.mo-fond:after{content:"";position:absolute;width:260px;height:260px;rotate:45deg;border:1px solid color-mix(in srgb,var(--purple) 22%,transparent)}
+.mo-fond:before{left:-110px;top:45%}
+.mo-fond:after{right:4%;bottom:-120px;width:340px;height:340px}
+
+/* onde et reflet */
+.mo-hote{overflow:hidden}
+.mo-onde{position:absolute;border-radius:50%;background:currentColor;opacity:0;pointer-events:none}
+:root{--mo-reflet:#fff}
+.btn.primary{position:relative;overflow:hidden}
+.btn.primary:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,color-mix(in srgb,var(--mo-reflet) 40%,transparent) 50%,transparent 65%);translate:-101% 0}
+.btn.primary:is(:hover,:focus-visible):after{translate:101% 0;transition:translate .5s var(--mo-net)}
+
+/* arbre */
+.node{transition:transform .2s var(--mo-net),translate .2s var(--mo-net),scale .14s,filter .3s,box-shadow .2s,border-color .2s}
+.node.mo-dim{filter:saturate(.25) opacity(.55)}
+.node.mo-dim:is(:hover,:focus-visible){filter:none}
+:root[data-theme="clair"] .node.mo-dim:not(:hover,:focus-visible){filter:saturate(.25) opacity(.7)}
+.lines path{transition:opacity .3s,stroke-width .3s}
+.lines path.mo-actif{stroke:var(--purple);stroke-width:.75}
+.lines path.mo-dim{opacity:.25}
+.lines path.mo-flux{stroke:var(--text);stroke-width:1;stroke-linecap:round;stroke-dasharray:.25 2;opacity:0}
+
+/* graphiques */
+.chartbars{position:relative}
+.mo-courbe{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mo-courbe polyline{fill:none;stroke:var(--text);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;opacity:.7}
+.barcol[data-v]{position:relative}
+.barcol[data-v] i{transition:filter .15s,scale .2s var(--mo-land)}
+.barcol[data-v]:is(:hover,:focus) i{filter:brightness(1.3);scale:1.15 1}
+.barcol[data-v]:after{content:attr(data-v);position:absolute;bottom:calc(var(--h) + 22px);z-index:2;padding:2px 7px;border-radius:3px;background:var(--panel2);border:1px solid var(--purple);color:var(--text);font-size:12px;font-weight:800;opacity:0;translate:0 6px;pointer-events:none;transition:opacity .15s,translate .2s var(--mo-land)}
+.barcol[data-v]:is(:hover,:focus):after{opacity:1;translate:0 0}
+
+/* fiche ouverte depuis sa carte : le JS anime, pas le CSS */
+.modalback.mo-depuis .modal{animation:none}
+
+/* notifications */
+.toast{overflow:hidden}
+.mo-temps{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--purple);transform-origin:0 50%}
+.mo-pile{position:fixed;left:50%;bottom:calc(30px + var(--mo-haut,44px));translate:-50% 0;z-index:100;display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:92vw}
+.mo-pile .toast{display:block;width:max-content;max-width:92vw;position:relative;left:auto;bottom:auto;transform:none;opacity:.92}
+@media(max-width:620px){#toast{bottom:82px;width:max-content;max-width:92vw}.mo-pile{bottom:calc(90px + var(--mo-haut,44px))}}
+
+/* éclats de célébration */
+.mo-eclat{position:fixed;z-index:120;width:11px;height:11px;margin:-5px;background:var(--c);pointer-events:none}
+.mo-halo{width:90px;height:90px;margin:-45px;background:none;border:3px solid var(--c);border-radius:50%}
+
+/* chargement de la bibliothèque */
+.mo-charge{position:absolute;left:0;right:0;bottom:0;max-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;pointer-events:none;color:var(--muted);font-size:12px;font-weight:700;background:var(--panel)}
+.mo-charge b{display:flex;gap:14px}
+.mo-charge i{width:14px;height:14px;background:var(--purple);rotate:45deg;animation:mo-bat .9s ease-in-out infinite alternate}
+.mo-charge i:nth-child(2){animation-delay:.15s}.mo-charge i:nth-child(3){animation-delay:.3s}
+@keyframes mo-bat{from{opacity:.25;translate:0 6px}to{opacity:1;translate:0 -6px}}
+html.mo-pause .mo-charge i{animation-play-state:paused}
+
+@media print{*,*:before,*:after{animation:none!important;transition:none!important}#mo-intro,.mo-ghost,.mo-fond,.mo-eclat,.mo-charge,.mo-lumiere{display:none!important}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #mo-intro,.mo-temps{opacity:0;pointer-events:none}
+  #mo-intro{display:none}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}

@@ -1,0 +1,140 @@
+/* Arbre des kicks : même style que l'arbre d'origine, sur une grande carte. */
+.carte-vue{position:absolute;inset:0;overflow:hidden;cursor:grab;user-select:none;touch-action:none}
+.carte-vue.attrape,.carte-vue.attrape *{cursor:grabbing!important}
+.carte{position:absolute;left:0;top:0;transform-origin:0 0}
+.treecanvas .carte svg.lines{filter:none} /* halo tracé à part : un flou sur une si grande surface ferait ramer */
+.carte .lines path{stroke:var(--purple);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.carte .lines path.halo{stroke-width:11;opacity:.13;transition:opacity .3s}
+.carte .lines path.halo:has(+ .mo-actif){opacity:.32}
+.carte .lines path.double{stroke-dasharray:2 10}
+.carte .lines path.mo-actif{stroke-width:5}
+.carte .lines path.mo-dim{opacity:.5}
+.carte .lines path.mo-flux{stroke:var(--text);stroke-width:5}
+/* toutes les cases gardent leurs couleurs, le chemin choisi ressort par ses liens */
+.carte .node.mo-dim,:root[data-theme="clair"] .carte .node.mo-dim:not(:hover,:focus-visible){filter:none}
+.carte .node{width:122px}.carte .node.center{width:140px}
+.carte .node strong{font-size:15px}
+/* vu de loin : seulement les noms, en plus gros */
+.loin .node small{display:none}
+.loin .node{display:grid;place-items:center;padding:4px}
+.loin .node strong{font-size:23px;line-height:.95}
+.carte-outils{position:absolute;right:12px;top:12px;z-index:5;display:grid;gap:6px}
+.carte-outils button{width:42px;height:42px;padding:0;border:1px solid var(--ln-75429a);border-radius:3px;background:var(--panel2);color:var(--text);font-size:19px;font-weight:800;line-height:1}
+.carte-outils button:hover{border-color:var(--ln-d58cff)}
+.carte-mini{display:none}
+/* l'arbre occupe toute la page sous le menu */
+.app:has(.arbre-page){height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.app:has(.arbre-page) .top{flex:none;position:relative}
+.app:has(.arbre-page) .pied{display:none}
+.wrap:has(.arbre-page){flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:0}
+.arbre-page{position:relative;height:100%;overflow:hidden}
+.arbre-page .treecanvas:before{display:none}
+.arbre-page .treecanvas{position:absolute;inset:0;min-height:0;padding:0;border:0}
+.petit-arbre{position:absolute;inset:70px 380px 30px 20px;max-width:1100px;margin:auto}
+.sans-fiche .petit-arbre{right:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.arbre-barre{position:absolute;left:16px;top:16px;z-index:6;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:calc(100% - 450px);pointer-events:none}
+.arbre-barre>*{pointer-events:auto}
+.arbre-barre .tabs{margin:0;padding:0;border:1px solid var(--ln-75429a);border-radius:3px;background:var(--panel2)}
+.arbre-barre .field{width:270px;flex:none;background:var(--panel2)}
+.arbre-barre .btn{min-height:44px}
+#treemsg{margin:0;padding:8px 12px;border-radius:3px;background:var(--panel2);font-size:13px}
+#treemsg:empty{display:none}
+.carte-outils{top:auto;bottom:16px;right:auto;left:16px}
+.fiche{position:absolute;right:16px;top:16px;z-index:7;width:340px;max-height:calc(100% - 32px);display:flex;border:1px solid var(--ln-9a55bf);border-radius:4px;background:var(--panel);box-shadow:var(--shadow);transition:translate .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+.fiche .detail{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;padding:20px}
+.fiche .close{position:absolute;right:10px;top:10px;z-index:1;width:40px;height:40px}
+.sans-fiche .fiche{translate:calc(100% + 30px) 0;visibility:hidden}
+@media(max-width:900px){
+  .petit-arbre,.sans-fiche .petit-arbre{inset:130px 6px 80px}
+  .arbre-barre{left:10px;right:10px;top:10px;gap:8px;max-width:none}
+  .arbre-barre .tabs{flex:1}.arbre-barre .field{order:3;width:auto;flex:1 0 100%}
+  #treemsg{order:4}
+  .carte-outils{left:auto;right:10px;bottom:84px}
+  .carte-mini{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border:1px solid var(--ln-75429a);border-radius:4px;background:var(--panel2)}
+  .carte-mini b{display:block;font:800 19px 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+  .carte-mini small{color:var(--muted);font-size:12px}
+  .fiche{left:0;right:0;bottom:0;top:auto;width:auto;max-height:70%;border-width:1px 0 0;border-radius:16px 16px 0 0}
+  .sans-fiche .fiche{translate:0 100%}
+  /* fiche ouverte : la bande au-dessus est laissée au chemin */
+  .arbre-page:not(.sans-fiche) .arbre-barre{visibility:hidden}
+}
+@media(max-width:620px){
+  .wrap:has(.arbre-page){padding:0;margin-bottom:calc(63px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.fiche{transition:none}}
+/* chemin mis en avant (motion.js) : un voile dans la carte assombrit tout, le chemin passe au-dessus.
+   Mêmes teintes que la bibliothèque (biblio.css). La fiche et la carte-mini restent devant, nettes. */
+html{--ar-voile:color-mix(in srgb,color-mix(in srgb,var(--bg) 45%,#000) 82%,transparent);--ar-trait:color-mix(in srgb,var(--purple) 65%,var(--text));--ar-lueur:color-mix(in srgb,var(--purple) 55%,transparent)}
+html[data-theme="clair"]{--ar-voile:color-mix(in srgb,var(--bg) 84%,transparent);--ar-lueur:color-mix(in srgb,var(--purple) 28%,transparent)}
+.arbre-page .treecanvas{isolation:isolate;overflow:clip}
+.ar-voile{position:absolute;inset:-5000px;z-index:5;background:var(--ar-voile);opacity:0;pointer-events:none}
+.treecanvas svg.ar-traits{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:6;fill:none;opacity:0;pointer-events:none}
+.ar-traits path{stroke:var(--ar-trait);stroke-width:3px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ar-traits path.halo{stroke-width:10px;opacity:.26}
+.arbre-page .node.ar-lit{z-index:7}
+.ar-chemin-on :is(.ar-voile,svg.ar-traits){opacity:1}
+/* commandes assombries sans devenir transparentes : la carte ne se mélange pas à leur texte */
+.ar-chemin-on :is(.arbre-barre>*,.carte-outils){filter:brightness(.4)}
+:root[data-theme="clair"] .ar-chemin-on :is(.arbre-barre>*,.carte-outils){filter:saturate(.3) contrast(.4) brightness(1.35)}
+:root .arbre-page.ar-chemin-on .node.node.ar-lit{filter:none;border-color:var(--ar-trait);box-shadow:inset 0 0 0 1px var(--ar-trait),0 0 0 3px color-mix(in srgb,var(--ar-trait) 22%,transparent),0 0 18px 1px var(--ar-lueur)}
+:root .arbre-page.ar-chemin-on .node.node.ar-lui{box-shadow:inset 0 0 0 3px var(--ar-trait),0 0 0 6px color-mix(in srgb,var(--ar-trait) 30%,transparent),0 0 26px 4px var(--ar-lueur)}
+:root .arbre-page.ar-chemin-on .node.node.ar-lit>*{opacity:1}
+@media(prefers-reduced-motion:no-preference){.ar-voile,.treecanvas svg.ar-traits{transition:opacity .18s ease-out}.arbre-barre>*,.carte-outils{transition:filter .18s ease-out}}
+/* consigne du nouveau profil (page.html) : une bande au-dessus de l'arbre, qui ne recouvre rien */
+.wrap:has(>.consigne){display:flex;flex-direction:column}
+.wrap:has(>.consigne)>.arbre-page{flex:1;min-height:0;height:auto}
+.consigne{flex:none;align-self:center;display:flex;align-items:center;gap:6px;max-width:calc(100% - 16px);margin:8px;padding:2px 4px 2px 14px;border:1px solid var(--purple);border-radius:3px;background:color-mix(in srgb,var(--purple) 16%,var(--panel2));color:var(--text);font-size:14px;font-weight:700;line-height:1.3}
+.consigne p{margin:0;padding:6px 0}
+.consigne p span{color:var(--ar-trait);margin-right:4px}
+.consigne button{width:40px;height:40px;flex:none;padding:0;border:0;background:none;color:inherit;font-size:15px}
+.wrap:has(.ar-chemin-on)>.consigne{opacity:.35}
+@media(max-width:620px){.consigne{border-radius:14px;font-size:13px}}
+/* fiche du téléphone ouverte : elle prend la place, « Définir comme objectif » reste visible sans défiler */
+@media(max-width:900px){.wrap:has(>.arbre-page:not(.sans-fiche))>.consigne{display:none}}
+/* figure qui vient de se débloquer */
+@media(prefers-reduced-motion:no-preference){.node.debloque{animation:debloque .7s .25s 2 cubic-bezier(.2,.8,.2,1)}}
+@keyframes debloque{40%{scale:1.14;filter:brightness(1.5)}}
+/* profil */
+button.avatar{padding:0;color:inherit;cursor:pointer;font-size:13px;transition:box-shadow .2s,scale .14s}
+button.avatar:hover,button.avatar.active{box-shadow:0 0 0 3px var(--ln-d5a5ff),0 0 22px var(--sh-a020f066)}
+button.avatar:active{scale:.94}
+.avatar svg{width:62%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.avatar,:root[data-theme] .avatar{color:#fff}
+.avatar.grand{width:84px;height:84px;margin:18px;border-radius:18px;font-size:30px}
+/* photo : l'avatar est un carré tourné de 45°, l'image est remise droite et agrandie pour le couvrir */
+.avatar:has(>img){position:relative;overflow:hidden}
+.avatar>img{position:absolute;left:-21%;top:-21%;width:142%;height:142%;max-width:none;object-fit:cover}
+.photo-bloc{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+#pfapercu{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.photo-bloc .avatar.grand{display:grid;width:72px;height:72px;margin:15px;font-size:25px}
+.photo-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.photo-actions .btn{min-height:40px;margin:0}
+.photo-actions .btn[hidden]{display:none}
+.photo-erreur{margin:0;color:var(--red);font-size:13px;text-align:center}
+.cadrage{position:relative;width:min(232px,100%);aspect-ratio:1;overflow:hidden;border-radius:14px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.cadrage:active{cursor:grabbing}
+.cadrage canvas{display:block;width:100%;height:100%}
+/* hors du cadre de l'avatar : assombri */
+.cadrage i{position:absolute;left:14.65%;top:14.65%;width:70.7%;height:70.7%;rotate:45deg;border:1px solid var(--ln-d5a5ff);border-radius:21%;box-shadow:0 0 0 999px #0c0814a6;pointer-events:none}
+.photo-bloc .zoom{width:min(232px,100%);height:40px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:pointer}
+.zoom::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:color-mix(in srgb,var(--muted) 35%,transparent)}
+.zoom::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--purple);border:2px solid var(--text)}
+.zoom::-moz-range-track{height:6px;border-radius:3px;background:color-mix(in srgb,var(--muted) 35%,transparent)}
+.zoom::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--purple);border:2px solid var(--text)}
+@media(min-width:621px){.cadrage,.photo-bloc .zoom{width:208px}}
+.profil{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:24px}
+.profil-texte{flex:1 1 300px;min-width:0;overflow-wrap:anywhere}
+.profil h1{margin:4px 0 10px;font:800 44px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+.profil-infos{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.profil p{margin:12px 0 0}
+.profil-chiffres{margin-top:16px}
+.sectionhead p{margin:4px 0 0}
+@media(max-width:620px){
+  .profil{padding:18px 16px;gap:8px 14px}
+  .profil .avatar.grand{display:grid;width:58px;height:58px;margin:12px;font-size:21px}
+  .profil-texte{flex-basis:200px}
+  .profil h1{font-size:32px}
+  .profil>.btn{width:100%}
+  .cadrage i{border-radius:37.5%}
+}

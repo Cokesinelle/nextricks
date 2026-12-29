@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09080e">
+<title>Nextricks — Compréhension · Prérequis · Progression · Maîtrise</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#07060b;--panel:#111019;--panel2:#1a1723;--line:#30263c;--muted:#aaa2b5;--text:#fbfaff;--purple:#a020f0;--purple2:#6813b5;--silver:#e6e8f0;--green:#4fd1a1;--amber:#f2bd61;--red:#f17d8c;--r:15px;--shadow:0 24px 80px #000b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% 0%,var(--bg-6d0bb533),transparent 28%),radial-gradient(ellipse at 0% 50%,var(--bg-32104c44),transparent 30%),linear-gradient(135deg,var(--bg-07060b),var(--bg-0b0911) 55%,var(--bg-09070d));color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:linear-gradient(115deg,transparent 0 42%,var(--bg-9a2cff) 42.1% 42.3%,transparent 42.4% 100%),linear-gradient(295deg,transparent 0 80%,var(--bg-ffffff) 80.1% 80.18%,transparent 80.3% 100%);background-size:100% 100%}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}
+.app{min-height:100vh}.top{height:78px;border-bottom:1px solid var(--ln-ffffff1b);background:var(--bg-08070def);backdrop-filter:blur(20px);position:sticky;top:0;z-index:30;display:flex;align-items:center;padding:0 clamp(16px,4vw,54px);gap:22px;box-shadow:0 9px 35px var(--sh-00000077)}
+.brand{display:flex;align-items:center;gap:12px;min-width:190px}.brandmark{width:48px;height:48px;filter:drop-shadow(0 0 12px var(--sh-9b30ff99))}.brandname{font-family:'Barlow Condensed',Impact,sans-serif;font-size:31px;font-weight:900;letter-spacing:-.7px;font-style:italic;line-height:.9}.brandname span{color:var(--tx-bd55ff);text-shadow:0 0 22px var(--sh-a020f0)}.brand small{display:block;color:var(--tx-c5becd);font-size:12px;letter-spacing:3.4px;font-weight:800;font-style:normal;margin-top:5px}
+.topnav{display:flex;gap:5px;align-items:center;flex:1;overflow:auto;scrollbar-width:none}.topnav button,.rolebtn{border:0;background:transparent;color:var(--tx-aaa5b5);padding:11px 13px;white-space:nowrap;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;transform:skew(-7deg);border-radius:3px}.topnav button.active,.topnav button:hover{background:linear-gradient(110deg,var(--bg-8c20dc55),var(--bg-ffffff08));color:var(--tx-ffffff);box-shadow:inset 0 -2px var(--sh-c46aff),0 0 18px var(--sh-9226d522)}.righttop{display:flex;align-items:center;gap:10px}.rolebtn{border:1px solid var(--ln-75429a);color:var(--tx-eee6f6);background:var(--bg-9c30e414)}.avatar{width:37px;height:37px;border:1px solid var(--ln-d5a5ff);border-radius:10px;transform:rotate(45deg);background:linear-gradient(135deg,var(--cv-c55cff),var(--cv-4d137a));display:grid;place-items:center;font-weight:900;box-shadow:0 0 22px var(--sh-a020f066)}
+.wrap{max-width:1480px;margin:auto;padding:34px clamp(16px,4vw,54px) 90px}
+.eyebrow{color:var(--tx-d18aff);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:900}
+.hero{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:12px 0 30px;padding:26px 28px 25px;min-height:205px;overflow:hidden;border:1px solid var(--ln-ffffff1b);background:linear-gradient(105deg,var(--bg-20112d) 0%,var(--bg-120f1b) 48%,var(--bg-09080e) 100%);clip-path:polygon(0 0,97% 0,100% 18%,100% 100%,3% 100%,0 83%)}
+.hero:before{content:"";position:absolute;right:4%;top:-90px;width:340px;height:340px;border:1px solid var(--ln-d08aff55);transform:rotate(45deg);box-shadow:0 0 0 18px var(--sh-a020f00a),0 0 0 38px var(--sh-a020f008),0 0 70px var(--sh-a020f033)}
+.hero:after{content:"NEXTRICKS / TRICKING PROGRESSION";position:absolute;right:22px;bottom:15px;font:800 12px Inter;letter-spacing:3px;color:var(--tx-ffffff29)}
+.hero>div,.hero>.btn{position:relative;z-index:1}.hero h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(43px,6vw,76px);text-transform:uppercase;letter-spacing:-1.6px;line-height:.92;margin:11px 0 10px;max-width:850px;text-shadow:0 5px 25px var(--sh-00000088)}.hero p{color:var(--tx-c3bacd);max-width:660px;margin:10px 0 0;font-size:13px}.btn{border:1px solid var(--ln-ffffff29);background:linear-gradient(145deg,var(--bg-282130),var(--bg-14111b));padding:12px 16px;border-radius:4px;clip-path:polygon(0 0,94% 0,100% 25%,100% 100%,6% 100%,0 75%);font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.8px;transition:.18s}.btn:hover{transform:translateY(-2px);border-color:var(--ln-d58cff);background:linear-gradient(120deg,var(--cv-6721a0),var(--cv-23142f));box-shadow:0 8px 26px var(--sh-9625df55)}.btn.primary{background:linear-gradient(110deg,var(--cv-bb46ff),var(--cv-7316bd) 65%,var(--cv-4c1478));border:1px solid var(--ln-dc9dff);box-shadow:0 8px 30px var(--sh-9b2de966),inset 0 1px var(--sh-ffffff66)}.btn.small{padding:8px 11px;font-size:12px}.btn.ghost{background:var(--bg-ffffff08)}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{position:relative;background:linear-gradient(145deg,var(--bg-191521),var(--bg-0f0d15) 75%);border:1px solid var(--ln-ffffff1a);border-radius:3px;padding:20px;box-shadow:0 14px 45px var(--sh-00000044);overflow:hidden}
+.card:before{content:"";position:absolute;top:0;left:0;width:42px;height:2px;background:var(--bg-bb55ff);box-shadow:0 0 16px var(--sh-a020f0)}.card:after{content:"";position:absolute;right:-30px;bottom:-38px;width:95px;height:95px;border:1px solid var(--ln-ffffff0a);transform:rotate(45deg);pointer-events:none}
+.card h3{margin:0 0 8px;font-size:16px;font-weight:800;letter-spacing:-.3px}.muted{color:var(--muted)}.tiny{font-size:12px}
+.stat{font-family:'Barlow Condensed',Impact,sans-serif;font-size:44px;font-weight:900;letter-spacing:-1px;margin:3px 0 0;color:var(--tx-ffffff);text-shadow:0 0 20px var(--sh-a020f033)}.statlabel{color:var(--tx-c4bdcc);font-size:12px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800}.statfoot{font-size:12px;color:var(--green);margin-top:7px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:32px 0 14px}.sectionhead h2{margin:0;font:800 27px 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:3px;padding:5px 9px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;background:var(--bg-ffffff0c);color:var(--tx-d9d2e0);border:1px solid var(--ln-ffffff20)}.pill.purple{color:var(--tx-e4c2ff);background:var(--bg-9229d32c);border-color:var(--ln-b65aff88)}.pill.green{color:var(--tx-72e2b9);background:var(--bg-1f9d7120);border-color:var(--ln-3acb9a66)}.pill.amber{color:var(--tx-ffd58c);background:var(--bg-d99a2520);border-color:var(--ln-d99a2566)}.pill.red{color:var(--tx-ffabb6);background:var(--bg-d9485c20);border-color:var(--ln-d9485c66)}
+.progress{height:8px;border-radius:0;background:var(--bg-ffffff12);overflow:hidden;transform:skew(-15deg)}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--bg-6f27d9),var(--bg-d16aff),var(--bg-f0d5ff));box-shadow:0 0 13px var(--sh-b33fff88)}.branchrow{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:14px 0 7px;font-size:12px}.branchrow b{font-weight:800}
+.eventgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.event{overflow:hidden;padding:0;cursor:pointer;transition:.22s;border:1px solid var(--ln-ffffff20)}.event:hover{transform:translateY(-5px);border-color:var(--ln-c46aff);box-shadow:0 20px 50px var(--sh-7b22ad33)}.eventcover{height:180px;position:relative;display:flex;align-items:flex-end;padding:16px;background:linear-gradient(135deg,var(--cv-41106b),var(--cv-15101f) 55%,var(--cv-100d16));overflow:hidden}.eventcover:before{content:"";position:absolute;width:250px;height:250px;border:1px solid var(--ln-e6c6ff77);border-radius:50%;right:-30px;top:-120px;box-shadow:0 0 0 22px var(--sh-ffffff0a),0 0 0 48px var(--sh-ffffff08),0 0 60px var(--sh-9c2de955)}.eventcover:after{content:"";position:absolute;width:130px;height:130px;transform:rotate(45deg);border:2px solid var(--ln-c28bff99);right:36px;top:25px;box-shadow:0 0 25px var(--sh-a020f055)}.eventcover .coverlabel{position:relative;z-index:1;font:900 20px 'Barlow Condensed',Impact,sans-serif;letter-spacing:2px;color:var(--cv-ffffff);text-shadow:0 2px 12px var(--cv-000000)}.eventbody{padding:16px}.eventbody h3{margin:10px 0;font:800 23px 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.3px}.eventmeta{display:flex;gap:12px;flex-wrap:wrap;color:var(--tx-b9b1c2);font-size:12px;margin:10px 0}.eventfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ln-ffffff16);padding-top:12px;margin-top:12px;font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.field{background:var(--bg-0b0910);border:1px solid var(--ln-463452);color:var(--tx-ffffff);border-radius:3px;padding:12px;outline:none;min-width:0}.field:focus{border-color:var(--ln-c66aff);box-shadow:0 0 0 2px var(--sh-a020f022)}.search{min-width:220px;flex:1}.filters select{max-width:200px;text-overflow:ellipsis}
+.tree-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:16px}.treecanvas{min-height:580px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--bg-8d24cf33),transparent 48%),linear-gradient(135deg,var(--bg-100d17),var(--bg-09080f));border:1px solid var(--ln-5b3b70);padding:20px;box-shadow:inset 0 0 70px var(--sh-00000088)}.treecanvas:before{content:"CARTE DE PROGRESSION";position:absolute;top:13px;left:17px;font-size:12px;letter-spacing:3px;color:var(--tx-c58cf0);font-weight:900}.treecanvas svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 5px var(--sh-a020f0))}.node{position:absolute;transform:translate(-50%,-50%);width:122px;min-height:63px;border-radius:3px;background:linear-gradient(145deg,var(--bg-2b2036),var(--bg-17121e));border:1px solid var(--ln-79578f);padding:9px;text-align:center;z-index:2;box-shadow:0 12px 28px var(--sh-000000bb);cursor:pointer;clip-path:polygon(0 0,91% 0,100% 18%,100% 100%,9% 100%,0 82%);transition:.2s}.node:hover{transform:translate(-50%,-50%) scale(1.07);z-index:4}.node strong{font:800 14px 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;display:block}.node small{font-size:12px;color:var(--tx-bdb2c9)}.node.done{border-color:var(--ln-39c99a);background:linear-gradient(145deg,var(--bg-173b32),var(--bg-101d1a))}.node.ready{border-color:var(--ln-d28aff);box-shadow:0 0 0 2px var(--sh-a855f733),0 0 25px var(--sh-9e34df66)}.node.locked>*{opacity:.72}.node.selected{outline:2px solid var(--ln-f1d8ff);box-shadow:0 0 28px var(--sh-c05cffaa)}.node.center{width:140px;background:linear-gradient(145deg,var(--cv-7527a9),var(--cv-211331));border-color:var(--ln-d48cff)}
+.detail h3{font:800 29px 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:8px 0}.detailrow{padding:12px 0;border-bottom:1px solid var(--ln-ffffff18);font-size:12px}.detailrow b{display:block;margin-bottom:4px;color:var(--tx-e8caff);text-transform:uppercase;letter-spacing:.8px;font-size:12px}.pathstep{display:flex;gap:9px;align-items:flex-start;margin:11px 0;font-size:12px}
+.certlist{display:grid;gap:9px}.certitem{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--ln-ffffff18);border-radius:3px;background:var(--bg-ffffff05)}.certitem .num{width:31px;height:31px;transform:rotate(45deg);border:1px solid var(--ln-9852c4);background:var(--bg-291537);display:grid;place-items:center;font:800 13px 'Barlow Condensed';flex:none}.certitem .num:before{content:"";}.certitem p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+.chartbars{display:flex;align-items:flex-end;gap:12px;height:160px;padding:12px 5px 0}.barcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:7px}.barcol i{width:min(32px,75%);background:linear-gradient(180deg,var(--bg-e1b5ff),var(--bg-9d2be2) 60%,var(--bg-4c1478));box-shadow:0 0 16px var(--sh-a020f044);border-radius:1px 1px 0 0;min-height:4px}.barcol span{font-size:12px;color:var(--tx-aaa4b4)}.week{display:flex;gap:7px;align-items:center}.day{flex:1;height:35px;border-radius:2px;background:var(--bg-ffffff0a);border:1px solid var(--ln-ffffff12)}.day.on{background:linear-gradient(135deg,var(--cv-a83bed),var(--cv-4c1478));border-color:var(--ln-d18aff);box-shadow:0 0 15px var(--sh-8e2acb55)}
+.rolegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.rolecard{padding:17px;border:1px solid var(--ln-634277);background:linear-gradient(135deg,var(--bg-201629),var(--bg-100d16));position:relative;overflow:hidden}.rolecard:after{content:"";position:absolute;right:-30px;top:-30px;width:85px;height:85px;border:1px solid var(--ln-ffffff22);transform:rotate(45deg)}.rolecard b{display:block;margin:10px 0 4px;font:800 20px 'Barlow Condensed';text-transform:uppercase}.rolecard p{margin:0;color:var(--muted);font-size:12px}
+.listrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--ln-ffffff14)}.listrow:last-child{border:0}.listrow b{font-size:12px}.listrow small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:17px;overflow:auto}.tabs button{border:0;background:none;color:var(--muted);padding:11px 13px;white-space:nowrap;border-bottom:2px solid transparent;text-transform:uppercase;font-size:12px;font-weight:900;letter-spacing:1px}.tabs button.active{color:var(--tx-ffffff);border-color:var(--ln-c56aff)}
+.modalback{position:fixed;inset:0;background:var(--bg-000000dd);z-index:80;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(7px)}.modalback.show{display:flex}.modal{width:min(650px,100%);max-height:88vh;overflow:auto;background:linear-gradient(145deg,var(--bg-21172b),var(--bg-100d16));border:1px solid var(--ln-9a55bf);border-radius:4px;padding:22px;box-shadow:var(--shadow)}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.modalhead h2{margin:0;font:800 30px 'Barlow Condensed';text-transform:uppercase}.close{border:1px solid var(--ln-ffffff2a);background:var(--bg-ffffff12);border-radius:3px;width:34px;height:34px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:15px 0}.formgrid label{display:grid;gap:6px;color:var(--tx-c8bfd1);font-size:12px;text-transform:uppercase;letter-spacing:.7px}.formgrid .full{grid-column:1/-1}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:100;background:var(--bg-291537);border:1px solid var(--ln-c36aff);border-radius:3px;padding:12px 17px;box-shadow:var(--shadow);display:none;font-size:12px;font-weight:700}.empty{padding:30px;text-align:center;color:var(--muted)}.hide{display:none!important}.mobilebar{display:none}
+@media(max-width:900px){.top{gap:8px}.brand{min-width:auto}.topnav{order:3;position:absolute;left:0;right:0;top:77px;background:var(--bg-09080e);border-bottom:1px solid var(--ln-ffffff12);padding:0 12px 7px}.top{height:126px;align-items:flex-start;padding-top:13px}.righttop{margin-left:auto}.wrap{padding-top:22px}.g4{grid-template-columns:repeat(2,1fr)}.eventgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.top{height:112px}.topnav{top:64px}.brandmark{width:40px;height:40px}.brandname{font-size:27px}.rolebtn{padding:8px;font-size:12px}.hero{display:block;padding:23px 18px;min-height:220px}.hero h1{font-size:52px}.hero>.btn{margin-top:16px}.g3,.g2,.g4,.eventgrid{grid-template-columns:1fr}.tree-layout{grid-template-columns:1fr}.treecanvas{min-height:540px}.node{width:97px}.node strong{font-size:12px}.node small{font-size:12px}.rolegrid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.wrap{padding-bottom:95px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--bg-09070ff0);backdrop-filter:blur(18px);border-top:1px solid var(--ln-ffffff20);justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}.mobilebar button{border:0;background:none;color:var(--tx-aaa4b4);font-size:12px;font-weight:800;text-transform:uppercase;display:grid;gap:3px;justify-items:center}.mobilebar button.active{color:var(--tx-d7a4ff)}.mobilebar span{font-size:18px}.topnav{display:none}.righttop{margin-left:auto}.brand small{font-size:12px}}
+
+/* Découverte pratiquants : switch Coachs / Événements */
+.discovery-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px;padding:8px;background:linear-gradient(120deg,var(--bg-1d1427),var(--bg-0d0b12));border:1px solid var(--ln-67427d);box-shadow:0 12px 35px var(--sh-00000055)}
+.discovery-switch button{position:relative;display:flex;align-items:center;gap:13px;text-align:left;padding:15px 18px;background:transparent;border:1px solid transparent;color:var(--tx-b9afc5);font-weight:900;text-transform:uppercase;letter-spacing:1px;clip-path:polygon(0 0,95% 0,100% 20%,100% 100%,5% 100%,0 80%);transition:.2s}
+.discovery-switch button span{font-size:23px;color:var(--tx-c46aff)}.discovery-switch button small{display:block;margin-left:auto;color:var(--tx-9e94a8);font-size:12px;letter-spacing:.3px;text-transform:none;font-weight:600}
+.discovery-switch button.active{background:linear-gradient(110deg,var(--cv-7020a8),var(--cv-321343) 70%,var(--cv-1b1023));border-color:var(--ln-ce8aff);color:var(--cv-ffffff);box-shadow:0 0 25px var(--sh-9a2cdb55),inset 0 1px var(--sh-ffffff55)}
+.coachcard h3{font:800 25px 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:10px 0 0}
+.coach-avatar{width:55px;height:55px;display:grid;place-items:center;margin-bottom:15px;background:linear-gradient(135deg,var(--cv-d9c5e9),var(--cv-7122a8));color:var(--cv-170d20);font:900 20px 'Barlow Condensed';clip-path:polygon(0 0,82% 0,100% 18%,100% 100%,18% 100%,0 82%);box-shadow:0 0 22px var(--sh-a020f044)}
+@media(max-width:620px){.discovery-switch{gap:5px;padding:5px}.discovery-switch button{padding:12px 8px;gap:7px;font-size:12px}.discovery-switch button small{display:none}.discovery-switch button span{font-size:19px}}
+
+/* Identité officielle : éléments extraits de l'image de marque fournie par l'utilisateur */
+.brand.official-brand{min-width:210px;gap:8px;align-items:center}
+.official-mark{display:block;width:55px;height:53px;object-fit:contain;filter:drop-shadow(0 0 11px var(--sh-9d28ec88))}
+.official-wordmark{display:block;width:132px;height:58px;object-fit:contain;object-position:center}
+@media(max-width:620px){.brand.official-brand{min-width:0;gap:5px}.official-mark{width:43px;height:43px}.official-wordmark{width:108px;height:48px}}
+
+/* trois onglets : Coachs, Événements, Mon coach (pratiquant) */
+.discovery-switch{grid-template-columns:repeat(3,minmax(0,1fr))}.discovery-switch button{min-width:0;min-height:44px;white-space:nowrap}
+@media(max-width:420px){.discovery-switch button span{display:none}}
+
+/* bannières compactes hors accueil */
+.hero.compact{min-height:0;padding:18px 24px;margin:0 0 20px}.hero.compact h1{font-size:clamp(30px,4vw,44px);margin:6px 0}.hero.compact p{margin-top:4px}.hero.compact:before{top:-170px}
+/* le filigrane reste en haut à droite, loin des boutons (alignés en bas) */
+.hero:after{bottom:auto;top:10px}.hero.compact:after{display:none}
+@media(max-width:1100px){.hero:after{display:none}}
+/* le titre de la carte ne passe pas sous le nœud du haut */
+.treecanvas:before{top:auto;bottom:10px}
+/* régularité : les cases avaient une largeur nulle */
+.week .barcol{height:auto}.week .day{flex:none;width:100%}
+.avatar{margin:0 8px;flex:none}.avatar>*{transform:rotate(-45deg)}
+.card>.btn{margin-top:14px}.btn+.btn{margin-left:8px}.btn[style*="width:100%"]+.btn{margin-left:0}
+.rowend{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}.listrow>div{min-width:0;overflow-wrap:anywhere}.eventbody h3,.modal h2,.detailrow,.modal p,.eventmeta span{overflow-wrap:anywhere;min-width:0}
+.sendrow{display:flex;gap:8px;margin-top:15px}.sendrow .field{min-width:0}
+.formgrid .field{width:100%;min-width:0}
+.toast{width:max-content;max-width:calc(100% - 24px)}.toast .btn{margin-left:12px}
+.pied{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:0 16px 30px;color:var(--muted);font-size:12px}
+.wrap{padding-bottom:40px}.wrap:focus{outline:none}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+:is(.btn,.node,.discovery-switch button,.event):focus-visible{outline-offset:-5px}
+/* un motif et une couleur par type d'événement */
+.eventcover:before,.eventcover:after{display:none}
+.eventcover{--ev:var(--ev-gathering);background:var(--motif),linear-gradient(135deg,color-mix(in srgb,var(--ev) 55%,var(--cv-100d16)),var(--cv-100d16) 85%)}
+.k-gathering{--motif:repeating-radial-gradient(circle at 85% 15%,transparent 0 20px,color-mix(in srgb,var(--ev) 70%,transparent) 21px 23px)}
+.k-battle{--ev:var(--ev-battle);--motif:repeating-linear-gradient(115deg,transparent 0 22px,color-mix(in srgb,var(--ev) 55%,transparent) 22px 30px)}
+.k-workshop{--ev:var(--ev-workshop);--motif:radial-gradient(color-mix(in srgb,var(--ev) 90%,transparent) 3px,transparent 4px) 0 0/22px 22px}
+.k-camp{--ev:var(--ev-camp);--motif:conic-gradient(from 150deg at 50% 0,color-mix(in srgb,var(--ev) 45%,transparent) 0 60deg,transparent 0) 0 0/48px 42px}
+@media(max-width:1439px) and (min-width:901px){.top{gap:12px;padding:0 18px}.brand.official-brand{min-width:0}.topnav{gap:2px}.topnav button{padding:11px 7px;letter-spacing:0}}
+@media(max-width:900px) and (min-width:621px){.topnav{gap:2px}.topnav button{padding:11px 7px;letter-spacing:0}}
+@media(max-width:700px) and (min-width:621px){.topnav{padding-left:6px;padding-right:6px}.topnav button{padding:11px 5px}}
+@media(max-width:1439px) and (min-width:901px){.top{flex-wrap:wrap;height:auto;padding-top:8px}.topnav{order:3;flex:1 0 100%;padding-bottom:6px}.righttop{margin-left:auto}}
+@media(max-width:620px){.top{height:66px;align-items:center;padding-top:0}.mobilebar{padding-left:2px;padding-right:2px}.mobilebar button{flex:1;min-width:0;padding:0;font-size:12px;font-weight:700;text-transform:none;white-space:nowrap}.wrap{padding-bottom:30px}.pied{padding-bottom:95px}.hero.compact{padding:16px}.hero.compact h1{font-size:32px}.listrow{flex-wrap:wrap}.tabs{flex-wrap:wrap}.toast{bottom:82px}}
+
+/* place réservée : le bouton « Terminer » ne bouge pas sous le doigt quand l'erreur apparaît */
+.t-erreur{flex-basis:100%;min-height:20px;line-height:20px;color:var(--red);font-size:13px}.t-duree .field[aria-invalid=true]{border-color:var(--red)}
+/* chemin mis en avant dans la bibliothèque (biblio.js) : les deux barres de l'appli s'estompent avec le reste */
+.top>*,.mobilebar>*{transition:opacity .18s ease-out}
+html.bx-ombre .top>*,html.bx-ombre .mobilebar>*{opacity:.35}
+@media (prefers-reduced-motion:reduce){.top>*,.mobilebar>*{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><button type="button" class="retour" id="retour" aria-label="Retour" title="Retour" onclick="retourArriere(event)" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="top-tel" id="topTel"></div>
+ <div class="brand official-brand">
+  <svg class="official-mark" viewBox="380 105.5 687 594" aria-hidden="true"><defs><linearGradient id="lg-m1" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" style="stop-color:var(--logo-argent)"/><stop offset="1" style="stop-color:var(--logo-argent2)"/></linearGradient><linearGradient id="lg-m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--logo-vif)"/><stop offset="1" style="stop-color:var(--logo-fonce)"/></linearGradient></defs><g fill="url(#lg-m1)"><path d="M938.5 510 954 510 955.5 512 1057 685 1061 692 1060.5 693.5 845.5 693.5 844 692 817 645 817 643 974.5 642.5 898 511.5 898.5 510ZM409.5 652 492.5 510 549.5 510 550 511 473 643 631.5 643.5 603 693.5 386 693.5 388.5 687Z"/><path fill-rule="evenodd" d="M792 474 790.5 475 790.5 616 743 616 743 425 848 425 848.5 424 724.5 209 599.5 423 599.5 425 705.5 425 705.5 616 657.5 616 657.5 474 513.5 473.5 723.5 111.5 725 111.5 752 158 830 296 932.5 473 932 474Z"/></g><path fill="url(#lg-m2)" d="M783 386 785 389.5 784.5 391.5 662 391.5 668 378 723 285 726 286.5Z"/></svg>
+  <svg class="official-wordmark" viewBox="303.5 717 856.5 239" role="img" aria-label="Nextricks"><defs><linearGradient id="lg-t1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--logo-argent)"/><stop offset="1" style="stop-color:var(--logo-argent2)"/></linearGradient><linearGradient id="lg-t2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--logo-vif)"/><stop offset="1" style="stop-color:var(--logo-fonce)"/></linearGradient></defs><path fill="url(#lg-t1)" fill-rule="evenodd" d="M475 919.5 650.5 919.5 651 922 641.5 950 310 950 309.5 948.5 320 919.5ZM487.5 803 490 796 578 796 577 802 570.5 818.5 482.5 818.5ZM331.5 901 327 901 327 898.5 367 796 394.5 796 395.5 797 423 853 425.5 849.5 445 796.5 473.5 796.5 431.5 901 413.5 900.5 382 835.5 380.5 835.5 379 838.5 356 900.5ZM477.5 901 452.5 900.5 475 838.5 557 838.5 550 859 495.5 859 488 877.5 489 879 552 878.5 552 881.5 544.5 901ZM678 796 691 796 691 797.5 641.5 847 662 894 664 899 663.5 901 634.5 901 619.5 867 618 867 586 900.5 554 900.5 554 899 607 847 606 842 587.5 801.5 586.5 796 614.5 796 628.5 828 633 825 658.5 796.5Z"/><path fill="url(#lg-t2)" fill-rule="evenodd" d="M1135.5 764 1088.5 786.5 1087 785 1091 773.5 1090.5 770.5 752.5 771 750 775.5 694.5 949.5 662 949.5 719 772.5 718 771 658 771 658.5 766 667.5 742.5 1095.5 742 1096 723.5 1097 723 1154 754.5ZM896.5 938 714.5 949.5 716 941.5 723.5 920.5 971 922 1104.5 924.5 1040 930ZM846.5 835.5 842.5 843.5 834 852.5 826 858 814.5 862.5 830 896.5 830.5 901.5 800.5 901.5 785.5 866 771 867 760 901 733 901 750 846 766.5 797.5 768 796 822 796 836.5 800 844.5 806 849.5 817 849.5 824.5ZM413 753 647.5 743 638 771 376 757.5 364.5 756.5 364 755.5 366.5 755ZM781 836 779 845 800 845.5 808.5 844 816 840 818 837.5 821.5 830 821.5 825.5 819.5 821.5 815 818.5 787.5 818.5ZM971.5 897.5 960 902 943.5 904 924 901.5 912.5 896 904.5 887.5 900.5 879.5 899 874 899.5 856 902.5 845 908 833 921.5 816 934.5 806 945.5 800 957.5 796 968.5 794.5 991 796 1001.5 800.5 1011 809 1012.5 812 1009 816 993 828.5 991 828.5 984 821 976.5 818 964 817.5 954 820 944.5 826 938 832.5 933 840 928 854 927.5 864 930 872 933.5 876 941.5 880 959.5 879.5 969.5 875.5 980 869 992 882 992 885 979.5 894ZM1030.5 888 1025.5 901.5 999.5 901.5 999 898.5 1020 837 1032 796.5 1060 796.5 1048 837 1060.5 828 1097 796.5 1129.5 796.5 1123 803.5 1071.5 846.5 1072.5 851 1100 896.5 1101.5 901.5 1069.5 901.5 1047.5 863 1036.5 870ZM878 879 870.5 901.5 844.5 901.5 844 897 877 796.5 904 796 904.5 798.5 898 820Z"/></svg>
+ </div>
+ <nav class="topnav" id="topnav">
+  <button data-page="home" class="active">Accueil</button><button data-page="tree">Arbre</button><button data-page="session">Session</button><button data-page="events">Coachs / Événements</button><button data-page="progress">Progression</button><button data-page="library">Bibliothèque</button>
+ </nav>
+ <div class="righttop"><div class="pts-pc" id="ptsPc"></div><button class="rolebtn" id="roleSwitch">Pratiquant ▾</button><button type="button" class="avatar" id="profil" aria-label="Mon profil" title="Mon profil" onclick="go('pro')"></button></div>
+</header>
+<main class="wrap" id="main" tabindex="-1"></main>
+<footer class="pied"><span>Données de démonstration, enregistrées sur cet appareil uniquement.</span><button class="btn small ghost" id="raz" onclick="demanderRaz()">Remettre à zéro</button></footer>
+<nav class="mobilebar" id="mobilebar"><button data-page="home"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5V14h5v6.5"/></svg></span>Accueil</button><button data-page="tree"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5.5" r="2"/><circle cx="18" cy="18.5" r="2"/><path d="M8 5.5h7a3.25 3.25 0 0 1 0 6.5H9a3.25 3.25 0 0 0 0 6.5h7"/></svg></span>Parcours</button><button data-page="session"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/></svg></span>Session</button><button data-page="events" onclick="state.discoveryTab='coaches'"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.8 2.6-6 6.5-6s6.5 2.2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6c1.9.8 3 2.6 3 5.4"/></svg></span>Coachs</button><button data-page="pro"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg></span>Profil</button></nav>
+<button type="button" class="joko-btn" id="jokoBtn" onclick="joko()" aria-label="Demander à Joko"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11.500" rx="4"/><path d="M12 8V4.500M9 13v1.500M15 13v1.500M1.800 12.500v3M22.200 12.500v3"/><circle cx="12" cy="3.600" r="1"/></svg><b>JOKO</b></button>
+</div>
+<div id="ouverture" role="dialog" aria-modal="true" aria-label="Première ouverture" hidden></div>
+<div class="modalback" id="modalback"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// toute donnée saisie passe par esc() avant d'entrer dans du HTML, attributs compris
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state={page:'home',role:'pratiquant',search:'',selected:'k-900',objectif:'k-900',profil:{nom:'',age:null,ville:'',bio:''},seances:[],recompenses:[],brouillon:{},brouillonDuree:null,notes:{},parcours:[],eventFilter:'Tous',dateFilter:'',placeFilter:'',specFilter:'',formatFilter:'',proTab:'',discoveryTab:'events'};
+// durée d'une session : en minutes, facultative
+const dureeValide=v=>Number.isInteger(v)&&v>=1&&v<=1440;
+const heures=min=>min<60?`${min} min`:`${Math.floor(min/60)} h${min%60?' '+String(min%60).padStart(2,'0'):''}`;
+const JOURS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+const nodes=[
+{id:'base',name:'Fondations',x:50,y:83,status:'done',level:'Acquis',desc:'Contrôle corporel, impulsion, réception et repères de base.',deps:[]},
+{id:'round',name:'Roundoff',x:25,y:65,status:'done',level:'Maîtrisé',desc:'Base acrobatique et transfert d’énergie.',deps:['base']},
+{id:'back',name:'Back tuck',x:75,y:65,status:'done',level:'Réalisé',desc:'Rotation arrière groupée.',deps:['base']},
+{id:'bhs',name:'Back handspring',x:25,y:43,status:'ready',level:'Accessible',desc:'Liaison acrobatique et continuité de rotation.',deps:['round']},
+{id:'cork',name:'Cork',x:75,y:43,status:'ready',level:'Accessible',desc:'Rotation désaxée avec impulsion et repères aériens.',deps:['back','base']},
+{id:'swing',name:'Swing through',x:50,y:24,status:'locked',level:'Verrouillé',desc:'Transition dynamique nécessitant des bases de swing et de contrôle.',deps:['bhs','cork']},
+{id:'triple',name:'Triple Cork',x:50,y:7,status:'locked',level:'Verrouillé',desc:'Mouvement avancé : triple rotation désaxée. Valide d’abord chaque prérequis du chemin.',deps:['swing','cork']}
+];
+/* ---------- arbre des kicks (structure : image « Arbre kick ») ---------- */
+// id : [nom, x, y, description] en pixels de l'image d'origine
+const KICKS={
+base:['Fondations',745,1333,'Contrôle corporel, impulsion, réception et repères de base.'],
+hook:['Hook',513,1192,'Coup de pied en crochet : la jambe tendue passe d’un côté puis revient frapper avec le talon.'],
+balar:['Balayage arrière',677,1192,'La jambe balaie vers l’arrière, souvent mains au sol : prépare les appuis et la rotation.'],
+balav:['Balayage avant',800,1192,'Au sol, la jambe balaie vers l’avant : une brique pour les transitions et les kicks au sol.'],
+round:['Round',1014,1192,'Coup de pied en arc de cercle, de l’extérieur vers l’intérieur. Le premier kick à maîtriser avant le tornado.'],
+sidekick:['Sidekick',1237,1189],
+swingc:['Swing concept',1397,1110,'Fondation : le principe du swing, utile avant le Swing Sidekick et le Gainer.'],
+compasso:['Compasso',304,1064],
+'skip-hook':['Skip Hook',441,1010,'Hook kick précédé d’un petit saut qui prépare le kick et donne du rythme.'],
+360:['360',568,1064],
+'360-hyper':['360 Hyper',568,937],
+palmkick:['Palmkick',732,1064,'Kick avec appui d’une main au sol : tu lances la jambe en gardant le contrôle.'],
+reversao:['Reversao',695,964],
+ekick:['E-kick',814,964,'Kick lancé depuis un appui sur les mains, avec un changement de jambe.'],
+lazyboy:['Lazyboy',941,1130],
+tornado:['Tornado',941,1064,'Le kick sauté fondateur : un pas, puis un saut avec rotation de 360° et un coup de pied circulaire en l’air.'],
+540:['540',996,955,'Kick sauté qui tourne de 540° (un tour et demi), réception sur la jambe de kick.'],
+blaster:['Blaster Scoot',1122,1064,'Scoot avec balayage, appuyé sur la souplesse et le Round.'],
+kaiden:['Kaiden',1122,946],
+'swing-sidekick':['Swing Sidekick',1266,1061],
+flik:['Flik-Flak',1233,955,'Séquence de kicks : swing, kick, switch kick, switch kick, réception. Ce n’est pas un back handspring.'],
+machine:['Machine',195,955,'Mouvement d’appui sur les mains.'],
+spyder:['Spyder',49,855],
+coindrop:['Coin Drop',195,855,'Mouvement issu du breakdance.'],
+raiz:['Raiz',304,876,'Rotation à plat, corps horizontal, issue de la capoeira.'],
+narabong:['Narabong',441,882,'Un tornado précédé d’un skip hook, le tout dans la même rotation.'],
+feilong:['Feilong',568,818],
+mcdirty:['McDirty',195,636],
+'feilong-knife':['Feilong Knife',359,636],
+wacknife:['Wacknife',1169,818,'Mélange un 540, la séquence du Flik-Flak et un E-kick.'],
+shaolin:['Shaolin Cross',1306,818],
+gainer:['Gainer',1498,864,'Salto arrière en avançant : tu pars sur une jambe, l’autre se lance vers le haut.'],
+lotus:['Lotus',1578,733],
+720:['720',996,723,'Kick à 720° (deux tours) : la jambe d’appel balaie et frappe pendant la rotation.'],
+'720-double':['720 Double',1165,708,'Variante avancée du 720.'],
+sideswipe:['Sideswipe',532,704,'Swipe latéral, accessible depuis le 540 ou le Raiz.'],
+parafuso:['Parafuso',723,704],
+paraknife:['Paraknife',764,575],
+dleg:['Dleg',880,576],
+jacknife:['Jacknife',632,627,'Enchaîne un tornado avec un second coup de pied circulaire extérieur.'],
+stabnife:['Stabnife',1323,624],
+'swing-900':['Swing 900',1379,718,'Kick de 900° lancé par un swing.'],
+900:['900',996,591,'Kick à 900° (deux tours et demi) : 360° au sol puis 540° en l’air.'],
+'swipe-knife':['Swipe Knife',460,576],
+cork:['Cork',1498,563,'Rotation arrière hors axe avec vrille. Demande un bon Gainer.'],
+dragonfly:['Dragonfly Cork',1669,486,'Un cork avec kick dragonfly.'],
+snapuswipe:['Snapuswipe',532,508],
+'900-hyper':['900 Hyper',996,494,'Un 900 avec réception sur la jambe opposée, pour repartir directement dans un autre trick.'],
+'900-swipe':['900 Swipe',863,453],
+'900-snapu':['900 Snapu',863,264],
+'900-rodeo':['900 Rodeo',1249,494],
+'cheat-plate':['Cheat Plate',1340,404],
+afrotwist:['Afrotwist',1340,264],
+'snapu-hyper':['Snapu Hyper',532,400],
+'double-snapu':['Double Snapu',444,289],
+snapuknife:['Snapuknife',625,285],
+1080:['1080',996,399,'Trois tours complets et un kick en fin de rotation. Demande de la hauteur.'],
+hurriken:['Hurriken Kick',1165,317],
+1260:['1260',996,285,'Trois tours et demi.'],
+1440:['1440',996,161,'Quatre tours complets.'],
+1620:['1620',996,30,'Quatre tours et demi : le sommet de l’arbre.']
+};
+// « a>b x,y x,y » : a mène à b, en passant par ces points. « a=b » : les deux figures se nourrissent, sans se bloquer.
+const LIENS_KICKS=`base>hook|base>balar|base>balav|base>round|base>sidekick 1237,1333
+hook>compasso 304,1192|hook>skip-hook 477,1100|hook>360 541,1100|compasso>machine 195,1064|compasso>raiz|machine>spyder 49,955|machine>coindrop
+raiz>sideswipe 340,716|skip-hook>narabong|skip-hook>720 372,1010 372,763 996,763|narabong>jacknife 441,627
+360>360-hyper|360-hyper>feilong|feilong>mcdirty 195,818|feilong>feilong-knife 322,818
+balar>palmkick 705,1130|palmkick>reversao|palmkick>ekick|ekick>wacknife 790,900 1142,900
+round>tornado 1014,1064|round>blaster 1122,1192|lazyboy>tornado|blaster>kaiden
+tornado>narabong 880,1064 880,882|tornado>feilong 880,1064 880,818|tornado>540
+540>720|540>sideswipe 905,955 905,748 532,748|540>parafuso 905,955 905,748 723,748|540>wacknife 1069,955 1069,818|540>jacknife 1069,955 1069,628
+720>900|720>jacknife 860,723 860,612|720>1080 1090,723 1090,408|720>720-double 1060,712|900>900-hyper|900>900-rodeo 1011,545 1225,545|900=swing-900 1250,591 1250,723
+900-hyper>1080|900-hyper>900-swipe 863,494|900-swipe>900-snapu|1080>1260|1080>hurriken 1078,388 1078,313|720-double>hurriken|1260>1440|1440>1620
+900-rodeo>cheat-plate 1340,494|cheat-plate>afrotwist
+sideswipe>swipe-knife 494,650|sideswipe>snapuswipe|jacknife>swipe-knife 632,563|swipe-knife>snapuswipe 460,518|snapuswipe>snapu-hyper|snapu-hyper>double-snapu 444,400|snapu-hyper>snapuknife 625,400
+parafuso>paraknife 755,650|parafuso>dleg 880,704
+sidekick>swing-sidekick 1242,1130|sidekick>dragonfly 1669,1189|swingc>swing-sidekick 1332,1110 1332,1049|swingc>gainer 1513,1110|swing-sidekick>flik 1242,1010
+flik>wacknife 1197,890|flik>shaolin 1265,890|flik>swing-900 1388,955|flik>stabnife 1233,636|stabnife>jacknife 1258,624 1258,644
+gainer>shaolin 1402,864 1402,818|gainer>cork|gainer>lotus 1578,864|shaolin>lotus 1307,773 1472,773 1472,733|swing-900>cork 1388,563|cork>dragonfly 1498,486`
+ .split(/[|\n]/).map(l=>{const [,de,sens,vers,via]=l.trim().match(/^([\w-]+)([>=])([\w-]+)(.*)$/);return {de,vers,double:sens==='=',via:via.trim()?via.trim().split(' ').map(p=>p.split(',').map(Number)):[]}});
+const CARTE={w:2330,h:1770},carteXY=([x,y])=>[(x+40)*1.3,(y+30)*1.25];
+const ACQUIS=['base','hook','balar','balav','round','sidekick','swingc','lazyboy','360','palmkick','tornado','skip-hook'];
+for(const [id,[name,x,y,desc]] of Object.entries(KICKS)){
+ const deps=LIENS_KICKS.filter(l=>l.vers===id&&!l.double).map(l=>l.de),[cx,cy]=carteXY([x,y]);
+ const status=ACQUIS.includes(id)?'done':deps.every(d=>ACQUIS.includes(d))?'ready':'locked';
+ nodes.push({id:'k-'+id,arbre:'kicks',name,x:cx/CARTE.w*100,y:cy/CARTE.h*100,status,level:{done:'Acquis',ready:'Accessible',locked:'Verrouillé'}[status],desc:desc||'Description à compléter.',deps:deps.map(d=>'k-'+d),
+  lies:LIENS_KICKS.filter(l=>l.double&&(l.de===id||l.vers===id)).map(l=>'k-'+(l.de===id?l.vers:l.de))});
+}
+function liensKicks(){
+ const L=60,H=30,R=30,entre=(v,c,d)=>Math.abs(v-c)<d,f=p=>p.map(Math.round).join(' ');
+ // point de sortie sur le bord de la case, du côté du point visé
+ const bord=([cx,cy],[px,py])=>entre(py,cy,H)?[cx+Math.sign(px-cx)*L,py]:entre(px,cx,L)?[px,cy+Math.sign(py-cy)*H]:[cx,cy+Math.sign(py-cy)*H];
+ const vers=(a,b,d)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,k=Math.min(d,l/2)/l;return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]};
+ return LIENS_KICKS.map(({de,vers:fin,via,double})=>{
+  const a=carteXY(KICKS[de].slice(1,3)),b=carteXY(KICKS[fin].slice(1,3)),v=via.map(carteXY);
+  const pts=[bord(a,v[0]||[a[0],b[1]]),...v,bord(b,v.at(-1)||[b[0],a[1]])],n=pts.length-1;
+  let d='M'+f(pts[0]);
+  if(n===1){const m=(pts[0][1]+pts[1][1])/2;d+=`C${f([pts[0][0],m])} ${f([pts[1][0],m])} ${f(pts[1])}`}
+  else{for(let i=1;i<n;i++)d+=`L${f(vers(pts[i],pts[i-1],R))}Q${f(pts[i])} ${f(vers(pts[i],pts[i+1],R))}`;d+='L'+f(pts[n])}
+  return `<path class="halo" d="${d}"/><path d="${d}" data-de="k-${de}" data-vers="k-${fin}"${double?' class="double"':''}/>`}).join('');
+}
+// figures acquises au premier lancement : un exemple, modifiable dans l'arbre
+for(const n of nodes)if(n.status==='done')n.niveau=n.level;
+const ACQUIS_EXEMPLE=nodes.filter(n=>n.status==='done').map(n=>n.id);
+state.acquis=[...ACQUIS_EXEMPLE];
+const noeud=id=>nodes.find(n=>n.id===id);
+function amont(id,vus=new Set()){noeud(id).deps.forEach(d=>{if(!vus.has(d)){vus.add(d);amont(d,vus)}});return [...vus]}
+const KINDS=['Gathering','Battle','Workshop','Camp'];
+const certs=[['Découvert','Connaît le mouvement, son nom et ses principes.'],['En apprentissage','Travail actif, avec réussite encore irrégulière.'],['Réalisé','Au moins une exécution validée selon les critères du mouvement.'],['Maîtrisé','Exécution reproductible, contrôlée et suffisamment régulière.'],['Certifié par un coach','Validation nominative par un coach, datée et associée à des critères.']];
+const demoEvents=[
+{id:1,title:'European Tricking Gathering',kind:'Gathering',debut:'2027-06-18',fin:'2027-06-20',city:'Lyon, France',price:'À partir de 45 €',spots:'Places disponibles',desc:'Trois jours de sessions, rencontres, workshops et échanges autour du tricking.',org:'Nextricks Community'},
+{id:2,title:'Open Battle Session',kind:'Battle',debut:'2027-01-24',fin:'2027-01-24',city:'Paris, France',price:'12 €',spots:'Inscriptions ouvertes',desc:'Battle ouverte avec format self-battle, sessions libres et rencontres.',org:'Urban Movement'},
+{id:3,title:'Tricking Fundamentals Camp',kind:'Workshop',debut:'2027-02-06',fin:'2027-02-07',city:'Bruxelles, Belgique',price:'65 €',spots:'Quelques places',desc:'Un week-end consacré aux bases, aux transitions et à la construction de progressions.',org:'Flow Lab'},
+{id:4,title:'Summer Acro Camp',kind:'Camp',debut:'2027-07-10',fin:'2027-07-15',city:'Bordeaux, France',price:'Sur réservation',spots:'Préinscriptions',desc:'Camp intensif mêlant acrobatie, tricking, mobilité et entraînement collectif.',org:'Acro Collective'}
+];
+
+const coaches=[
+{id:1,name:'Alex Martin',specialty:'Tricking · Corks · Transitions',city:'Paris, France',format:'Présentiel & en ligne',price:'À partir de 35 €',bio:'Accompagnement technique, construction de combos et progression individualisée.',tag:'TECHNIQUE'},
+{id:2,name:'Maya Laurent',specialty:'Kicks · Flexibilité active · Flow',city:'Lyon, France',format:'Présentiel',price:'À partir de 40 €',bio:'Travail des kicks, précision, amplitude et qualité d’exécution.',tag:'KICKS'},
+{id:3,name:'Nolan Reyes',specialty:'Acrobatie · Basics · Inversions',city:'En ligne',format:'Coaching vidéo',price:'À partir de 25 €',bio:'Analyse vidéo et construction de prérequis adaptés à ton objectif.',tag:'ACRO'}
+];
+
+// âge : nombre entier de 4 à 99, gardé sur l'appareil
+function ageValide(n){return Number.isInteger(n)&&n>=4&&n<=99}
+function lireAge(champ){const v=champ.value.trim();return /^\d{1,2}$/.test(v)?+v:NaN}
+const ROLES={
+pratiquant:{nom:'Pratiquant',titre:'Mon espace & mes échanges',intro:'Tes échanges, tes demandes de réservation et les factures que tu as reçues.',tabs:[['messages','Échanges'],['reservations','Réservations'],['billing','Mes factures']]},
+coach:{nom:'Coach',titre:'Espace coach',intro:'Tes élèves, tes séances, tes messages et ta facturation.',tabs:[['overview','Vue d’ensemble'],['messages','Messages'],['students','Élèves & séances'],['billing','Facturation']],suivi:[['Élèves actifs','Personnes suivies',18],['Séances à venir','Réservations confirmées',7],['Demandes en attente','À traiter',3],['Vidéos à commenter','Retours techniques à faire',4]]},
+salle:{nom:'Salle',titre:'Espace salle',intro:'Tes adhérents, tes cours, tes annonces et ta facturation.',tabs:[['overview','Vue d’ensemble'],['messages','Annonces'],['students','Adhérents & cours'],['billing','Facturation']],suivi:[['Adhérents actifs','Abonnements en cours',64],['Cours cette semaine','Au planning',9],['Réservations de créneaux','Cette semaine',31]]},
+organisateur:{nom:'Organisateur',titre:'Espace organisateur',intro:'Tes événements, tes inscrits, tes annonces et ta facturation.',tabs:[['overview','Vue d’ensemble'],['messages','Annonces'],['students','Événements & inscrits'],['billing','Facturation']],suivi:[['Inscrits','Toutes sessions confondues',42],['Demandes en attente','À traiter',5]]}
+};
+const demoMessages=[{role:'pratiquant',from:'Urban Movement',text:'Les inscriptions à la prochaine session sont ouvertes.',time:'Aujourd’hui · 10:42'},{role:'pratiquant',from:'Coach Alex',text:'J’ai ajouté un retour sur ta dernière vidéo.',time:'Hier · 18:20'},{role:'coach',from:'Sam (élève)',text:'Je t’ai envoyé ma vidéo de cork.',time:'Hier · 19:05'},{role:'salle',from:'Lina (adhérente)',text:'Le créneau du jeudi est-il maintenu ?',time:'Hier · 12:10'},{role:'organisateur',from:'Participant',text:'Y a-t-il un tarif de groupe ?',time:'Hier · 09:30'}];
+const demoRecues=[{num:'FAC-2027-002',client:'Coach Alex',detail:'Coaching individuel · 1 h',amount:35,status:'Payée'},{num:'FAC-2027-003',client:'Urban Movement',detail:'Inscription battle',amount:12,status:'En attente'}];
+const demoInvoices=[{role:'coach',num:'FAC-2027-004',client:'M. Dupont',detail:'Coaching individuel · 1 h',amount:70,status:'Payée'},{role:'coach',num:'FAC-2027-005',client:'Association Flow',detail:'Workshop · 2 h',amount:130,status:'En attente'},{role:'salle',num:'FAC-2027-006',client:'L. Bernard',detail:'Abonnement trimestriel',amount:90,status:'En attente'},{role:'organisateur',num:'FAC-2027-007',client:'Flow Lab',detail:'Stand partenaire',amount:150,status:'Payée'}];
+
+/* ---------- sauvegarde : une clé, versionnée, ce qui est invalide est ignoré ---------- */
+const CLE='landit-etat', VERSION=1;
+const ajouts={events:[],messages:[],invoices:[],reservations:[]};
+const txt=v=>typeof v==='string', num=v=>Number.isFinite(v), role=v=>Object.hasOwn(ROLES,v);
+const iso=v=>txt(v)&&/^\d{4}-\d\d-\d\d$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().startsWith(v);
+const SCHEMA={
+events:{id:num,title:txt,kind:v=>KINDS.includes(v),debut:iso,fin:iso,city:txt,price:txt,spots:txt,desc:txt,org:txt},
+messages:{id:num,role,from:txt,text:txt,time:txt},
+invoices:{id:num,role,num:txt,client:txt,detail:txt,amount:v=>v===null||num(v),status:txt},
+reservations:{id:num,title:txt,debut:iso,fin:iso}
+};
+const copie=v=>JSON.parse(JSON.stringify(v)), egal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const instantane=()=>copie({role:state.role,objectif:state.objectif,parcours:state.parcours,acquis:state.acquis,profil:state.profil,seances:state.seances,recompenses:state.recompenses,brouillon:state.brouillon,brouillonDuree:state.brouillonDuree,notes:state.notes,...ajouts});
+const DEFAUTS=instantane();
+// texte enregistré -> état complet et vérifié, ou null si rien n'est lisible
+function lireEtat(brut){
+ try{
+  const s=JSON.parse(brut),e=copie(DEFAUTS);
+  if(!s||s.v!==VERSION)return null;
+  if(role(s.role))e.role=s.role;
+  if(noeud(s.objectif))e.objectif=s.objectif;
+  const suivi=x=>noeud(x?.id)&&num(x.reps)&&x.reps>0;
+  if(Array.isArray(s.seances))e.seances=s.seances.filter(x=>iso(x?.jour)&&Array.isArray(x.figures)&&x.figures.some(suivi)).map(x=>({...(num(x.id)&&{id:x.id}),jour:x.jour,figures:x.figures.filter(suivi).map(({id,reps})=>({id,reps})),...(dureeValide(x.duree)&&{duree:x.duree})}));
+  if(dureeValide(s.brouillonDuree))e.brouillonDuree=s.brouillonDuree;
+  if(Array.isArray(s.recompenses))e.recompenses=[...new Set(s.recompenses.filter(iso))];
+  e.brouillon=Object.fromEntries(Object.entries(s.brouillon||{}).filter(([id,reps])=>suivi({id,reps})));
+  e.notes=Object.fromEntries(Object.entries(s.notes||{}).filter(([id,v])=>noeud(id)&&txt(v)).map(([id,v])=>[id,v.slice(0,400)]));
+  if(Array.isArray(s.acquis))e.acquis=[...new Set(s.acquis.filter(noeud))];
+  for(const k of ['nom','ville','bio'])if(txt(s.profil?.[k]))e.profil[k]=s.profil[k].slice(0,300);
+  if(ageValide(s.profil?.age))e.profil.age=s.profil.age;
+  if(Array.isArray(s.parcours))e.parcours=[...new Set(s.parcours.filter(noeud))];
+  for(const [cle,champs] of Object.entries(SCHEMA))if(Array.isArray(s[cle]))
+   e[cle]=s[cle].filter(x=>x&&Object.entries(champs).every(([k,ok])=>ok(x[k]))).map(x=>Object.fromEntries([...Object.keys(champs),...(cle==='reservations'&&num(x.event)?['event']:[])].map(k=>[k,x[k]])));
+  return e;
+ }catch{return null}
+}
+function appliquerEtat(e){
+ e=copie(e);if(e.brouillonDuree!==state.brouillonDuree)state.dureeTexte=state.dureeErreur=null;
+ for(const k of Object.keys(e))(k in ajouts?ajouts:state)[k]=e[k];
+ recalculer();
+}
+/* deux fenêtres ouvertes : base = dernier état commun avec le stockage. Seul ce qui a changé ici depuis
+   est reporté sur ce que l'autre fenêtre a écrit ; un élément retiré d'un côté ne revient donc pas. */
+let base=copie(DEFAUTS),dernierBrut=null;
+function charger(){
+ try{dernierBrut=localStorage.getItem(CLE)}catch{return}
+ const e=lireEtat(dernierBrut);if(e){base=copie(e);appliquerEtat(e)}
+}
+const fusionValeur=(b,m,t)=>egal(m,b)?t:m;
+function fusionCarte(b,m,t){
+ return Object.fromEntries([...new Set([...Object.keys(t),...Object.keys(m)])].map(k=>[k,fusionValeur(b[k]??null,m[k]??null,t[k]??null)]).filter(([,v])=>v!==null));
+}
+// les sessions d'avant cette version n'ont pas d'id : leur contenu et leur rang en tiennent lieu
+function parCle(liste){
+ const vus={},m=new Map();
+ liste.forEach(x=>{let c=typeof x==='string'?x:String(x.id??JSON.stringify(x));vus[c]=(vus[c]||0)+1;m.set(c+'|'+vus[c],x)});
+ return m;
+}
+function fusionListe(b,m,t,enTete){
+ const B=parCle(b),M=parCle(m),T=parCle(t);
+ const gardes=[...T].filter(([c])=>!B.has(c)||M.has(c)).map(([,x])=>x);
+ // même id créé des deux côtés pour deux éléments différents : celui d'ici en reçoit un autre
+ const neufs=[...M].filter(([c,x])=>!B.has(c)&&(!T.has(c)||(num(x.id)&&!egal(x,T.get(c))))).map(([c,x])=>T.has(c)?{...x,id:nouvelId()}:x);
+ return enTete?[...neufs,...gardes]:[...gardes,...neufs];
+}
+function fusion(b,m,t){
+ const e={};
+ for(const k of ['role','objectif','brouillonDuree'])e[k]=fusionValeur(b[k],m[k],t[k]);
+ for(const k of ['profil','brouillon','notes'])e[k]=fusionCarte(b[k],m[k],t[k]);
+ for(const k of ['parcours','acquis','recompenses','seances','events'])e[k]=fusionListe(b[k],m[k],t[k]);
+ for(const k of ['messages','invoices','reservations'])e[k]=fusionListe(b[k],m[k],t[k],true);
+ // une seule demande par événement : celle déjà enregistrée l'emporte
+ const uniques=new Map();for(const x of [...t.reservations,...e.reservations])if(x.event!==undefined&&!uniques.has(x.event)&&e.reservations.some(y=>y.id===x.id))uniques.set(x.event,x.id);
+ e.reservations=e.reservations.filter(x=>x.event===undefined||uniques.get(x.event)===x.id);
+ return e;
+}
+// stockage vidé ailleurs (remise à zéro) = état de départ ; contenu illisible = rien de neuf
+const etatStocke=brut=>brut===null?copie(DEFAUTS):lireEtat(brut)||copie(base);
+const signaler=(nom,detail)=>document.dispatchEvent(new CustomEvent(nom,{detail}));
+const ECHEC='Sauvegarde impossible : le stockage de cet appareil est plein ou bloqué.';
+// renvoie true seulement si l'écriture a réussi ; en cas d'échec rien n'est considéré comme enregistré
+function sauver(cle,echec=ECHEC){
+ try{
+  const brut=localStorage.getItem(CLE),fusionne=brut!==dernierBrut,e=fusionne?fusion(base,instantane(),etatStocke(brut)):instantane();
+  const texte=JSON.stringify({v:VERSION,...e});
+  localStorage.setItem(CLE,texte);
+  dernierBrut=texte;base=e;
+  if(fusionne){appliquerEtat(e);setTimeout(rafraichir)}
+ }catch{toast(echec);return false}
+ signaler('landit:donnees',{cle});annoncerPoints();
+ return true;
+}
+// fait une action et l'enregistre ; si l'écriture échoue, tout revient comme avant
+function tenter(cle,faire,echec){
+ const avant=instantane();faire();
+ if(sauver(cle,echec))return true;
+ appliquerEtat(avant);return false;
+}
+// reprend ce qu'une autre fenêtre a écrit
+function relire(){
+ let brut;try{brut=localStorage.getItem(CLE)}catch{return}
+ if(brut===dernierBrut)return;
+ const autre=etatStocke(brut),avant=profilCommun();
+ appliquerEtat(fusion(base,instantane(),autre));base=autre;dernierBrut=brut;
+ const apres=profilCommun();
+ // la bibliothèque ne lit le profil qu'à son ouverture : on la recharge seulement s'il a changé
+ const recharge=avant.nom!==apres.nom||avant.role!==apres.role||(avant.objectif!==apres.objectif&&state.page==='home');
+ if(!recharge||!cadreBiblio())rafraichir();
+ else if(cadreOccupe()){profilPerime??={nom:avant.nom,role:avant.role};majEntete()}
+ else render();
+}
+/* saisie, fichier, fiche ou vidéo en cours dans la bibliothèque : le rechargement attend la fin.
+   profilPerime = ce que le cadre croit encore ; il ne doit pas le renvoyer par-dessus le nouveau profil */
+let profilPerime=null;
+function cadreOccupe(){
+ try{
+  const f=cadreBiblio(),c=f.contentWindow,a=document.activeElement===f&&c.document.activeElement;
+  return !!(c.occupe?.()||c.document.getElementById('sheet')||a&&a.matches('input,textarea,select')||c.eval('typeof AT_PENDING_VIDEO!=="undefined"&&!!AT_PENDING_VIDEO'));
+ }catch{return false}
+}
+setInterval(()=>{if(profilPerime&&!cadreOccupe())render()},1000);
+/* Remise à zéro dans une autre fenêtre, annoncée avant d'effacer : cette fenêtre décharge la Bibliothèque
+   (elle réécrirait l'ancien profil), puis repart de rien quand tout est effacé. */
+let razAilleurs=false;
+const dechargerBiblio=()=>$$('#accueilBiblio,#coachBiblio,#legacyLandit,.mo-ghost').forEach(f=>f.remove());
+addEventListener('storage',e=>{
+ try{if(e.storageArea&&e.storageArea!==localStorage)return}catch{return}
+ if(e.key===CLE_RAZ){if(e.newValue){razAilleurs=true;dechargerBiblio()}else location.reload();return}
+ if(razAilleurs)return;
+ if(e.key===CLE||e.key===null)relire();
+ if(e.key===CLE_BIBLIO||e.key===null)majEntete();
+ if(e.key===CLE_PHOTO){majEntete();if(state.page==='pro')rafraichir()}
+});
+// toujours croissant, donc unique dans cette fenêtre même à la même milliseconde ; entre fenêtres, voir fusionListe
+let dernierId=0;
+const nouvelId=()=>dernierId=Math.max(Date.now()+Math.random(),dernierId+.01);
+
+/* ---------- dates ---------- */
+const jour=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fmtDate=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const periode=e=>fmtDate.formatRange(new Date(e.debut),new Date(e.fin));
+const tousEvents=()=>[...demoEvents,...ajouts.events].sort((a,b)=>a.debut.localeCompare(b.debut));
+const aVenir=()=>tousEvents().filter(e=>e.fin>=jour(new Date()));
+const pays=ville=>ville.includes(',')&&ville.split(',').pop().trim()||'Autre';
+function dansPeriode(e){
+ if(!state.dateFilter)return true;
+ const n=new Date();
+ if(state.dateFilter==='mois')return e.debut<=jour(new Date(n.getFullYear(),n.getMonth()+1,0))&&e.fin>=jour(new Date(n.getFullYear(),n.getMonth(),1));
+ return e.debut<=jour(new Date(n.getFullYear(),n.getMonth()+3,n.getDate()))&&e.fin>=jour(n);
+}
+const contient=(texte,q)=>texte.toLowerCase().includes(q.toLowerCase());
+const eventsFiltres=()=>aVenir().filter(e=>(state.eventFilter==='Tous'||e.kind===state.eventFilter)&&(!state.placeFilter||pays(e.city)===state.placeFilter)&&dansPeriode(e)&&contient(`${e.title} ${e.city} ${e.org}`,state.search));
+const coachsFiltres=()=>coaches.filter(c=>contient(`${c.name} ${c.specialty} ${c.city}`,state.search)&&contient(c.specialty,state.specFilter)&&contient(`${c.format} ${c.city}`,state.formatFilter));
+const pluriel=(n,mot)=>`${n} ${mot}${n>1?'s':''}`;
+const select=(cle,label,options,maj)=>`<select class="field" aria-label="${label}" onchange="state.${cle}=this.value;${maj}()">${options.map(([v,t])=>`<option value="${esc(v)}" ${state[cle]===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+
+/* ---------- toast, suppression, fenêtres ---------- */
+function toast(t,opt){
+ const el=$('#toast');el.textContent=t;
+ if(opt?.action){const b=document.createElement('button');b.type='button';b.className='btn small';b.textContent=opt.action;b.onclick=()=>{el.style.display='none';opt.faire()};el.append(b)}
+ el.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>el.style.display='none',opt?.action?6000:2600);
+}
+// l'id de l'événement fait foi ; les réservations d'avant n'ont que le titre et la date
+const memeResa=(a,b)=>a.event!==undefined&&b.event!==undefined?a.event===b.event:a.title===b.title&&a.debut===b.debut;
+const memeElement=(a,b,cle)=>a===b||(a.id!==undefined&&a.id===b.id)||(cle==='reservations'&&memeResa(a,b));
+const listeDe=cle=>cle==='parcours'?state.parcours:ajouts[cle];
+function retirer(i,cle){
+ const x=listeDe(cle)[i];
+ if(!tenter(cle,()=>listeDe(cle).splice(i,1),'Suppression non enregistrée : le stockage de cet appareil est plein ou bloqué.'))return;
+ render();
+ toast('Élément supprimé',{action:'Annuler',faire:()=>{if(listeDe(cle).some(y=>memeElement(y,x,cle)))return;if(tenter(cle,()=>listeDe(cle).splice(i,0,x)))render()}});
+}
+function supprimer(cle,id){
+ const i=ajouts[cle].findIndex(x=>x.id===id);
+ if(i<0)return;
+ closeModal();retirer(i,cle);
+}
+function retirerParcours(id){const i=state.parcours.indexOf(id);if(i>=0)retirer(i,'parcours')}
+const btnSuppr=(cle,id,nom)=>`<button class="btn small ghost" onclick="supprimer('${cle}',${id})" aria-label="Supprimer ${esc(nom)}">Supprimer</button>`;
+let retourFocus=null;
+const focusables=()=>$$('#modal :is(button,input,select,textarea,[href])');
+function openModal(content){
+ const fond=$('#modalback');
+ if(!fond.classList.contains('show'))retourFocus=document.activeElement;
+ $('#modal').innerHTML=content;$('#modal').setAttribute('aria-labelledby','modaltitle');$('#modal h2').id='modaltitle';
+ fond.classList.add('show');$('.app').inert=true;
+ (focusables().find(e=>!e.classList.contains('close'))||focusables()[0])?.focus();
+}
+function closeModal(){
+ const fond=$('#modalback');
+ if(!fond.classList.contains('show'))return;
+ fond.classList.remove('show');$('.app').inert=false;
+ (retourFocus?.isConnected&&retourFocus!==document.body?retourFocus:$('#main')).focus({preventScroll:true});
+}
+const entete=(sur,titre)=>`<div class="modalhead"><div><div class="eyebrow">${esc(sur)}</div><h2>${esc(titre)}</h2></div><button class="close" onclick="closeModal()" aria-label="Fermer">✕</button></div>`;
+const detail=(t,v)=>`<div class="detailrow"><b>${t}</b>${esc(v)}</div>`;
+document.addEventListener('keydown',e=>{
+ if(!$('#modalback').classList.contains('show')){
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.event')){e.preventDefault();e.target.click()}
+  return;
+ }
+ if(e.key==='Escape'){e.preventDefault();closeModal()}
+ if(e.key==='Tab'){const f=focusables(),bord=e.shiftKey?f[0]:f.at(-1);if(document.activeElement===bord||!$('#modal').contains(document.activeElement)){e.preventDefault();(e.shiftKey?f.at(-1):f[0]).focus()}}
+});
+
+/* ---------- flèche retour : un seul historique, en mémoire, pour l'appli et la Bibliothèque ----------
+   Une entrée = l'écran quitté, avec son défilement et ses filtres. Elle vient de render() (pages et onglets de l'appli)
+   ou de la Bibliothèque (etapeBiblio, biblio.js). Le bouton retour du navigateur n'est pas touché. */
+const histo=[];
+let affiche=null,roleSuivi='pratiquant',enRetour=false,aPoser=null,panneauOuvert=false;
+const FILTRES_APPLI=['search','eventFilter','dateFilter','placeFilter','specFilter','formatFilter','proTab'];
+const ongletVu=()=>state.page!=='events'?'':state.role==='pratiquant'?state.discoveryTab:'events';
+const fenetreBiblio=()=>cadreBiblio()?.contentWindow;
+const lieuCadre=()=>{try{return fenetreBiblio()?.photoBiblio?.()||null}catch{return null}};
+const dansCadre=e=>e.page==='library'||e.onglet==='mycoach';
+const cleEcran=e=>e.page+'|'+e.onglet+'|'+(e.page==='library'?e.b&&[e.b.tab,e.b.screen,e.b.param,e.b.sous].join('|'):e.onglet==='mycoach'&&e.b?.screen||'');
+const filtresVus=()=>Object.fromEntries(FILTRES_APPLI.map(k=>[k,state[k]]));
+/* l'écran affiché, tel qu'il est : à prendre avant de le redessiner */
+function photoEcran(){
+ if(!affiche)return null;
+ const e={...affiche,y:scrollY,f:filtresVus(),b:lieuCadre()||(dansCadre(affiche)&&cibleBiblio?.etat)||null};
+ const champ=$('#main .filters .search');if(champ)e.f.search=champ.value;
+ if(e.page==='tree')e.arbre={choisi:state.selected,fiche:ficheOuverte,vue:{...vue}};
+ return e;
+}
+function empiler(e){histo.push(e);if(histo.length>60)histo.shift()}
+// un autre rôle n'a pas les mêmes écrans : on repart de rien
+function purger(){if(state.role===roleSuivi)return false;roleSuivi=state.role;histo.length=0;return true}
+function majRetour(){
+ purger();
+ const ici=photoEcran();
+ // un écran retombé sur celui d'avant (onglet déjà ouvert retouché, Bibliothèque rechargée) : l'étape ne mènerait nulle part
+ while(histo.length&&ici&&(ici.b||!dansCadre(ici))&&cleEcran(histo.at(-1))===cleEcran(ici))histo.pop();
+ $('#retour').hidden=!histo.length&&!ici?.b?.screen;
+}
+function noterEcran(avant){
+ affiche={page:state.page,onglet:ongletVu()};
+ if(!purger()&&avant&&!enRetour&&(avant.page!==affiche.page||avant.onglet!==affiche.onglet))empiler(avant);
+ majRetour();
+}
+/* la Bibliothèque vient de changer d'écran ; parNavigateur : c'est le bouton retour du navigateur qui l'a fait */
+function etapeBiblio(avant,parNavigateur){
+ if(!affiche||purger())return;
+ const ici=parNavigateur&&photoEcran(),i=ici?histo.map(cleEcran).lastIndexOf(cleEcran(ici)):-1;
+ if(i>=0)histo.length=i;else empiler({...affiche,y:avant.py,f:filtresVus(),b:avant});
+}
+function oublierHistorique(){histo.length=0;majRetour()}
+// l'accueil ou « Mon coach » est prêt, à sa vraie hauteur : le défilement d'avant peut reprendre
+function cadrePret(){if(aPoser?.page===state.page)scrollTo({top:aPoser.y,behavior:'instant'});aPoser=null}
+function restaurer(e){
+ // les filtres ne reviennent que sur les pages qui en ont : ailleurs, ils écraseraient ceux choisis depuis
+ if(e.page==='events'||e.page==='pro')Object.assign(state,e.f);
+ state.page=e.page;
+ if(e.page==='events'&&state.role==='pratiquant')state.discoveryTab=e.onglet;
+ if(e.arbre){state.selected=e.arbre.choisi;ficheOuverte=e.arbre.fiche;Object.assign(vue,e.arbre.vue);vueDe=arbreDe(state.selected);vueAPlacer=false}
+ cibleBiblio=e.b&&dansCadre(e)?{etat:e.b}:null;
+ enRetour=true;try{render()}finally{enRetour=false}
+ aPoser=e;scrollTo({top:e.y,behavior:'instant'});
+}
+function retourArriere(ev){
+ // un panneau ouvert se ferme d'abord ; panneauOuvert = il l'était avant que ce clic ne le ferme tout seul
+ if(panneauOuvert&&ev?.detail){panneauOuvert=false;return}
+ if($('#modalback').classList.contains('show'))return closeModal();
+ const w=fenetreBiblio();
+ try{if(w?.fermerPanneau?.())return}catch{}
+ if(state.page==='tree'&&ficheOuverte&&innerWidth<=900)return montrerFiche(false);
+ // une saisie en cours est d'abord enregistrée
+ for(const d of [document,w?.document]){const a=d?.activeElement;if(a?.matches('input,textarea,select'))a.blur()}
+ const e=histo.pop();
+ if(!e){try{w?.fermerEcran?.()}catch{}}
+ else if(e.page===state.page&&e.onglet===ongletVu()&&e.b&&w?.allerBiblio){w.allerBiblio(e.b);scrollTo({top:e.y,behavior:'instant'})}
+ else restaurer(e);
+ $('#retour').hidden=!histo.length&&!lieuCadre()?.screen;
+ if($('#retour').hidden)$('#main').focus({preventScroll:true});
+}
+addEventListener('pointerdown',e=>{
+ panneauOuvert=false;
+ if(!e.target.closest?.('#retour'))return;
+ let menu=false;try{menu=!!fenetreBiblio()?.menuOuvert?.()}catch{}
+ panneauOuvert=menu||$('#themepanel')?.hidden===false;
+},true);
+function go(p){state.page=p;render();window.scrollTo({top:0,behavior:'smooth'})}
+function hero(k,t,d,action=''){return `<div class="hero${state.page==='home'?'':' compact'}"><div><div class="eyebrow">${k}</div><h1>${t}</h1><p>${d}</p></div>${action}</div>`}
+const barre=(nom,droite,p)=>`<div class="branchrow"><b>${nom}</b><span>${droite}</span></div><div class="progress"><i style="width:${p}%"></i></div>`;
+function cardStat(n,l,f){return `<div class="card"><div class="stat">${n}</div><div class="statlabel">${l}</div><div class="statfoot">${f}</div></div>`}
+const salut=()=>{const h=new Date().getHours();return h>=5&&h<18?'Bonjour':'Bonsoir'};
+/* accueil : l'écran « Aujourd'hui » de la Bibliothèque, sans ses barres, à sa hauteur réelle (biblio.js) */
+function home(){return '<iframe id="accueilBiblio" title="Accueil : mon objectif, ma séance et mes missions" scrolling="no" style="display:block;width:100%;height:640px;border:0;background:transparent"></iframe>'}
+function eventCard(e){return `<article class="card event" data-event="${e.id}" tabindex="0" role="button" onclick="eventDetail(${e.id})"><div class="eventcover k-${e.kind.toLowerCase()}"><span class="coverlabel">${e.kind.toUpperCase()} · NEXTRICKS</span></div><div class="eventbody"><span class="pill purple">${e.kind}</span><h3>${esc(e.title)}</h3><div class="eventmeta"><span>◷ ${periode(e)}</span><span>⌖ ${esc(e.city)}</span></div><div class="eventfoot"><b>${esc(e.price)}</b><span class="muted">${esc(e.spots)}</span></div></div></article>`}
+function eventsPage(){
+ const isPractitioner=state.role==='pratiquant';
+ const action=state.role==='organisateur'?'<button class="btn primary" onclick="openCreateEvent()">＋ Créer un événement</button>':'';
+ const onglet=(id,icone,nom,aide)=>`<button class="${state.discoveryTab===id?'active':''}" aria-pressed="${state.discoveryTab===id}" onclick="setDiscoveryTab('${id}')"><span aria-hidden="true">${icone}</span> ${nom} <small>${aide}</small></button>`;
+ const tabs=isPractitioner?`<div class="discovery-switch">${onglet('coaches','◈','Coachs','Se faire accompagner')}${onglet('events','▣','Événements','Stages, battles, camps')}${onglet('mycoach','◉','Mon coach','Ton lien, tes validations')}</div>`:'';
+ const intro=isPractitioner?'Trouve un coach pour progresser ou découvre les événements de la communauté. Ton coach relié et tes validations sont dans « Mon coach ».':'Retrouve les stages, battles, camps et rassemblements. Les organisateurs peuvent ajouter leurs événements (démonstration).';
+ return `${hero('Découvrir · Participer · Rencontrer','La communauté Nextricks.',intro,action)}
+ ${tabs}
+ ${!isPractitioner?eventsListing():state.discoveryTab==='mycoach'?monCoachPage():state.discoveryTab==='coaches'?coachesPage():eventsListing()}`;
+}
+const eventsHtml=list=>list.map(eventCard).join('')||'<div class="empty">Aucun événement ne correspond à ces filtres.</div>';
+function eventsListing(){
+ const lieux=[...new Set(aVenir().map(e=>pays(e.city)))].sort((a,b)=>a.localeCompare(b,'fr'));
+ if(!lieux.includes(state.placeFilter))state.placeFilter='';
+ const list=eventsFiltres();
+ return `<div class="card"><div class="filters"><input class="field search" aria-label="Rechercher un événement" placeholder="Rechercher un événement, une ville, un organisateur…" value="${esc(state.search)}" oninput="state.search=this.value;renderEventsList()">${select('eventFilter','Type',[['Tous','Tous les types'],...KINDS.map(k=>[k,k])],'renderEventsList')}${select('dateFilter','Dates',[['','Toutes les dates'],['mois','Ce mois-ci'],['trimestre','3 prochains mois']],'renderEventsList')}${select('placeFilter','Lieu',[['','Tous les lieux'],...lieux.map(l=>[l,l])],'renderEventsList')}</div><div class="listrow"><div><b>Événements de démonstration</b><small>Les prochains rendez-vous de la communauté.</small></div><span class="pill green" id="evcount" role="status">${pluriel(list.length,'événement')}</span></div></div>
+ <div class="sectionhead"><h2>À venir</h2><span class="muted tiny">Triés par date</span></div><div class="eventgrid" id="eventlist">${eventsHtml(list)}</div>`;
+}
+function renderEventsList(){const el=$('#eventlist');if(!el)return;const list=eventsFiltres();el.innerHTML=eventsHtml(list);$('#evcount').textContent=pluriel(list.length,'événement')}
+const coachsHtml=list=>list.map(coachCard).join('')||'<div class="empty">Aucun coach ne correspond à ces filtres.</div>';
+function coachesPage(){
+ const list=coachsFiltres();
+ return `<div class="card"><div class="filters"><input class="field search" aria-label="Rechercher un coach" placeholder="Rechercher un coach, une spécialité, une ville…" value="${esc(state.search)}" oninput="state.search=this.value;renderCoachList()">${select('specFilter','Spécialité',[['','Toutes les spécialités'],['Kicks','Kicks'],['Acrobatie','Acrobatie'],['Tricking','Tricking']],'renderCoachList')}${select('formatFilter','Format',[['','Tous les formats'],['Présentiel','Présentiel'],['En ligne','En ligne']],'renderCoachList')}</div><div class="listrow"><div><b>Coachs à découvrir</b><small>Compare les spécialités et les formats d’accompagnement.</small></div><span class="pill purple" id="coachcount" role="status">${pluriel(list.length,'coach')}</span></div></div>
+ <div class="sectionhead"><h2>Trouver ton coach</h2><span class="muted tiny">Profils de démonstration</span></div><div class="grid g3" id="coachlist">${coachsHtml(list)}</div>`;
+}
+function coachCard(c){return `<article class="card coachcard" data-coach="${c.id}"><div class="coach-tete"><div class="coach-avatar">${c.name.split(' ').map(x=>x[0]).join('').slice(0,2)}</div><div><h3>${c.name}</h3><p class="muted tiny">${c.specialty}</p></div><span class="pill purple">${c.tag}</span></div>${detail('Localisation',c.city)}${detail('Format',c.format)}${detail('Tarif indicatif',c.price)}<p class="muted tiny">${c.bio}</p><button class="btn primary" style="width:100%" onclick="coachDetail(${c.id})">Voir le profil & contacter</button></article>`}
+function renderCoachList(){const el=$('#coachlist');if(!el)return;const list=coachsFiltres();el.innerHTML=coachsHtml(list);$('#coachcount').textContent=pluriel(list.length,'coach')}
+function setDiscoveryTab(tab){state.discoveryTab=tab;state.search='';render();$('.discovery-switch button.active')?.focus({preventScroll:true})}
+// l'écran « Mon coach » de la Bibliothèque, sans ses barres (biblio.js)
+const monCoachPage=()=>'<iframe id="coachBiblio" title="Mon coach : scanner un QR, coach, salle et validations" scrolling="no" style="display:block;width:100%;height:640px;border:0;background:transparent"></iframe>';
+function voirMonCoach(){state.discoveryTab='mycoach';state.search='';go('events')}
+function coachDetail(id){const c=coaches.find(x=>x.id===id);openModal(`${entete('PROFIL COACH',c.name)}<span class="pill purple">${c.tag}</span><p class="muted">${c.bio}</p>${detail('Spécialités',c.specialty)}${detail('Localisation',c.city)}${detail('Format',c.format)}${detail('Tarif',c.price)}<button class="btn primary" style="width:100%;margin-top:15px" onclick="contacter(${c.id})">Contacter ce coach</button><p class="tiny muted">Démonstration : la demande est notée dans tes échanges, rien n’est envoyé.</p>`)}
+function noter(text){return tenter('messages',()=>ajouts.messages.unshift({id:nouvelId(),role:state.role,from:'Moi',text,time:new Date().toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})}))}
+function contacter(id){if(!noter('Demande de contact pour '+coaches.find(x=>x.id===id).name))return;closeModal();toast('Demande notée dans tes échanges (démonstration)')}
+function eventDetail(id){
+ const e=tousEvents().find(x=>x.id===id);if(!e)return;
+ openModal(`${entete(e.kind+' · ÉVÉNEMENT',e.title)}<div class="eventcover k-${e.kind.toLowerCase()}" style="height:130px;border-radius:13px;margin:16px 0"><span class="coverlabel">NEXTRICKS COMMUNITY</span></div><p class="muted">${esc(e.desc)}</p>${detail('Date',periode(e))}${detail('Lieu',e.city)}${detail('Organisateur',e.org)}${detail('Tarif',e.price)}${detail('Disponibilité',e.spots)}<p class="tiny muted">Démonstration : aucune inscription n’est envoyée et aucun paiement n’est demandé.</p><button class="btn primary" style="width:100%" onclick="reserver(${e.id})">Noter ma demande d’inscription</button>${ajouts.events.some(x=>x.id===id)?`<p>${btnSuppr('events',id,e.title)}</p>`:''}`);
+}
+// deux événements de même titre et même date : une ancienne réservation, sans id, vaut pour le premier créé
+function dejaReserve(e){
+ return ajouts.reservations.some(r=>r.event!==undefined?r.event===e.id:memeResa(r,e)&&!tousEvents().some(x=>x.id<e.id&&x.title===e.title&&x.debut===e.debut));
+}
+function reserver(id){
+ const e=tousEvents().find(x=>x.id===id);if(!e){closeModal();toast('Cet événement n’existe plus');return}
+ const deja=dejaReserve(e);
+ if(!deja&&!tenter('reservations',()=>ajouts.reservations.unshift({id:nouvelId(),title:e.title,debut:e.debut,fin:e.fin,event:e.id})))return;
+ closeModal();toast(deja?'Demande déjà notée':'Demande notée dans tes réservations (démonstration)');
+ if(state.page==='pro')render();
+}
+function liens(kx=1,ky=1){return nodes.filter(n=>!n.arbre).flatMap(n=>n.deps.map(d=>{const a=noeud(d);
+ // un lien qui saute un étage contourne le nœud intermédiaire
+ const trace=a.y-n.y>30&&a.x!==n.x?`Q${a.x*kx} ${n.y*ky} ${n.x*kx} ${n.y*ky}`:`L${n.x*kx} ${n.y*ky}`;
+ return `<path d="M${a.x*kx} ${a.y*ky} ${trace}" data-de="${d}" data-vers="${n.id}"/>`})).join('')}
+const ARBRES={kicks:'Kicks',acro:'Acro'},arbreDe=id=>noeud(id).arbre||'acro';
+const vise=n=>state.objectif===n.id&&!etapeChoix(); // « objectif » seulement s'il a été choisi
+const boutonNoeud=n=>`<button class="node ${n.status} ${state.selected===n.id?'selected':''} ${vise(n)&&n.status!=='done'?'center':''}" data-node="${n.id}" aria-pressed="${state.selected===n.id}" style="left:${n.x}%;top:${n.y}%" onclick="choisir('${n.id}')"><strong>${n.name}</strong><small>${!vise(n)?n.level:n.status==='done'?'★ Atteint':'★ Objectif'}</small></button>`;
+function changerArbre(a){
+ state.selected=!etapeChoix()&&arbreDe(state.objectif)===a?state.objectif:a==='kicks'?'k-540':'cork';vueAPlacer=true;render();
+}
+function carteKicks(cases){return `<div class="treecanvas carte-cadre" id="treecanvas"><div class="carte-vue" id="cartevue" role="group" aria-label="Arbre des kicks : glisser pour se déplacer, molette pour zoomer, flèches du clavier pour passer d’une figure à l’autre"><div class="carte" style="width:${CARTE.w}px;height:${CARTE.h}px"><svg class="lines" viewBox="0 0 ${CARTE.w} ${CARTE.h}" aria-hidden="true"><g style="stroke:var(--ln-8b55bd)" fill="none">${liensKicks()}</g></svg>${cases}</div></div>
+<div class="carte-outils"><button type="button" onclick="zoomer(1.35)" aria-label="Agrandir" title="Agrandir">+</button><button type="button" onclick="zoomer(1/1.35)" aria-label="Réduire" title="Réduire">−</button><button type="button" onclick="toutVoir()" aria-label="Voir tout l’arbre" title="Voir tout l’arbre">⤢</button><button type="button" onclick="allerObjectif()" aria-label="Aller à mon objectif" title="Aller à mon objectif">★</button><button type="button" onclick="aideArbre()" aria-label="Mode d’emploi" title="Mode d’emploi">?</button></div></div>`}
+/* écran étroit : l'arbre Acro devient une petite carte qui se déplace et se zoome comme Kicks (mêmes positions, en %).
+   haut et bas : bords de la case la plus haute et la plus basse, sur la carte */
+const ACRO={w:320,h:520,haut:0,bas:470},etroit=matchMedia('(max-width:900px)');
+const carteAcro=cases=>`<div class="treecanvas" id="treecanvas"><div class="carte-vue" id="cartevue" data-arbre="acro" role="group" aria-label="Arbre Acro : glisser pour se déplacer, pincer pour zoomer"><div class="carte" style="width:${ACRO.w}px;height:${ACRO.h}px"><svg class="lines" viewBox="0 0 ${ACRO.w} ${ACRO.h}" aria-hidden="true"><g style="stroke:var(--ln-8b55bd)" fill="none">${liens(ACRO.w/100,ACRO.h/100)}</g></svg>${cases}</div></div></div>`;
+etroit.addEventListener('change',()=>{if(state.page==='tree'&&arbreDe(state.selected)==='acro')render()});
+const miniFiche=()=>{const n=noeud(state.selected);return `<div><b>${n.name}</b><small>${n.level}</small></div><button class="btn small primary" onclick="montrerFiche(true)">Voir la fiche</button>`};
+
+/* déplacement dans l'arbre : x,y = décalage en pixels, z = zoom */
+const vue={x:0,y:0,z:1},calmeArbre=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let vueAnim=0,vueAPlacer=true,vueDe='';
+const arbreVu=v=>v.dataset.arbre||'kicks',carteDe=v=>arbreVu(v)==='acro'?ACRO:CARTE;
+// hauteur que ni la barre du haut ni la carte-mini ne recouvrent (Acro)
+function bande(v){const barre=$('.arbre-barre'),mini=$('#cartemini');return [barre?barre.offsetTop+barre.offsetHeight+6:0,v.clientHeight-(mini?.offsetHeight?mini.offsetHeight+16:0)]}
+const zoomAcro=v=>{const [a,b]=bande(v);return Math.max(.3,Math.min(1,v.clientWidth/ACRO.w,(b-a)/(ACRO.bas-ACRO.haut)))};
+// largeur non couverte par la fiche
+const libre=v=>v.clientWidth-(ficheOuverte&&innerWidth>900?372:0);
+const zoomTout=v=>arbreVu(v)==='acro'?zoomAcro(v):Math.min(libre(v)/CARTE.w,v.clientHeight/CARTE.h);
+const borne=(n,min,max)=>Math.min(max,Math.max(min,n));
+function poserVue(x,y,z){
+ const v=$('#cartevue');if(!v)return;
+ vue.z=borne(z,zoomTout(v),1.8);
+ // le centre du cadre reste toujours sur la carte : impossible de se perdre
+ const c=carteDe(v),mx=libre(v)/2,my=v.clientHeight/2;
+ // Acro sous la fiche : la carte peut monter plus haut, jusqu'à la bande restée visible
+ vue.x=borne(x,mx-c.w*vue.z,mx);vue.y=borne(y,(c===ACRO&&ficheOuverte?44:my)-c.h*vue.z,my);
+ v.firstElementChild.style.transform=`translate(${vue.x}px,${vue.y}px) scale(${vue.z})`;
+ v.classList.toggle('loin',vue.z<.55);
+}
+function allerVue(x,y,z,doux=true){
+ cancelAnimationFrame(vueAnim);
+ if(!doux||calmeArbre())return poserVue(x,y,z);
+ const d={...vue},t0=performance.now();
+ const pas=t=>{const k=borne((t-t0)/380,0,1),e=1-(1-k)**3;poserVue(d.x+(x-d.x)*e,d.y+(y-d.y)*e,d.z+(z-d.z)*e);if(k<1)vueAnim=requestAnimationFrame(pas)};
+ vueAnim=requestAnimationFrame(pas);
+}
+function centrer(id,doux,z=vue.z){
+ const v=$('#cartevue'),n=noeud(id);if(!v||arbreDe(id)!==arbreVu(v))return;
+ if(arbreVu(v)==='acro')return centrerAcro(v,n,doux,z);
+ // sous la fiche du téléphone, il ne reste qu'une bande : la figure en haut, ses prérequis dessous
+ const haut=ficheOuverte&&innerWidth<=900?36:v.clientHeight/2;
+ allerVue(libre(v)/2-n.x/100*CARTE.w*z,haut-n.y/100*CARTE.h*z,z,doux);
+}
+// l'arbre entier s'il tient entre la barre et la carte-mini, sinon la figure au milieu, sans vide au-dessus ni au-dessous
+function centrerAcro(v,n,doux,z){
+ const x=(v.clientWidth-ACRO.w*z)/2,ny=n.y/100*ACRO.h,[a,b]=bande(v),h=(ACRO.bas-ACRO.haut)*z;
+ const y=ficheOuverte?44-ny*z:h<=b-a?(a+b-h)/2-ACRO.haut*z:borne((a+b)/2-ny*z,b-ACRO.bas*z,a-ACRO.haut*z);
+ allerVue(x,y,z,doux);
+}
+// le point (px,py) du cadre reste en place pendant le zoom
+function zoomer(facteur,px,py,doux=true){
+ const v=$('#cartevue'),z=borne(vue.z*facteur,zoomTout(v),1.8),k=z/vue.z;
+ px??=v.clientWidth/2;py??=v.clientHeight/2;
+ allerVue(px-(px-vue.x)*k,py-(py-vue.y)*k,z,doux);
+}
+function toutVoir(doux=true){const v=$('#cartevue'),z=zoomTout(v);allerVue((libre(v)-CARTE.w*z)/2,(v.clientHeight-CARTE.h*z)/2,z,doux)}
+function allerObjectif(){
+ if(etapeChoix()){toast('Choisis d’abord ton objectif');return}
+ if(arbreDe(state.objectif)!=='kicks'){toast('Ton objectif est dans l’arbre Acro');return}
+ selectNode(state.objectif);centrer(state.objectif,true,Math.max(vue.z,zoomDepart()));
+}
+const zoomDepart=()=>innerWidth<=620?.85:1;
+// après chaque affichage : on garde l'endroit où on était, sauf en arrivant sur l'arbre
+function placerCarte(){
+ if(state.page!=='tree'||!$('#cartevue')){vueAPlacer=true;return}
+ const v=$('#cartevue');if(arbreVu(v)!==vueDe){vueDe=arbreVu(v);vueAPlacer=true}
+ // arrivée : tout l'arbre si les noms restent lisibles, sinon l'objectif en gros plan
+ // Acro : jamais sous 85 % (cases de 44 px au moins), ni plus large que l'écran
+ if(vueDe==='acro'){if(vueAPlacer)centrer(state.selected,false,Math.min(v.clientWidth/ACRO.w,Math.max(.85,zoomAcro(v))));else poserVue(vue.x,vue.y,vue.z)}
+ else if(vueAPlacer&&zoomTout($('#cartevue'))>=.6)toutVoir(false);else if(vueAPlacer)centrer(state.selected,false,zoomDepart());else poserVue(vue.x,vue.y,vue.z);
+ vueAPlacer=false;
+}
+addEventListener('resize',()=>{if($('#cartevue')){vueAPlacer=true;placerCarte()}});
+
+const doigts=new Map();
+let aGlisse=false,elan=null;
+const dansVue=e=>{const r=$('#cartevue').getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+document.addEventListener('pointerdown',e=>{
+ if(!e.target.closest('#cartevue')||e.button)return;
+ if(!doigts.size)aGlisse=false;
+ cancelAnimationFrame(vueAnim);doigts.set(e.pointerId,dansVue(e));elan={vx:0,vy:0,t:e.timeStamp,depart:dansVue(e)};
+});
+document.addEventListener('pointermove',e=>{
+ const v=$('#cartevue'),avant=doigts.get(e.pointerId);
+ if(!v||!avant)return;
+ const p=dansVue(e);
+ if(!aGlisse){
+  if(doigts.size<2&&Math.hypot(p[0]-elan.depart[0],p[1]-elan.depart[1])<6)return;
+  aGlisse=true;v.classList.add('attrape');
+ }
+ if(!v.hasPointerCapture(e.pointerId))v.setPointerCapture(e.pointerId);
+ if(doigts.size>1){ // pincer
+  const autre=[...doigts].find(([id])=>id!==e.pointerId)[1],ecart=q=>Math.hypot(q[0]-autre[0],q[1]-autre[1])||1;
+  const mx=(p[0]+autre[0])/2,my=(p[1]+autre[1])/2,z=borne(vue.z*ecart(p)/ecart(avant),zoomTout(v),1.8),k=z/vue.z;
+  poserVue(mx-((avant[0]+autre[0])/2-vue.x)*k,my-((avant[1]+autre[1])/2-vue.y)*k,z);
+  elan.vx=elan.vy=0;
+ }else{
+  const dx=p[0]-avant[0],dy=p[1]-avant[1],dt=Math.max(1,e.timeStamp-elan.t);
+  poserVue(vue.x+dx,vue.y+dy,vue.z);
+  elan.vx=.7*dx/dt+.3*elan.vx;elan.vy=.7*dy/dt+.3*elan.vy;
+ }
+ elan.t=e.timeStamp;doigts.set(e.pointerId,p);
+});
+function lacher(e){
+ if(!doigts.delete(e.pointerId)||doigts.size)return;
+ $('#cartevue')?.classList.remove('attrape');
+ if(!aGlisse||calmeArbre()||e.type==='pointercancel'||e.timeStamp-elan.t>60)return;
+ let {vx,vy}=elan,t0=performance.now();
+ const pas=t=>{const dt=borne(t-t0,0,40);t0=t;const f=Math.exp(-dt/260);poserVue(vue.x+vx*dt,vue.y+vy*dt,vue.z);vx*=f;vy*=f;if(Math.hypot(vx,vy)>.03)vueAnim=requestAnimationFrame(pas)};
+ vueAnim=requestAnimationFrame(pas);
+}
+document.addEventListener('pointerup',lacher);document.addEventListener('pointercancel',lacher);
+document.addEventListener('click',e=>{if(!e.target.closest?.('#cartevue'))return;if(aGlisse){e.preventDefault();e.stopPropagation();aGlisse=false}},true);
+document.addEventListener('wheel',e=>{
+ if(!e.target.closest?.('#cartevue'))return;
+ e.preventDefault();const d=e.deltaMode?e.deltaY*33:e.deltaY;
+ zoomer(Math.exp(-borne(d,-160,160)*.0018),...dansVue(e),false);
+},{passive:false});
+// le navigateur ne doit pas décaler le cadre quand une case prend le focus
+document.addEventListener('scroll',e=>{if(e.target.id==='cartevue')e.target.scrollTop=e.target.scrollLeft=0},true);
+document.addEventListener('focusin',e=>{if(e.target.matches('.carte .node:focus-visible'))centrer(e.target.dataset.node,true)});
+document.addEventListener('keydown',e=>{
+ if($('#modalback').classList.contains('show')||!$('#cartevue'))return;
+ if(e.key==='Escape')return montrerFiche(false);
+ if(e.target.matches('input,textarea,select')||e.ctrlKey||e.altKey||e.metaKey)return;
+ const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+ if(!dir||e.target.closest('.tabs,.fiche'))return;
+ e.preventDefault();
+ // figure la plus proche dans cette direction (s'écarter de l'axe coûte double)
+ const de=noeud(state.selected),c=carteDe($('#cartevue')),pts=nodes.filter(n=>arbreDe(n.id)===arbreDe(de.id)&&n!==de).map(n=>{const x=(n.x-de.x)*c.w,y=(n.y-de.y)*c.h,axe=x*dir[0]+y*dir[1],ecart=Math.abs(x*dir[1])+Math.abs(y*dir[0]);return {n,axe,cout:axe+2*ecart,ok:axe>0&&ecart<=axe*1.5}}).filter(p=>p.ok).sort((a,b)=>a.cout-b.cout);
+ if(!pts[0])return;
+ const id=pts[0].n.id;selectNode(id);$(`.node[data-node="${id}"]`).focus({preventScroll:true});centrer(id,true);
+});
+function treePage(){
+ const actif=arbreDe(state.selected),cases=nodes.filter(n=>arbreDe(n.id)===actif).map(boutonNoeud).join('');
+ const carte=actif==='kicks'?carteKicks(cases):etroit.matches?carteAcro(cases):`<div class="treecanvas" id="treecanvas"><div class="petit-arbre"><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g style="stroke:var(--ln-8b55bd)" stroke-width=".35" fill="none">${liens()}</g></svg>${cases}</div></div>`;
+ const consigne=etapeChoix()==='objectif'?`<div class="consigne"><p><span aria-hidden="true">★</span> Choisis ton objectif : ${matchMedia('(pointer:coarse)').matches?'touche':'clique sur'} une figure</p><button type="button" onclick="fermerConsigne()" aria-label="Fermer la consigne">✕</button></div>`:'';
+ return `${consigne}<div class="arbre-page ${ficheOuverte?'':'sans-fiche'}">${carte}
+<div class="arbre-barre"><h1 class="sr">Arbre de compétences</h1><div class="tabs arbres">${Object.entries(ARBRES).map(([a,nom])=>`<button class="${a===actif?'active':''}" aria-pressed="${a===actif}" onclick="changerArbre('${a}')">${nom}</button>`).join('')}</div><input class="field search" aria-label="Rechercher une figure" placeholder="Rechercher une figure…" oninput="treeSearch(this.value)"><button class="btn small" onclick="ouvrirParcours()">Mon parcours · ${state.parcours.length}</button><p id="treemsg" role="status"></p></div>
+<div class="carte-mini" id="cartemini">${miniFiche()}</div>
+<div class="fiche"><button type="button" class="close" onclick="montrerFiche(false)" aria-label="Fermer la fiche">✕</button><aside class="detail" id="nodedetail">${nodeDetail(state.selected)}</aside></div></div>`}
+let ficheOuverte=innerWidth>900;
+function montrerFiche(oui){if(oui===ficheOuverte)return;ficheOuverte=oui;$('.arbre-page')?.classList.toggle('sans-fiche',!oui);if(innerWidth>900)centrer(state.selected,true)}
+function choisir(id){selectNode(id);if(innerWidth>900)montrerFiche(true);centrer(id,true)}
+function ouvrirParcours(){
+ openModal(`${entete('FIGURES À TRAVAILLER','Mon parcours')}${state.parcours.map(id=>`<div class="listrow"><div><b>${noeud(id).name}</b><small>${noeud(id).level}</small></div><span class="rowend"><button class="btn small" onclick="allerFigure('${id}')" aria-label="Voir ${noeud(id).name} dans l’arbre">Voir</button><button class="btn small ghost" onclick="closeModal();retirerParcours('${id}')" aria-label="Retirer ${noeud(id).name}">Retirer</button></span></div>`).join('')||'<div class="empty">Ton parcours est vide. Choisis une figure puis « Ajouter à mon parcours ».</div>'}`);
+}
+function allerFigure(id){closeModal();const autre=arbreDe(id)!==arbreDe(state.selected);selectNode(id);if(autre){vueAPlacer=true;render()}else centrer(id,true)}
+function aideArbre(){openModal(`${entete('MODE D’EMPLOI','Lire l’arbre')}${detail('Se déplacer','Glisse la carte. Molette ou pincement pour zoomer. Flèches du clavier pour passer d’une figure à l’autre.')}${detail('Prérequis directs','Les compétences immédiatement nécessaires avant le mouvement ciblé.')}${detail('Prérequis indirects','Les dépendances en amont, même séparées par plusieurs étapes.')}${detail('Valider','Ouvre la fiche d’une figure puis « Valider » : les figures suivantes se débloquent. Tu peux revenir en arrière à tout moment.')}${detail('Ton objectif','Choisis un mouvement non acquis : il apparaît sur l’accueil avec ses prérequis validés.')}`)}
+/* ---------- validation des figures ---------- */
+function recalculer(){
+ for(const n of nodes){
+  n.status=state.acquis.includes(n.id)?'done':n.deps.every(d=>state.acquis.includes(d))?'ready':'locked';
+  n.level={done:n.niveau||'Validé',ready:'Accessible',locked:'Verrouillé'}[n.status];
+ }
+}
+function changerAcquis(liste){
+ const avant=new Set(nodes.filter(n=>n.status!=='locked').map(n=>n.id));
+ if(!tenter('acquis',()=>{state.acquis=liste;recalculer()}))return null;
+ render();
+ const libres=nodes.filter(n=>n.status==='ready'&&!avant.has(n.id));
+ libres.forEach(n=>$(`.node[data-node="${n.id}"]`)?.classList.add('debloque'));
+ $('#nodedetail .valider')?.focus({preventScroll:true});
+ return libres;
+}
+function validerFigure(id){
+ if(state.acquis.includes(id))return;
+ const libres=changerAcquis([...state.acquis,id]);if(!libres)return;
+ signaler('landit:objectif',{id});
+ toast(`${noeud(id).name} validé${libres.length?' · '+pluriel(libres.length,'figure')+' débloquée'+(libres.length>1?'s':''):''}`,{action:'Annuler',faire:()=>{closeModal();devaliderFigure(id)}});
+ if(vise(noeud(id)))prochainObjectif();
+}
+function devaliderFigure(id){if(changerAcquis(state.acquis.filter(x=>x!==id)))toast('Validation retirée : '+noeud(id).name)}
+function prochainObjectif(){
+ const o=noeud(state.objectif),reste=nodes.filter(n=>n.status!=='done'&&arbreDe(n.id)===arbreDe(o.id));
+ const suite=reste.filter(n=>n.deps.includes(o.id)),choix=[...suite,...reste.filter(n=>n.status==='ready'&&!suite.includes(n))].slice(0,6);
+ openModal(`${entete('OBJECTIF ATTEINT',o.name+' validé !')}<p class="muted">${choix.length?'Choisis ton prochain objectif :':'Tu as validé toutes les figures de cet arbre.'}</p>${choix.map(n=>`<div class="listrow"><div><b>${n.name}</b><small>${n.level}</small></div><button class="btn small" onclick="closeModal();definirObjectif('${n.id}');centrer('${n.id}',true)" aria-label="Choisir ${n.name} comme objectif">Choisir</button></div>`).join('')}<button class="btn" style="width:100%;margin-top:14px" onclick="closeModal()">Plus tard</button>`);
+}
+function nodeDetail(id){
+ const n=noeud(id)||nodes[0];
+ const missing=amont(n.id).filter(d=>noeud(d).status!=='done').map(d=>noeud(d).name);
+ const direct=n.deps.map(d=>noeud(d).name).join(', ')||'Aucun';
+ const next=nodes.filter(x=>x.deps.includes(n.id)).map(x=>x.name).join(' · ');
+ const choix=etapeChoix(),enTete=choix&&n.status!=='done'?`<button class="btn primary" style="width:100%;margin-top:12px" onclick="definirObjectif('${n.id}')">★ Définir comme objectif</button>`:'';
+ return `<demo-trick figure="${n.id}"></demo-trick><div class="eyebrow">FICHE DU MOUVEMENT</div><h3>${n.name}</h3><span class="pill ${n.status==='done'?'green':n.status==='ready'?'purple':'amber'}">${n.level}</span>${enTete}<p class="muted">${n.desc}</p>${detail('Prérequis directs',direct)}${detail('Ce qu’il te reste à valider',missing.length?missing.join(', ')+'.':'Aucun prérequis manquant.')}${detail('Prochaines étapes',next||'Aucune étape suivante renseignée.')}${state.notes[id]?detail('Mon ressenti',state.notes[id]):''}${n.lies?.length?detail('Se travaille avec',n.lies.map(x=>noeud(x).name).join(', ')):''}${n.status==='done'
+  ?`<button class="btn valider" style="width:100%;margin-top:16px" onclick="devaliderFigure('${n.id}')">Retirer la validation</button>`
+  :`${vise(n)?'<p class="pill purple">★ Objectif actuel</p>':''}<button class="btn primary valider" style="width:100%;margin-top:13px" onclick="validerFigure('${n.id}')">✓ ${n.status==='ready'?'Valider cette figure':'Je la maîtrise déjà'}</button>${choix||state.objectif===n.id?'':`<button class="btn" style="width:100%;margin-top:10px" onclick="definirObjectif('${n.id}')">Définir comme objectif</button>`}<button class="btn" style="width:100%;margin-top:10px" onclick="ajouterParcours('${n.id}')">Ajouter à mon parcours</button>`}`}
+function selectNode(id){state.selected=id;if($('#cartemini'))$('#cartemini').innerHTML=miniFiche();$('#nodedetail').innerHTML=nodeDetail(id);$$('.node').forEach(n=>{n.classList.toggle('selected',n.dataset.node===id);n.setAttribute('aria-pressed',n.dataset.node===id)})}
+function definirObjectif(id){
+ if(noeud(id).status==='done'){toast('Mouvement déjà acquis : choisis une étape à atteindre');return}
+ if(!tenter('objectif',()=>{state.objectif=id}))return;
+ finirChoix();state.selected=id;render();
+ toast('Nouvel objectif : '+noeud(id).name);signaler('landit:objectif',{id});
+}
+function ajouterParcours(id){
+ if(state.parcours.includes(id)){toast('Déjà dans ton parcours');return}
+ if(!tenter('parcours',()=>state.parcours.push(id)))return;
+ render();toast('Ajouté à ton parcours');
+}
+function treeSearch(v){
+ const q=v.trim(),actif=arbreDe(state.selected),trouves=q?nodes.filter(n=>contient(n.name,q)):[];
+ const ici=trouves.filter(n=>arbreDe(n.id)===actif),found=ici.find(n=>n.name.length===q.length)||ici[0];
+ $('#treemsg').textContent=!q||found?'':trouves[0]?`« ${trouves[0].name} » est dans l’arbre ${ARBRES[arbreDe(trouves[0].id)]}.`:`Aucune figure trouvée pour « ${q} ».`;
+ if(found){selectNode(found.id);centrer(found.id,true)}
+}
+/* ---------- statistiques : tout vient de state.seances, la seule base des sessions ---------- */
+const lundi=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7);
+const decale=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const seancesEntre=(de,a)=>state.seances.filter(s=>s.jour>=jour(de)&&s.jour<=jour(a));
+const ptsListe=list=>list.reduce((t,s)=>t+ptsSeance(s.figures),0);
+function statistiques(){
+ const auj=new Date(),debut=lundi(auj),mois=seancesEntre(decale(auj,-29),auj),chrono=mois.filter(s=>s.duree);
+ const parBranche=Object.fromEntries(Object.keys(ARBRES).map(a=>[a,0]));
+ mois.forEach(s=>s.figures.forEach(x=>parBranche[arbreDe(x.id)]+=x.reps));
+ const totalReps=Object.values(parBranche).reduce((t,n)=>t+n,0);
+ const branches=Object.entries(parBranche).map(([a,reps])=>({nom:ARBRES[a],reps,part:totalReps?reps/totalReps:0,pc:totalReps?Math.round(reps/totalReps*100):0}));
+ const jours=new Set(state.seances.map(s=>s.jour)),semaine=JOURS.map((d,i)=>jours.has(jour(decale(debut,i))));
+ const semaines=[7,6,5,4,3,2,1,0].map(i=>{const de=decale(debut,-7*i);return {de,pts:ptsListe(seancesEntre(de,decale(de,6)))}});
+ const avant=ptsListe(seancesEntre(decale(auj,-59),decale(auj,-30)));
+ return {mois,chrono,minutes:chrono.reduce((t,s)=>t+s.duree,0),branches,totalReps,delaissees:totalReps?branches.filter(b=>b.part<.15):[],semaine,semaines,
+  evolution:avant?Math.round((ptsListe(mois)-avant)/avant*100):null};
+}
+const fmtCourt=new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'2-digit'});
+function courbe(semaines){
+ const max=Math.max(...semaines.map(s=>s.pts));
+ if(!max)return '<div class="empty">Aucune session sur les 8 dernières semaines.</div>';
+ return `<div class="chartbars semaines">${semaines.map(({de,pts})=>`<div class="barcol" data-val="${pts}" data-nom="Semaine du ${fmtCourt.format(de)} : ${pluriel(pts,'pt')}"><i style="height:${Math.round(pts/max*75)}%${pts?'':';min-height:0'}"></i><span>${fmtCourt.format(de)}</span></div>`).join('')}</div><div class="statfoot">${pluriel(semaines.reduce((t,s)=>t+s.pts,0),'pt')} de session sur 8 semaines</div>`;
+}
+function progressPage(){
+ const st=statistiques(),actifs=st.semaine.filter(Boolean).length,e=st.evolution;
+ const vide=state.seances.length?'Aucune session sur les 30 derniers jours.':'Aucune session enregistrée pour le moment.';
+ return `${hero('Mes données · Mes validations','Mesurer pour mieux progresser.','Des indicateurs calculés depuis tes sessions enregistrées et tes validations.')}
+<div class="grid g4">${cardStat(st.chrono.length?heures(st.minutes):'—','Temps total',!st.mois.length?'Aucune session sur 30 jours':!st.chrono.length?'Durée non renseignée':st.chrono.length<st.mois.length?`30 jours · durée notée sur ${st.chrono.length} session${st.chrono.length>1?'s':''} sur ${st.mois.length}`:'30 derniers jours')}${cardStat(actifs+' / 7','Jours actifs','Cette semaine')}${cardStat(e===null?'—':`${e>0?'+':''}${e} %`,'Évolution',e===null?'Pas encore de période à comparer':'Points : 30 jours / 30 précédents')}${cardStat(st.totalReps?st.delaissees.length:'—','Branches délaissées',st.totalReps?'Moins de 15 % des répétitions':'Pas encore de données')}</div>
+<div class="grid g2" style="margin-top:16px"><div class="card"><h3>Répétitions par branche</h3>${st.totalReps?`<p class="muted tiny">${pluriel(st.totalReps,'répétition')} sur les 30 derniers jours.</p>${st.branches.map(b=>barre(b.nom,`${b.reps} rép. · ${b.pc} %`,b.pc)).join('')}`:`<div class="empty">${vide}</div>`}</div><div class="card"><h3>Évolution des performances</h3><p class="muted tiny">Points gagnés en session, semaine par semaine.</p>${courbe(st.semaines)}</div></div>
+<div class="grid g2" style="margin-top:16px"><div class="card"><h3>Régularité</h3><p class="muted tiny">${actifs?'Tes jours d’entraînement cette semaine.':'Aucune session cette semaine.'}</p><div class="week">${JOURS.map((d,i)=>`<div class="barcol"><div class="day ${st.semaine[i]?'on':''}" role="img" aria-label="${d} : ${st.semaine[i]?'entraînement':'pas de session'}"></div><span>${d}</span></div>`).join('')}</div></div><div class="card"><h3>Branches délaissées</h3>${st.delaissees.map(b=>`<div class="listrow"><div><b>${b.nom}</b><small>${pluriel(b.reps,'répétition')} sur 30 jours</small></div><span class="pill amber">À relancer</span></div>`).join('')||`<div class="empty">${st.totalReps?'Aucune : tes répétitions sont bien réparties.':vide}</div>`}</div></div>
+<div class="sectionhead"><h2>Échelle de maîtrise</h2><span class="pill purple">5 degrés</span></div><div class="card certlist">${certs.map((c,i)=>`<div class="certitem"><div class="num">${i+1}</div><div style="flex:1"><b>${c[0]}</b><p>${c[1]}</p></div>${i===4?'<span class="pill amber">Coach</span>':''}</div>`).join('')}</div>
+<div class="sectionhead"><h2>Mes validations</h2><span class="pill green">${state.acquis.length} sur ${nodes.length}</span></div><div class="card">${state.acquis.slice(-6).reverse().map(id=>`<div class="listrow"><div><b>${noeud(id).name}</b><small>Validation personnelle · arbre ${ARBRES[arbreDe(id)]}</small></div><span class="pill green">${noeud(id).level}</span></div>`).join('')||'<div class="empty">Aucune figure validée pour le moment.</div>'}<button class="btn" onclick="go('tree')">Valider dans l’arbre</button><button class="btn primary" onclick="demanderValidation()">Demander une validation coach</button></div>`}
+function demanderValidation(){if(noter('Demande de validation coach : '+noeud(state.objectif).name))toast('Demande notée dans tes échanges (démonstration)')}
+
+/* ---------- profil ---------- */
+const initiales=()=>state.profil.nom.trim().split(/\s+/).map(m=>[...m][0]||'').join('').slice(0,2).toUpperCase();
+const ICONE_PROFIL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>';
+const sansPhoto=()=>initiales()?`<span>${esc(initiales())}</span>`:ICONE_PROFIL;
+/* photo : une clé à part (l'état principal est copié souvent). Jamais mise dans la page sans ce contrôle. */
+const CLE_PHOTO='landit-photo', PHOTO_MAX=100000, PHOTO_VISEE=40000; // en caractères
+let photoLue={brut:null,url:''};
+const photoBrute=()=>{try{return localStorage.getItem(CLE_PHOTO)}catch{return null}};
+function photoProfil(){
+ const brut=photoBrute();
+ if(brut!==photoLue.brut)photoLue={brut,url:brut&&brut.length<=PHOTO_MAX&&/^data:image\/(?:jpeg|webp|png);base64,[A-Za-z0-9+\/]+={0,2}$/.test(brut)?brut:''};
+ return photoLue.url;
+}
+function ecrirePhoto(v){try{v?localStorage.setItem(CLE_PHOTO,v):localStorage.removeItem(CLE_PHOTO);return true}catch{return false}}
+const visage=(alt='')=>{const p=photoProfil();return p?`<img class="photo-moi" src="${p}" alt="${alt}">`:sansPhoto()};
+// en-tête correct mais image illisible : retour aux initiales
+document.addEventListener('error',e=>{
+ const i=e.target;if(!i.matches?.('img.photo-moi'))return;
+ photoLue.url='';const a=i.parentElement;a.innerHTML=sansPhoto();a.htmlPose=undefined;
+},true);
+
+/* fenêtre « Modifier » : brouillon = undefined (inchangée), null (retirée) ou la nouvelle image et son cadrage.
+   Rien n'est écrit avant « Enregistrer ». cx, cy = point de l'image placé au centre ; z = zoom. */
+let photoBrouillon, photoDemande=0, photoEnLecture=false;
+async function lirePhoto(fichier){
+ if(!fichier.size||fichier.size>60e6)throw new Error('fichier');
+ let img;
+ try{img=await createImageBitmap(fichier,{imageOrientation:'from-image'})}
+ catch{img=await new Promise((ok,ko)=>{const i=new Image(),u=URL.createObjectURL(fichier);i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);ko(new Error('image'))};i.src=u})}
+ const l=img.width,h=img.height;
+ if(!l||!h)throw new Error('taille');
+ // copie réduite pour le recadrage : une photo de 48 Mpx ne reste pas en mémoire
+ const r=Math.min(1,1280/Math.min(l,h),Math.sqrt(4e6/(l*h)),4096/Math.max(l,h)),c=document.createElement('canvas');
+ c.width=Math.max(1,Math.round(l*r));c.height=Math.max(1,Math.round(h*r));
+ const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);img.close?.();
+ return {img:c,l:c.width,h:c.height,z:1,cx:c.width/2,cy:c.height/2};
+}
+// le carré « cote » est toujours entièrement couvert par l'image
+function borner(b){
+ b.z=Math.min(4,Math.max(1,b.z));
+ const demi=Math.min(b.l,b.h)/b.z/2;
+ b.cx=Math.min(b.l-demi,Math.max(demi,b.cx));b.cy=Math.min(b.h-demi,Math.max(demi,b.cy));
+}
+function dessinerPhoto(toile,cote,b){
+ toile.width=toile.height=cote;
+ const x=toile.getContext('2d'),e=cote/Math.min(b.l,b.h)*b.z;
+ x.fillStyle='#fff';x.fillRect(0,0,cote,cote); // fond des images transparentes
+ x.imageSmoothingQuality='high';x.drawImage(b.img,cote/2-b.cx*e,cote/2-b.cy*e,b.l*e,b.h*e);
+}
+// réencodée ici : petite, et sans les données de la photo d'origine (dont la position GPS)
+function encoderPhoto(b){
+ const c=document.createElement('canvas');let u='';
+ for(const [cote,q] of [[320,.85],[320,.72],[320,.6],[320,.45],[256,.55],[192,.5]]){
+  dessinerPhoto(c,cote,b);u=c.toDataURL('image/webp',q);
+  if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',q);
+  if(u.length<=PHOTO_VISEE)break;
+ }
+ return u.length<=PHOTO_MAX&&/^data:image\/(?:jpeg|webp);/.test(u)?u:null;
+}
+function montrerPhoto(){
+ const b=photoBrouillon,actuelle=b===undefined?photoProfil():'',zone=$('#pfapercu');
+ if(b){
+  zone.innerHTML=`<div class="cadrage" tabindex="0" role="group" aria-label="Cadrage de la photo : glisser ou flèches pour déplacer, plus et moins pour zoomer"><canvas role="img" aria-label="Aperçu de la nouvelle photo"></canvas><i aria-hidden="true"></i></div><input type="range" class="zoom" min="1" max="4" step="0.01" value="${b.z}" aria-label="Zoom">`;
+  brancherCadrage(b,zone.querySelector('.cadrage'),zone.querySelector('.zoom'));
+ }else zone.innerHTML=`<div class="avatar grand"${actuelle?'':' aria-hidden="true"'}>${actuelle?`<img class="photo-moi" src="${actuelle}" alt="Photo de profil actuelle">`:sansPhoto()}</div>`;
+ const presente=!!(b||actuelle);
+ $('#pfchoisir').textContent=presente?'Changer':'Ajouter une photo';
+ $('#pfretirer').hidden=!presente;
+}
+function brancherCadrage(b,cadre,curseur){
+ const toile=cadre.querySelector('canvas'),doigts=new Map();
+ const echelle=()=>cadre.clientWidth/Math.min(b.l,b.h)*b.z;
+ const tracer=()=>{borner(b);curseur.value=b.z;dessinerPhoto(toile,Math.min(640,Math.round(cadre.clientWidth*devicePixelRatio)),b)};
+ const deplacer=(dx,dy)=>{const e=echelle();b.cx-=dx/e;b.cy-=dy/e;tracer()};
+ // le point de l'image sous (x,y), compté depuis le centre du cadre, ne bouge pas
+ const zoomer=(z,x=0,y=0)=>{const avant=echelle(),px=b.cx+x/avant,py=b.cy+y/avant;b.z=Math.min(4,Math.max(1,z));const e=echelle();b.cx=px-x/e;b.cy=py-y/e;tracer()};
+ const duCentre=(x,y)=>{const r=cadre.getBoundingClientRect();return[x-r.left-r.width/2,y-r.top-r.height/2]};
+ cadre.onpointerdown=e=>{if(e.button)return;try{cadre.setPointerCapture(e.pointerId)}catch{}doigts.set(e.pointerId,[e.clientX,e.clientY])};
+ cadre.onpointermove=e=>{
+  const p=doigts.get(e.pointerId);if(!p)return;
+  const q=[e.clientX,e.clientY],autre=[...doigts].find(([id])=>id!==e.pointerId)?.[1];
+  doigts.set(e.pointerId,q);
+  if(!autre){deplacer(q[0]-p[0],q[1]-p[1]);return}
+  if(doigts.size>2)return;
+  const d0=Math.hypot(p[0]-autre[0],p[1]-autre[1]),d1=Math.hypot(q[0]-autre[0],q[1]-autre[1]);
+  if(d0)zoomer(b.z*d1/d0,...duCentre((p[0]+autre[0])/2,(p[1]+autre[1])/2));
+  deplacer((q[0]-p[0])/2,(q[1]-p[1])/2);
+ };
+ cadre.onpointerup=cadre.onpointercancel=cadre.onlostpointercapture=e=>doigts.delete(e.pointerId);
+ cadre.addEventListener('wheel',e=>{e.preventDefault();zoomer(b.z*Math.exp(-e.deltaY/600),...duCentre(e.clientX,e.clientY))},{passive:false});
+ cadre.onkeydown=e=>{
+  const pas={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];
+  if(pas)deplacer(...pas);else if(e.key==='+'||e.key==='=')zoomer(b.z*1.1);else if(e.key==='-')zoomer(b.z/1.1);else return;
+  e.preventDefault();
+ };
+ curseur.oninput=()=>zoomer(+curseur.value);
+ tracer();
+}
+function erreurPhoto(t){const p=$('#pferreur');p.textContent=t;p.hidden=!t}
+async function choisirPhoto(champ){
+ const fichier=champ.files[0];champ.value='';if(!fichier)return;
+ const demande=++photoDemande,bloc=$('#pfbloc');
+ erreurPhoto('');photoEnLecture=true;bloc.setAttribute('aria-busy','true');$('#pfchoisir').textContent='Chargement…';
+ let image=null;try{image=await lirePhoto(fichier)}catch{}
+ // fenêtre refermée ou autre fichier choisi entre-temps
+ if(demande!==photoDemande||!bloc.isConnected)return;
+ photoEnLecture=false;bloc.removeAttribute('aria-busy');
+ if(image)photoBrouillon=image;else erreurPhoto('Image illisible. Choisis une photo JPEG ou PNG.');
+ montrerPhoto();
+}
+function retirerPhoto(){photoDemande++;photoEnLecture=false;$('#pfbloc').removeAttribute('aria-busy');photoBrouillon=null;erreurPhoto('');montrerPhoto();$('#pfchoisir').focus()}
+function carteProfil(){
+ const p=state.profil,o=noeud(state.objectif),acquis=nodes.filter(n=>n.status==='done').length;
+ return `<div class="card profil"><div class="avatar grand"${photoProfil()?'':' aria-hidden="true"'}>${visage('Photo de profil')}</div><div class="profil-texte"><div class="eyebrow">Mon profil</div><h1>${esc(p.nom)||'Ajoute ton nom'}</h1><div class="profil-infos"><span class="pill purple">${ROLES[state.role].nom}</span>${p.age&&state.role!=='salle'?`<span class="muted">${p.age} ans</span>`:''}${p.ville?`<span class="muted">⌖ ${esc(p.ville)}</span>`:''}</div><p class="muted">${esc(p.bio)||'Présente-toi en quelques mots : ton niveau, ta salle, ce que tu travailles.'}</p></div><button class="btn primary" onclick="modifierProfil()">Modifier mon profil</button></div>
+<div class="grid g3 profil-chiffres">${cardStat(acquis,'Figures acquises','Sur '+nodes.length+' dans les arbres')}${cardStat(state.parcours.length,'Dans mon parcours','Figures à travailler')}${cardStat(etapeChoix()?'À choisir':o.name,'Objectif actuel',etapeChoix()?'Dans l’arbre':o.level)}</div>`;
+}
+function modifierProfil(){
+ const p=state.profil;
+ photoBrouillon=undefined;photoEnLecture=false;photoDemande++;
+ openModal(`${entete('MON PROFIL','Modifier mon profil')}<div class="formgrid"><div class="full photo-bloc" id="pfbloc"><div id="pfapercu"></div><div class="photo-actions"><button type="button" class="btn small" id="pfchoisir" onclick="$('#pffichier').click()"></button><input type="file" id="pffichier" accept="image/*" hidden onchange="choisirPhoto(this)"><button type="button" class="btn small ghost" id="pfretirer" onclick="retirerPhoto()">Retirer</button></div><p class="photo-erreur" id="pferreur" role="alert" hidden></p></div><label class="full">Nom ou pseudo<input id="pfnom" class="field" maxlength="40" autocomplete="off" value="${esc(p.nom)}" placeholder="Ex. Sando"></label>${state.role==='salle'?'':`<label class="full">Âge<input id="pfage" class="field" inputmode="numeric" maxlength="3" autocomplete="off" value="${p.age??''}" placeholder="Ex. 17"></label>`}<label class="full">Ville<input id="pfville" class="field" maxlength="60" autocomplete="off" value="${esc(p.ville)}" placeholder="Ville, pays"></label><label class="full">Présentation<textarea id="pfbio" class="field" rows="3" maxlength="300" placeholder="Ton niveau, ta salle, ce que tu travailles…">${esc(p.bio)}</textarea></label></div><button class="btn primary" style="width:100%" onclick="enregistrerProfil()">Enregistrer</button><p class="tiny muted">Ton profil reste sur cet appareil, il n’est pas publié.</p>`);
+ montrerPhoto();
+}
+function enregistrerProfil(){
+ // une salle n'a pas de champ d'âge : la valeur déjà enregistrée est gardée
+ const champ=$('#pfage'),age=!champ?state.profil.age:champ.value.trim()?lireAge(champ):null;
+ if(champ&&age!==null&&!ageValide(age)){champ.focus();champ.setAttribute('aria-invalid','true');toast('Écris un âge entre 4 et 99 ans');return}
+ if(photoEnLecture){toast('La photo charge encore, un instant');return}
+ // la photo d'abord ; si le reste ne s'enregistre pas, l'ancienne est remise
+ const change=photoBrouillon!==undefined,ancienne=change?photoBrute():null;
+ if(change){
+  const nouvelle=photoBrouillon?encoderPhoto(photoBrouillon):'';
+  if(nouvelle===null||!ecrirePhoto(nouvelle)){toast(ECHEC);return}
+ }
+ if(!tenter('profil',()=>{state.profil.age=age;for(const k of ['nom','ville','bio'])state.profil[k]=$('#pf'+k).value.trim()})){if(change)ecrirePhoto(ancienne);return}
+ photoBrouillon=undefined;closeModal();render();toast('Profil enregistré');
+}
+
+/* ---------- espace pro, dans la page profil ---------- */
+const ongletPro=()=>ROLES[state.role].tabs.find(t=>t[0]===state.proTab)?.[0]||ROLES[state.role].tabs[0][0];
+function proPage(){
+ const r=ROLES[state.role],actif=ongletPro();
+ const action=state.role==='organisateur'?'<button class="btn primary" onclick="openCreateEvent()">＋ Créer un événement</button>':'';
+ return `${carteProfil()}${petitEcran.matches?reglagesTel():''}
+<div class="sectionhead"><div><h2>${r.titre}</h2><p class="muted tiny">${r.intro} Données de démonstration.</p></div>${action}</div>
+<div class="tabs">${r.tabs.map(([id,nom])=>`<button data-tab="${id}" class="${id===actif?'active':''}" aria-pressed="${id===actif}" onclick="proTab('${id}',this)">${nom}</button>`).join('')}</div><div id="procontent">${proContent(actif)}</div>`}
+const ligne=(titre,sous,droite)=>`<div class="listrow"><div><b>${titre}</b><small>${sous}</small></div>${droite}</div>`;
+const euros=v=>v===null?'À définir':v.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const factures=()=>state.role==='pratiquant'?demoRecues:[...ajouts.invoices,...demoInvoices].filter(f=>f.role===state.role);
+const somme=list=>list.reduce((s,f)=>s+(f.amount||0),0);
+function proContent(tab){
+ const r=ROLES[state.role],pratiquant=state.role==='pratiquant';
+ if(tab==='messages'){
+  const list=[...ajouts.messages,...demoMessages].filter(m=>m.role===state.role);
+  return `<div class="card"><h3>${r.tabs.find(t=>t[0]===tab)[1]}</h3>${list.map(m=>ligne(esc(m.from),esc(m.text),`<span class="rowend"><span class="tiny muted">${esc(m.time)}</span>${m.id?btnSuppr('messages',m.id,'le message'):''}</span>`)).join('')}<div class="sendrow"><input class="field search" id="msginput" aria-label="Message" placeholder="Écrire un message…" onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn primary" onclick="sendMessage()">Ajouter</button></div><p class="tiny muted">Démonstration : le message reste sur cet appareil, rien n’est envoyé.</p></div>`;
+ }
+ if(tab==='reservations')return `<div class="card"><h3>Mes demandes de réservation</h3>${ajouts.reservations.map(x=>ligne(esc(x.title),periode(x),`<span class="rowend"><span class="pill amber">Notée</span>${btnSuppr('reservations',x.id,x.title)}</span>`)).join('')||'<div class="empty">Aucune réservation. Ouvre un événement pour noter une demande.</div>'}<button class="btn small" onclick="state.discoveryTab='events';go('events')">Voir les événements</button></div>`;
+ if(tab==='billing'){
+  const list=factures(),attente=list.filter(f=>f.status!=='Payée');
+  return `<div class="grid g3">${cardStat(list.length,pratiquant?'Factures reçues':'Factures',attente.length+' non payée(s)')}${cardStat(euros(somme(list)),pratiquant?'Montant total':'Montant facturé','Exemple de données')}${cardStat(euros(somme(attente)),pratiquant?'À payer':'À recevoir','Selon les factures ci-dessous')}</div><div class="sectionhead"><h2>Factures</h2>${pratiquant?'':'<button class="btn primary" onclick="newInvoice()">＋ Nouvelle facture</button>'}</div><div class="card">${list.map(f=>ligne(`${esc(f.num)} · ${esc(f.client)}`,`${esc(f.detail)} · ${euros(f.amount)}`,`<span class="rowend"><span class="pill ${f.status==='Payée'?'green':'amber'}">${esc(f.status)}</span>${f.id?btnSuppr('invoices',f.id,f.num):''}</span>`)).join('')||'<div class="empty">Aucune facture.</div>'}</div><p class="tiny muted">Démonstration : ces factures n’ont pas de valeur légale.</p>`;
+ }
+ const suivi=(r.suivi||[]).map(([t,s,n])=>ligne(t,s,`<b>${n}</b>`)).join('');
+ if(tab==='students'){
+  const miens=state.role==='organisateur'?`<div class="sectionhead"><h2>Mes événements</h2></div><div class="card">${ajouts.events.map(e=>ligne(esc(e.title),periode(e),btnSuppr('events',e.id,e.title))).join('')||'<div class="empty">Tu n’as pas encore ajouté d’événement.</div>'}</div>`:'';
+  return `<div class="card"><h3>${r.tabs.find(t=>t[0]===tab)[1]}</h3>${suivi}</div>${miens}`;
+ }
+ return `<div class="grid g2"><div class="card"><div class="eyebrow">Aujourd’hui</div><h3>Ton activité en un coup d’œil</h3>${suivi}${ligne('Factures non payées','Suivi financier',`<b>${factures().filter(f=>f.status!=='Payée').length}</b>`)}</div><div class="card"><div class="eyebrow">Outils rapides</div><h3>Gérer mon activité</h3>${r.tabs.slice(1).map(([id,nom])=>`<div class="listrow"><b>${nom}</b><button class="btn small" onclick="proTab('${id}',$('.tabs [data-tab=${id}]'))" aria-label="Ouvrir ${nom}">Ouvrir</button></div>`).join('')}</div></div>`}
+function proTab(t,b){state.proTab=t;$$('.tabs button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});$('#procontent').innerHTML=proContent(t)}
+function sendMessage(){const v=$('#msginput').value.trim();if(!v||!noter(v))return;proTab('messages',$('.tabs [data-tab=messages]'));$('#msginput').focus();toast('Message ajouté (démonstration)')}
+function newInvoice(){openModal(`${entete('FACTURATION','Nouvelle facture')}<div class="formgrid"><label class="full">Client<input id="facclient" class="field" maxlength="80"></label><label>Prestation<input id="facdetail" class="field" maxlength="120"></label><label>Montant (€)<input id="facamount" class="field" type="number" min="0" step="0.01"></label></div><button class="btn primary" style="width:100%" onclick="createInvoice()">Créer le brouillon</button><p class="tiny muted">Démonstration : ce brouillon n’a pas de valeur légale.</p>`)}
+function createInvoice(){
+ const client=$('#facclient').value.trim();if(!client){toast('Ajoute un nom de client');return}
+ const montant=$('#facamount').valueAsNumber;
+ if(montant<0||$('#facamount').validity.badInput){toast('Le montant doit être un nombre positif');return}
+ const n=Math.max(0,...[...demoInvoices,...ajouts.invoices].map(f=>+f.num.split('-').pop()||0))+1;
+ const f={id:nouvelId(),role:state.role,num:'FAC-2027-'+String(n).padStart(3,'0'),client,detail:$('#facdetail').value.trim()||'Prestation à compléter',amount:montant>=0?montant:null,status:'Brouillon'};
+ if(!tenter('invoices',()=>ajouts.invoices.unshift(f)))return;
+ closeModal();render();toast('Brouillon de facture créé');
+}
+function openCreateEvent(){if(state.role!=='organisateur'){toast('La publication d’événements est réservée aux organisateurs.');return;}openModal(`${entete('ORGANISATEUR','Créer un événement')}<div class="formgrid"><label class="full">Nom de l’événement<input id="evtitle" class="field" maxlength="100" placeholder="Ex. Summer Tricking Camp"></label><label class="full">Type<select id="evkind" class="field">${KINDS.map(k=>`<option>${k}</option>`).join('')}</select></label><label>Date de début<input id="evdebut" class="field" type="date" min="${jour(new Date())}" max="2100-12-31"></label><label>Date de fin<input id="evfin" class="field" type="date" min="${jour(new Date())}" max="2100-12-31"></label><label>Ville<input id="evcity" class="field" maxlength="80" placeholder="Ville, pays"></label><label>Tarif<input id="evprice" class="field" maxlength="40" placeholder="Ex. 35 €"></label><label class="full">Description<textarea id="evdesc" class="field" rows="3" maxlength="600" placeholder="Présente ton événement…"></textarea></label></div><button class="btn primary" style="width:100%" onclick="ajouterEvenement()">Ajouter à la démonstration</button><p class="tiny muted">L’événement reste sur cet appareil, il n’est pas publié en ligne.</p>`)}
+// Pas « createEvent » : dans un onclick, ce nom désigne document.createEvent.
+function ajouterEvenement(){
+ const v=id=>$(id).value.trim(),title=v('#evtitle'),debut=v('#evdebut'),fin=v('#evfin')||debut;
+ if(!title){toast('Ajoute un nom d’événement');return}
+ if(!iso(debut)||!iso(fin)){toast('Choisis une date de début');return}
+ if(debut<jour(new Date())||fin<debut){toast('Vérifie les dates : pas dans le passé, fin après le début');return}
+ const e={id:nouvelId(),title,kind:v('#evkind'),debut,fin,city:v('#evcity')||'Lieu à confirmer',price:v('#evprice')||'Tarif à confirmer',spots:'Nouvel événement',desc:v('#evdesc')||'Description à compléter.',org:'Mon organisation'};
+ if(!tenter('events',()=>ajouts.events.push(e)))return;
+ closeModal();
+ Object.assign(state,{search:'',eventFilter:'Tous',dateFilter:'',placeFilter:'',discoveryTab:'events'});go('events');toast('Événement ajouté (démonstration)');
+}
+$('#modalback').addEventListener('click',e=>{if(e.target.id==='modalback')closeModal()});
+
+/* ---------- remise à zéro : nouveau départ complet, seul le thème reste ---------- */
+function demanderRaz(){openModal(`${entete('DONNÉES DE CET APPAREIL','Remettre à zéro ?')}<p class="muted">Tout est effacé : profil et photo, progression, points, missions, sessions, Bibliothèque et Atelier, vidéos comprises. Seuls le thème et le sens de vrille restent. C’est définitif.</p><button class="btn" style="width:100%" onclick="closeModal()">Annuler</button><button class="btn primary" style="width:100%;margin-top:10px" onclick="razDonnees()">Tout effacer</button>`)}
+const CLE_RAZ='landit-raz'; // signal aux autres fenêtres : posé avant d'effacer, retiré après
+// vide les vidéos de l'Atelier (base de la Bibliothèque) ; false si leur stockage résiste
+function viderVideos(){
+ return new Promise(fini=>{
+  if(!('indexedDB' in window))return fini(true);
+  let tard=false;
+  const delai=setTimeout(()=>{tard=true;fini(false)},3000),rendre=ok=>{clearTimeout(delai);fini(ok)};
+  try{
+   const req=indexedDB.open('LandItMedia',1);
+   req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('clips'))req.result.createObjectStore('clips')};
+   req.onerror=req.onblocked=()=>rendre(false);
+   req.onsuccess=()=>{
+    const db=req.result;if(tard){db.close();return}
+    try{
+     const tx=db.transaction('clips','readwrite');tx.objectStore('clips').clear();
+     tx.oncomplete=()=>{db.close();rendre(true)};tx.onerror=tx.onabort=()=>{db.close();rendre(false)};
+    }catch{db.close();rendre(false)}
+   };
+  }catch{rendre(false)}
+ });
+}
+function razDonnees(){
+ // la Bibliothèque est déchargée d'abord : un cadre encore ouvert réécrirait l'ancien contenu
+ dechargerBiblio();
+ try{
+  localStorage.removeItem(CLE_OUVERTURE); // fait aussi la place du signal si le stockage est plein
+  try{localStorage.setItem(CLE_RAZ,'1')}catch{}
+  for(const k of [CLE,CLE_BIBLIO,CLE_PHOTO,'landit-vue',CLE_RAZ])localStorage.removeItem(k);
+ }catch{render();toast('Remise à zéro impossible : le stockage de cet appareil est bloqué.');return}
+ // filtres de la Bibliothèque ; la visite guidée ne touche pas à ceux de l'appli
+ if(location.search!=='?demo')try{sessionStorage.removeItem('landit-filtres')}catch{}
+ base=copie(DEFAUTS);dernierBrut=null;appliquerEtat(DEFAUTS);
+ Object.assign(state,{selected:DEFAUTS.objectif,search:'',eventFilter:'Tous',dateFilter:'',placeFilter:'',specFilter:'',formatFilter:'',proTab:'',discoveryTab:'events',dureeTexte:null,dureeErreur:null});
+ calSel=null;vueAPlacer=true;cibleBiblio=null;profilPerime=null;photoBrouillon=undefined;
+ $('#toast').replaceChildren();$('#toast').style.display='none';$('.mo-pile')?.replaceChildren();
+ histo.length=0;affiche=null;
+ signaler('landit:donnees',{cle:'raz'});closeModal();render();toast('Tout est remis à zéro');ouvrirPremiere();
+ viderVideos().then(ok=>{if(!ok)toast('Tout est effacé, sauf les vidéos : leur stockage est bloqué.')});
+}
+
+function libraryPage(){return `${hero('Bibliothèque · Favoris · Missions · Atelier','Toute ta matière technique, au même endroit.','Tricks, concepts, missions, favoris, filtres et atelier.')}<div class="card"><h3>Bibliothèque & atelier</h3><iframe id="legacyLandit" title="Bibliothèque Nextricks" style="width:100%;height:900px;border:1px solid var(--ln-342b40);border-radius:14px;background:var(--bg-09080e);margin-top:12px"></iframe></div>`}
+const legacyLanditB64='@@BIBLIO@@';
+function loadLegacy(){if(razAilleurs)return;let f=document.getElementById('legacyLandit')||document.getElementById('accueilBiblio')||document.getElementById('coachBiblio');if(!f||f.dataset.loaded)return;try{const raw=atob(legacyLanditB64);const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));let h=new TextDecoder('utf-8').decode(bytes);
+ // visite guidée : le cadre utilise le stockage provisoire de la page (build.mjs)
+ if(location.search==='?demo')h=h.replace('<head>',"<head><script>for(const k of ['localStorage','indexedDB'])Object.defineProperty(window,k,{value:parent[k]})<\/script>");
+ f.srcdoc=h;f.dataset.loaded='1'}catch(e){f.srcdoc='<p style="color:var(--tx-ffffff);padding:20px">Impossible de charger cet écran.</p>'}}
+
+/* ---------- un seul profil : la bibliothèque (stockage landit.v1) lit et met à jour celui de l'appli ---------- */
+let cibleBiblio=null;
+function profilCommun(){return {nom:state.profil.nom,role:state.role,objectif:state.objectif,noeuds:nodes.map(n=>({id:n.id,nom:n.name,desc:n.desc,deps:n.deps,kicks:n.arbre==='kicks',fait:n.status==='done'}))}}
+function majProfilCommun({nom,role,objectif}){
+ if(nom===profilPerime?.nom)nom='';
+ if(role===profilPerime?.role)role='';
+ const autreRole=ROLES[role]&&role!==state.role;
+ tenter('profil',()=>{
+  if(nom)state.profil.nom=nom.slice(0,40);
+  if(autreRole)state.role=role;
+  if(noeud(objectif)){if(objectif!==state.objectif)finirChoix();state.objectif=objectif}
+ });
+ if(autreRole)state.proTab='';
+ if(noeud(objectif))state.selected=state.objectif;
+ // pas de render() : il rechargerait la bibliothèque en cours d'utilisation
+ majEntete();
+ if(autreRole)majRetour();
+}
+function ouvrirBiblio(cible){cibleBiblio=cible;go('library')}
+function prendreCible(){const c=cibleBiblio;cibleBiblio=null;return c}
+
+/* ---------- version téléphone : accueil, session, points, Joko ---------- */
+const petitEcran=matchMedia('(max-width:620px)');
+const TRACES={accueil:'<path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5V14h5v6.5"/>',parcours:'<circle cx="6" cy="5.5" r="2"/><circle cx="18" cy="18.5" r="2"/><path d="M8 5.5h7a3.25 3.25 0 0 1 0 6.5H9a3.25 3.25 0 0 0 0 6.5h7"/>',session:'<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/>',coachs:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.8 2.6-6 6.5-6s6.5 2.2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.6c1.9.8 3 2.6 3 5.4"/>',profil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',flamme:'<path d="M12 3c.5 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2.200 1-3.5 2-4.5.3 1.500 1 2.300 2 2.500C10 9 10.500 5.500 12 3z"/>',eclair:'<path d="M13 2.500 4.500 13.500H11l-1 8 8.500-11H12z"/>',cadeau:'<rect x="4" y="11" width="16" height="9.500" rx="1.500"/><path d="M3 7.500h18V11H3zM12 7.500v13M12 7.500S10.500 3 8 3.500 8 7.500 12 7.500zM12 7.500s1.500-4.500 4-4 0 4-4 4z"/>',ok:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',cible:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/>',lecture:'<path d="M7 4.500v15l12-7.500z"/>',robot:'<rect x="4" y="8" width="16" height="11.500" rx="4"/><path d="M12 8V4.500M9 13v1.500M15 13v1.500M1.800 12.500v3M22.200 12.500v3"/><circle cx="12" cy="3.600" r="1"/>',stats:'<path d="M5 20v-7M12 20V5M19 20v-10"/>',livre:'<path d="M5 4.500h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3zM5 16.500a3 3 0 0 1 3-3h11"/>',suite:'<path d="m9 5 7 7-7 7"/>'};
+const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${TRACES[n]}</svg>`;
+
+// points : tout est recalculé depuis ce qui est enregistré, rien n'est stocké en double
+const PTS={figure:10,coffre:40}; // coffre : ancien « combo du jour », les coffres déjà ouverts restent comptés
+const ptsSeance=f=>f.reduce((s,x)=>s+5+Math.min(20,x.reps),0);
+const points=()=>state.acquis.length*PTS.figure+state.seances.reduce((s,x)=>s+ptsSeance(x.figures),0)+state.recompenses.length*PTS.coffre;
+const veille=(d,n)=>jour(decale(d,-n));
+/* un seul compteur, calculé ici : points de l'appli + points gagnés dans la bibliothèque (lue, jamais modifiée) */
+const CLE_BIBLIO='landit.v1', XP_DEMO=320; // points fictifs posés par « Charger le profil de démo »
+let biblioLue={brut:null,xp:0,jours:[]};
+function lireBiblio(){
+ let brut=null;try{brut=localStorage.getItem(CLE_BIBLIO)}catch{}
+ if(brut===biblioLue.brut)return biblioLue;
+ let xp=0,jours=[];
+ try{
+  const s=JSON.parse(brut),liste=v=>Array.isArray(v)?v:[];
+  if(s?.version===1){
+   // profil de démo chargé : la bibliothèque garde le vrai dans avantDemo, lui seul compte
+   const reel=s.avantDemo&&typeof s.avantDemo==='object'?s.avantDemo:null,src=reel||s,demo=reel?reel.demo:s.settings?.demo;
+   if(num(src.user?.xp))xp=Math.max(0,src.user.xp-(demo===true?XP_DEMO:0));
+   const jourPlan=x=>num(x.finishedAt)?jour(new Date(x.finishedAt)):x.date;
+   // les plans de l'Atelier ne sont pas mis de côté : on écarte ceux finis depuis le chargement de la démo
+   const avantLe=x=>{const j=jourPlan(x);return !reel||!!reel.training||!iso(reel.le)||j<reel.le||(j===reel.le&&reel.user?.lastDay===j)};
+   jours=[...liste(src.sessions).filter(x=>x?.done===true).map(x=>x.date),...liste((reel?.training||s.training)?.plans).filter(x=>x?.status==='done'&&avantLe(x)).map(jourPlan)].filter(iso);
+  }
+ }catch{}
+ return biblioLue={brut,xp,jours};
+}
+window.nxPoints=()=>{
+ const b=lireBiblio(),total=points()+b.xp,dansNiveau=total%100;
+ const jours=new Set([...state.seances.map(s=>s.jour),...b.jours]),auj=new Date();
+ let i=jours.has(jour(auj))?0:1,serie=0;while(jours.has(veille(auj,i))){serie++;i++}
+ return {total,niveau:Math.floor(total/100)+1,dansNiveau,pourSuivant:100-dansNiveau,serie};
+};
+let pointsAnnonces='';
+function annoncerPoints(){
+ const p=nxPoints(),t=JSON.stringify(p);if(t===pointsAnnonces)return;
+ pointsAnnonces=t;signaler('landit:points',p);
+}
+// en-tête : ne touche que ce qui change, le focus reste en place
+function poser(el,html){
+ if(el.htmlPose===html)return;
+ const actif=el.contains(document.activeElement)&&document.activeElement!==el;
+ el.innerHTML=html;el.htmlPose=html;
+ if(actif)el.querySelector('button')?.focus({preventScroll:true});
+}
+function majEntete(){
+ poser($('#topTel'),enteteTel());poser($('#ptsPc'),pucePoints());poser($('#profil'),visage());
+ const nom=ROLES[state.role].nom,b=$('#roleSwitch');
+ b.textContent=nom+' ▾';b.setAttribute('aria-label','Profil de démonstration : '+nom+'. Changer');
+ const s=$('#serieSession');if(s)s.textContent='Série : '+pluriel(nxPoints().serie,'jour');
+ annoncerPoints();
+}
+document.addEventListener('landit:biblio',majEntete);
+// figure conseillée : la première accessible sur le chemin de l'objectif
+function conseil(){
+ const pretes=nodes.filter(n=>n.status==='ready'),but=noeud(state.objectif);
+ if(etapeChoix())return pretes[0]||but; // objectif pas encore choisi : aucune figure ne mène les conseils
+ return but.status==='ready'?but:amont(but.id).map(noeud).find(n=>n.status==='ready')||pretes[0]||but;
+}
+/* changement de jour, quelle que soit la page ; le jour choisi et le focus ne bougent pas */
+let jourAffiche=jour(new Date());
+function verifierJour(){const j=jour(new Date());if(j===jourAffiche)return;jourAffiche=j;rafraichir()}
+setInterval(()=>{if(!document.hidden)verifierJour()},1000);
+const revenir=()=>{if(document.hidden)return;relire();verifierJour();majEntete()};
+document.addEventListener('visibilitychange',revenir);addEventListener('focus',revenir);addEventListener('pageshow',revenir);
+const cadreBiblio=()=>$('#accueilBiblio')||$('#coachBiblio')||$('#legacyLandit');
+// redessine l'accueil sans recharger son cadre ; la bibliothèque y garde son focus elle-même
+function majAccueil(){
+ const c=state.page==='home'&&$('#accueilBiblio')?.contentWindow;
+ if(!c?.render){rendreGarde();return}
+ c.render();majEntete();
+}
+// actualise l'écran sans recharger la bibliothèque
+function rafraichir(){
+ if(state.page==='home')majAccueil();
+ else if(cadreBiblio())majEntete();
+ else rendreGarde();
+}
+/* redessine la page en gardant le focus et ce qui est en train d'être tapé */
+function repere(el){
+ const main=$('#main');if(!el||el===main||!main.contains(el))return null;
+ const cle=['id','data-f','data-jour','data-node','data-tab','data-event','onclick','aria-label'].find(k=>el.hasAttribute(k));
+ const sel=el.localName+(cle?`[${cle}="${CSS.escape(el.getAttribute(cle))}"]`:''),i=[...main.querySelectorAll(sel)].indexOf(el);
+ return ()=>main.querySelectorAll(sel)[i];
+}
+function rendreGarde(...secours){
+ const el=document.activeElement,ici=repere(el),retour=repere(retourFocus);
+ const saisies=[...$('#main').querySelectorAll('input,textarea')].filter(c=>c.value!==c.defaultValue).map(c=>[repere(c),c.value]);
+ const curseur=el?.matches?.('input:not([type=number]),textarea')&&[el.selectionStart,el.selectionEnd];
+ render();
+ saisies.forEach(([ou,v])=>{const c=ou();if(c)c.value=v});
+ if(retour&&!retourFocus.isConnected)retourFocus=retour()||null;
+ if(!ici||(document.activeElement&&document.activeElement!==document.body))return;
+ const cible=ici()||secours.map(s=>$(s)).find(Boolean);if(!cible)return;
+ cible.focus({preventScroll:true});if(curseur&&cible.setSelectionRange)cible.setSelectionRange(...curseur);
+}
+const barreNiveau=p=>`<div class="progress"><i style="width:${p.dansNiveau}%"></i></div>`;
+const puceSerie=({serie})=>`<span class="serie ${serie?'on':''}" role="img" aria-label="Série : ${pluriel(serie,'jour')}">${ico('flamme')}${serie}</span>`;
+function enteteTel(){
+ return `<button type="button" class="bulle-moi" onclick="go('pro')" aria-label="Mon profil">${visage()}</button><div class="salut"><small>${salut()} 👋</small><b>${esc(state.profil.nom)||'Tricker'}</b></div>${pucePoints()}`;
+}
+function pucePoints(){
+ const p=nxPoints();
+ return `${puceSerie(p)}<button type="button" class="puce-pts" onclick="go('progress')" aria-label="${p.total} points, niveau ${p.niveau}. Voir ma progression"><span>${ico('eclair')}<b>${p.total}</b><small>Niv ${p.niveau}</small></span>${barreNiveau(p)}</button>`;
+}
+/* session d'entraînement */
+function figuresSession(){
+ const choisies=Object.keys(state.brouillon),pretes=nodes.filter(n=>n.status==='ready').map(n=>n.id);
+ return [...new Set([...choisies,conseil().id,...state.parcours,...pretes])].slice(0,Math.max(7,choisies.length));
+}
+function ligneFigure(id){
+ const n=noeud(id),r=state.brouillon[id];
+ return `<div class="t-figure ${r?'on':''}"><button type="button" class="t-coche" data-f="coche-${id}" aria-pressed="${!!r}" onclick="reps('${id}',state.brouillon['${id}']?-200:5)"><i>${r?ico('ok'):''}</i><span><b>${n.name}</b><small>${ARBRES[arbreDe(id)]}</small></span></button>${r?`<div class="t-reps"><button type="button" data-f="moins-${id}" onclick="reps('${id}',-1)" aria-label="Une répétition de moins">−</button><input type="number" inputmode="numeric" min="1" max="200" data-f="nb-${id}" value="${r}" aria-label="Répétitions de ${n.name}" onfocus="this.select()" onchange="reglerReps('${id}',repsSaisies(this))"><button type="button" data-f="plus-${id}" onclick="reps('${id}',1)" aria-label="Une répétition de plus">+</button></div>`:''}</div>`;
+}
+const listeBrouillon=()=>Object.entries(state.brouillon).map(([id,reps])=>({id,reps}));
+function sessionPage(){
+ const f=listeBrouillon(),visibles=figuresSession();
+ return `${hero('Check session','Ma session','Touche une figure travaillée, règle ou tape tes répétitions, puis termine.')}
+<div class="card t-liste">${visibles.map(ligneFigure).join('')}<select class="field" data-f="ajout" aria-label="Ajouter une autre figure" onchange="if(this.value)reps(this.value,5)"><option value="">+ Ajouter une autre figure</option>${nodes.filter(n=>!visibles.includes(n.id)).map(n=>`<option value="${n.id}">${n.name} · ${ARBRES[arbreDe(n.id)]}</option>`).join('')}</select>${f.length?`<label class="t-duree">Durée en minutes (facultatif)<input id="duree" class="field" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Ex. 60" value="${esc(state.dureeTexte??state.brouillonDuree??'')}" ${state.dureeErreur===ERREUR_DUREE?'aria-invalid="true" ':''}aria-describedby="duree-erreur" onchange="noterDuree(this)"><span class="t-erreur" id="duree-erreur" role="alert">${state.dureeErreur||''}</span></label>`:''}</div>
+<button class="btn primary t-large" id="terminer" ${f.length?'':'disabled'} onclick="terminerSession()">${f.length?texteTerminer(f):'Choisis au moins une figure'}</button>
+<div class="sectionhead"><h2>Mes sessions</h2><span class="muted" id="serieSession">Série : ${pluriel(nxPoints().serie,'jour')}</span></div><div class="card">${state.seances.slice(-5).reverse().map(s=>`<div class="listrow"><div><b>${fmtDate.format(new Date(s.jour))}</b><small>${s.figures.map(x=>`${noeud(x.id).name} × ${x.reps}`).join(' · ')}${s.duree?` · ${heures(s.duree)}`:''}</small></div><span class="pill purple">+${ptsSeance(s.figures)} pts</span></div>`).join('')||'<div class="empty">Ta première session apparaîtra ici.</div>'}</div>
+${calendrier()}`;
+}
+/* calendrier des sessions : calSel = jour choisi, le mois affiché est le sien */
+let calSel=null;
+const dateDe=j=>{const [a,m,d]=j.split('-').map(Number);return new Date(a,m-1,d)};
+const fmtMois=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'});
+const fmtJour=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const calJour=()=>calSel||jour(new Date());
+function calGrille(){
+ const sel=calJour(),d=dateDe(sel),a=d.getFullYear(),m=d.getMonth(),auj=jour(new Date()),nb={};
+ state.seances.forEach(s=>nb[s.jour]=(nb[s.jour]||0)+1);
+ return JOURS.map(j=>`<span aria-hidden="true">${j}</span>`).join('')+'<i></i>'.repeat((new Date(a,m,1).getDay()+6)%7)+Array.from({length:new Date(a,m+1,0).getDate()},(_,i)=>{
+  const date=new Date(a,m,i+1),j=jour(date);
+  return `<button type="button" class="cal-j${nb[j]?' a':''}" data-jour="${j}" tabindex="${j===sel?0:-1}" aria-pressed="${j===sel}"${j===auj?' aria-current="date"':''} aria-label="${fmtJour.format(date)}, ${nb[j]?pluriel(nb[j],'session'):'aucune session'}" onclick="calChoisir('${j}')">${i+1}</button>`}).join('');
+}
+function calDetail(){
+ const sel=calJour(),list=state.seances.filter(s=>s.jour===sel);
+ return `<h4>${fmtJour.format(dateDe(sel))}</h4>${list.map((s,i)=>`<div class="cal-seance"><div class="t-ligne"><b>Session${list.length>1?' '+(i+1):''}</b><span class="pill purple">+${ptsSeance(s.figures)} pts</span></div><p class="muted tiny">Durée : ${s.duree?heures(s.duree):'non renseignée'} · ${pluriel(s.figures.length,'figure')} · ${pluriel(s.figures.reduce((t,x)=>t+x.reps,0),'répétition')}</p><ul>${s.figures.map(x=>`<li><span>${noeud(x.id).name} <small>${ARBRES[arbreDe(x.id)]}</small></span><b>× ${x.reps}</b></li>`).join('')}</ul></div>`).join('')||`<p class="muted">${state.seances.length?'Aucune session ce jour-là.':'Aucune session enregistrée. Termine ta première session, elle sera notée ici.'}</p>`}`;
+}
+function calendrier(){
+ return `<div class="sectionhead"><h2>Calendrier</h2><span class="muted">${pluriel(state.seances.length,'session')}</span></div><div class="card cal"><div><div class="cal-tete"><button type="button" class="cal-nav" id="cal-prec" onclick="calMois(-1)" aria-label="Mois précédent">‹</button><h3 id="cal-mois" aria-live="polite">${fmtMois.format(dateDe(calJour()))}</h3><button type="button" class="cal-nav" id="cal-suiv" onclick="calMois(1)" aria-label="Mois suivant">›</button></div><div class="cal-grille" id="cal-grille" role="group" aria-labelledby="cal-mois" onkeydown="calClavier(event)">${calGrille()}</div></div><div class="cal-detail" id="cal-detail" aria-live="polite">${calDetail()}</div></div>`;
+}
+function calChoisir(j,focus=true){
+ calSel=j;$('#cal-mois').textContent=fmtMois.format(dateDe(j));$('#cal-grille').innerHTML=calGrille();$('#cal-detail').innerHTML=calDetail();
+ if(focus)$(`.cal-j[data-jour="${j}"]`).focus({preventScroll:false});
+}
+// en changeant de mois : sa dernière session, sinon aujourd'hui ou le 1er
+function calMois(sens){
+ const d=dateDe(calJour()),debut=new Date(d.getFullYear(),d.getMonth()+sens,1),prefixe=jour(debut).slice(0,8),auj=jour(new Date());
+ const dernier=state.seances.map(s=>s.jour).filter(j=>j.startsWith(prefixe)).sort().at(-1);
+ calChoisir(dernier||(auj.startsWith(prefixe)?auj:jour(debut)),false);
+}
+function calClavier(e){
+ if(!e.target.matches('.cal-j'))return;
+ const d=dateDe(e.target.dataset.jour),sem=(d.getDay()+6)%7;
+ const pas={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,Home:-sem,End:6-sem}[e.key];
+ let vers=pas===undefined?null:decale(d,pas);
+ if(e.key==='PageUp'||e.key==='PageDown'){const s=e.key==='PageUp'?-1:1,fin=new Date(d.getFullYear(),d.getMonth()+s+1,0).getDate();vers=new Date(d.getFullYear(),d.getMonth()+s,Math.min(d.getDate(),fin))}
+ if(!vers)return;
+ e.preventDefault();calChoisir(jour(vers));
+}
+const ERREUR_DUREE='Nombre entier de 1 à 1440 minutes, ou vide.';
+// vide = pas de durée ; une saisie invalide reste affichée, avec l'erreur sous le champ
+const ECHEC_DUREE='Durée non enregistrée, elle reste affichée ici.';
+// renvoie la durée, null si vide, undefined si invalide ; ne change que l'affichage de l'erreur
+function lireDuree(champ){
+ const t=champ.value.trim(),v=/^\d+$/.test(t)?+t:NaN,ok=!t||dureeValide(v);
+ erreurDuree(champ,ok?null:ERREUR_DUREE);
+ return ok?(t?v:null):undefined;
+}
+// un texte non enregistré (invalide ou écriture refusée) est gardé tel quel jusqu'à la prochaine saisie
+function erreurDuree(champ,m){
+ state.dureeErreur=m;state.dureeTexte=m?champ.value:null;
+ if(m===ERREUR_DUREE)champ.setAttribute('aria-invalid','true');else champ.removeAttribute('aria-invalid');
+ const e=$('#duree-erreur');if(e.textContent!==(m||''))e.textContent=m||'';
+}
+function noterDuree(champ){
+ const v=lireDuree(champ),ok=tenter('session',()=>{state.brouillonDuree=v??null});
+ if(v===undefined)erreurDuree(champ,ERREUR_DUREE);else if(!ok)erreurDuree(champ,ECHEC_DUREE);
+}
+const texteTerminer=f=>`Terminer · +${ptsSeance(f)} pts`;
+const champReps=id=>state.page==='session'?$(`[data-f="nb-${id}"]`):null;
+const repsSaisies=c=>Math.min(200,Math.max(1,Math.round(+c.value)||1));
+// part du nombre affiché : il peut attendre encore d'être enregistré
+function reps(id,delta){const c=champReps(id);reglerReps(id,(c?repsSaisies(c):state.brouillon[id]||0)+delta)}
+function reglerReps(id,voulu){
+ const avant=state.brouillon[id]||0,r=Math.min(200,voulu);
+ if(!tenter('session',()=>{if(r>0)state.brouillon[id]=r;else delete state.brouillon[id]})){
+  const ajout=$('[data-f="ajout"]');if(ajout)ajout.value='';return;
+ }
+ const champ=champReps(id);
+ // simple réglage : on change les nombres sur place, le bouton garde le focus
+ if(champ&&avant>0&&r>0){champ.value=r;champ.defaultValue=r;$('#terminer').textContent=texteTerminer(listeBrouillon());return}
+ rendreGarde(`[data-f="coche-${id}"]`,'[data-f="ajout"]');
+}
+function terminerSession(){
+ const champ=$('#duree'),duree=champ?lireDuree(champ):state.brouillonDuree;if(duree===undefined){champ.focus();return}
+ // les nombres affichés font foi, même si leur enregistrement avait échoué
+ const figures=listeBrouillon().map(x=>{const c=champReps(x.id);return c?{...x,reps:repsSaisies(c)}:x});if(!figures.length)return;
+ const s={id:nouvelId(),jour:jour(new Date()),figures,...(dureeValide(duree)&&{duree})},avant=nxPoints().niveau;
+ const echec='Session non enregistrée : le stockage de cet appareil est plein ou bloqué. Ton brouillon est gardé, réessaie.';
+ if(!tenter('session',()=>{state.seances.push(s);state.brouillon={};state.brouillonDuree=null},echec)){if(champ&&duree!==state.brouillonDuree)erreurDuree(champ,ECHEC_DUREE);return}
+ state.dureeTexte=state.dureeErreur=null;
+ calSel=s.jour;render();scrollTo({top:0});signaler('landit:objectif',{});
+ const apres=nxPoints().niveau;
+ toast(`Session enregistrée : +${ptsSeance(figures)} pts${apres>avant?` · Niv ${apres} !`:''}`,{action:'Annuler',faire:()=>annulerSession(s)});
+}
+function annulerSession(s){
+ if(!state.seances.some(x=>x.id===s.id))return;
+ // un brouillon commencé entre-temps est prioritaire : la session annulée peut alors être remise
+ const occupe=!!(listeBrouillon().length||state.brouillonDuree||state.dureeTexte);
+ if(!tenter('session',()=>{
+  state.seances=state.seances.filter(x=>x.id!==s.id);
+  if(!occupe){state.brouillon=Object.fromEntries(s.figures.map(x=>[x.id,x.reps]));state.brouillonDuree=s.duree??null}
+ }))return;
+ state.page==='session'?rendreGarde():rafraichir();
+ if(occupe)toast('Session annulée. Ton brouillon en cours est gardé.',{action:'Remettre la session',faire:()=>{
+  if(!state.seances.some(x=>x.id===s.id)&&tenter('session',()=>state.seances.push(s)))rafraichir()}});
+}
+
+/* Joko : réponses écrites à l'avance, calculées depuis l'arbre, aucune IA */
+function joko(q='quoi'){
+ const c=conseil(),o=noeud(state.objectif),manque=amont(o.id).map(noeud).filter(n=>n.status!=='done');
+ const R={
+  quoi:['Que travailler maintenant ?',c.status==='done'?'Tu as tout validé, bravo. Choisis un nouvel objectif dans l’arbre.':`Je te conseille ${c.name}. ${c.desc} ${c.id===o.id?'C’est ton objectif, et tous ses prérequis sont validés.':`C’est une étape vers ${o.name}.`}`],
+  manque:[`Que me manque-t-il pour ${o.name} ?`,o.status==='done'?`${o.name} est déjà validé. Choisis un nouvel objectif.`:manque.length?`Il te reste ${pluriel(manque.length,'figure')} : ${manque.map(n=>n.name).join(', ')}.`:'Plus rien : tous les prérequis sont validés, à toi de jouer.'],
+  points:['Comment gagner des points ?',`${PTS.figure} pts par figure validée, les points affichés sur chaque mission, et à chaque session 5 pts par figure plus 1 pt par répétition (20 au maximum par figure). Un niveau tous les 100 pts.`],
+  securite:['Comment m’entraîner sans me blesser ?','Échauffe chevilles, poignets et hanches, travaille sur tapis ou herbe, et ne saute pas les prérequis. Pour une figure avec salto ou vrille, fais-toi accompagner par un coach.']
+ };
+ // sans objectif choisi, Joko invite à en choisir un et ne parle pas de la figure de départ
+ const choisir=etapeChoix();
+ if(choisir){R.quoi[1]='Choisis d’abord ton objectif dans l’arbre : je te dirai par quoi commencer.';delete R.manque}
+ openModal(`${entete('JOKO',R[q][0])}<p class="t-reponse">${R[q][1]}</p>${choisir&&q==='quoi'?'<button type="button" class="btn primary" style="width:100%;margin-bottom:10px" onclick="closeModal();versChoix();go(\'tree\')">Ouvrir l’arbre</button>':''}<div class="t-questions">${Object.entries(R).filter(([k])=>k!==q).map(([k,v])=>`<button type="button" class="btn" onclick="joko('${k}')">${v[0]}</button>`).join('')}</div><p class="tiny muted">Joko répond avec des textes préparés et ton arbre, ce n’est pas une IA.</p>`);
+}
+// sur téléphone, l'en-tête n'a plus la place pour ces boutons : ils vivent dans le profil
+function reglagesTel(){
+ const themes=$$('[data-theme-id]').map(b=>[b.dataset.themeId,b.textContent.trim(),b.querySelector('i')?.getAttribute('style')||'']),actif=document.documentElement.dataset.theme||'violet';
+ return `<div class="sectionhead"><h2>Raccourcis</h2></div><div class="card t-menu"><button type="button" onclick="go('progress')">${ico('stats')}Ma progression${ico('suite')}</button><button type="button" onclick="go('library')">${ico('livre')}Bibliothèque & atelier${ico('suite')}</button><button type="button" onclick="state.discoveryTab='events';go('events')">${ico('session')}Événements${ico('suite')}</button></div>
+<div class="sectionhead"><h2>Réglages</h2></div><div class="card"><span class="t-sur">Thème</span><div class="t-choix">${themes.map(([id,nom,style])=>`<button type="button" aria-pressed="${id===actif}" onclick="setTheme('${id}');setTimeout(render,60)"><i style="${style}"></i>${nom}</button>`).join('')}</div><span class="t-sur">Je suis</span><div class="t-choix">${Object.entries(ROLES).map(([id,r])=>`<button type="button" aria-pressed="${id===state.role}" onclick="changerRole('${id}')">${r.nom}</button>`).join('')}</div>${$('.vuebtn')?`<button type="button" class="btn" style="width:100%" onclick="$('.vuebtn').click()">Passer en vue PC</button>`:''}</div>`;
+}
+// en passant en vue téléphone la fiche se replie, sinon elle couvre l'arbre
+petitEcran.addEventListener('change',()=>{ficheOuverte=innerWidth>900;render()});
+
+/* ---------- première ouverture ----------
+   shortcut: profil local sans mot de passe, à remplacer par un vrai compte quand la base en ligne existe. */
+const CLE_OUVERTURE='landit-ouverture';
+let ouverture=null;
+const FIGURES_DEPART=['hook','round','balar','balav','sidekick','360','skip-hook','palmkick','tornado','540','compasso','narabong','gainer','720'].map(id=>'k-'+id).concat('round','back','cork');
+function ouvrirPremiere(){
+ ouverture={etape:0,nom:state.profil.nom,age:state.profil.age??'',role:state.role,figures:new Set()};
+ // une personne qui a déjà utilisé l'appli retrouve ses figures cochées
+ try{if(localStorage.getItem(CLE))state.acquis.forEach(id=>ouverture.figures.add(id))}catch{}
+ $('.app').inert=true;$('#ouverture').hidden=false;afficherOuverture();
+}
+function afficherOuverture(){
+ const o=ouverture,points=`<div class="ouv-points" role="img" aria-label="Étape ${o.etape} sur 2">${[1,2].map(i=>`<i class="${i<=o.etape?'on':''}"></i>`).join('')}</div>`;
+ $('#ouverture').innerHTML=`<div class="ouv-carte">${[
+  ()=>`<div class="ouv-logo">${$('.official-mark').outerHTML}</div><h1>Bienvenue sur Nextricks</h1><p>Ton arbre de tricks, tes sessions et ta progression, au même endroit.</p><button class="ouv-btn plein" onclick="etapeOuverture(1)">Créer mon profil</button><button class="ouv-btn" onclick="finirOuverture(false)">Essayer sans profil</button><button class="ouv-btn" disabled>J’ai déjà un compte · bientôt</button><p class="ouv-note">Pas encore de compte en ligne : ton profil reste sur cet appareil.</p>`,
+  ()=>`${points}<h1>Qui es-tu ?</h1><label>Nom ou pseudo<input id="ouvnom" maxlength="40" autocomplete="nickname" value="${esc(o.nom)}" placeholder="Ton pseudo" onkeydown="if(event.key==='Enter')etapeOuverture(2)"></label>${o.role==='salle'?'':`<label>Âge<input id="ouvage" inputmode="numeric" maxlength="3" autocomplete="off" value="${esc(o.age)}" placeholder="Ton âge" onkeydown="if(event.key==='Enter')etapeOuverture(2)"></label>`}<fieldset><legend>Je suis</legend><div class="ouv-choix">${Object.entries(ROLES).map(([id,r])=>`<button type="button" aria-pressed="${id===o.role}" onclick="ouverture.nom=$('#ouvnom').value;ouverture.age=$('#ouvage')?.value??ouverture.age;ouverture.role='${id}';afficherOuverture()">${r.nom}</button>`).join('')}</div></fieldset><button class="ouv-btn plein" onclick="etapeOuverture(2)">Continuer</button><button class="ouv-btn" onclick="etapeOuverture(0)">Retour</button>`,
+  ()=>`${points}<h1>Tu maîtrises déjà quoi ?</h1><p>Touche tes figures. Tu pourras compléter dans l’arbre.</p><div class="ouv-figures">${FIGURES_DEPART.map(id=>`<button type="button" aria-pressed="${o.figures.has(id)}" onclick="basculerFigure('${id}',this)">${noeud(id).name}</button>`).join('')}</div><button class="ouv-btn plein" onclick="finirOuverture(true)">C’est parti</button><button class="ouv-btn" onclick="etapeOuverture(1)">Retour</button>`
+ ][o.etape]()}</div>`;
+}
+function etapeOuverture(n){
+ const champ=$('#ouvnom');if(champ)ouverture.nom=champ.value.trim();
+ if(n===2&&!ouverture.nom){champ.focus();champ.setAttribute('aria-invalid','true');toast('Écris un nom ou un pseudo');return}
+ const champAge=$('#ouvage');if(champAge)ouverture.age=champAge.value.trim();
+ if(n===2&&champAge&&!ageValide(lireAge(champAge))){champ.removeAttribute('aria-invalid');champAge.focus();champAge.setAttribute('aria-invalid','true');toast('Écris ton âge, entre 4 et 99 ans');return}
+ if(n===2){$('#toast').replaceChildren();$('#toast').style.display='none';$('.mo-pile')?.replaceChildren()}
+ ouverture.etape=n;afficherOuverture();($('#ouvnom')||$('#ouverture .plein')).focus();
+}
+function basculerFigure(id,b){const f=ouverture.figures,on=!f.has(id);on?f.add(id):f.delete(id);b.setAttribute('aria-pressed',on)}
+/* Nouveau pratiquant inscrit : il arrive dans l'arbre pour choisir son objectif. La valeur de départ (900) n'est pas
+   son choix. La clé d'ouverture le retient : 'objectif' = consigne affichée (elle revient au rechargement),
+   'libre' = consigne fermée, '1' = rien à demander (objectif choisi, essai sans profil, profils d'avant). */
+function etapeChoix(){try{const v=localStorage.getItem(CLE_OUVERTURE);return state.role==='pratiquant'&&(v==='objectif'||v==='libre')?v:''}catch{return ''}}
+function finirChoix(){try{if(['objectif','libre'].includes(localStorage.getItem(CLE_OUVERTURE)))localStorage.setItem(CLE_OUVERTURE,'1')}catch{}}
+function fermerConsigne(){
+ try{localStorage.setItem(CLE_OUVERTURE,'libre')}catch{}
+ $('.consigne')?.remove();poserVue(vue.x,vue.y,vue.z);
+}
+// point de départ neutre : toute la carte disponible, aucune figure présentée comme choisie
+function versChoix(){state.selected='k-540';ficheOuverte=false;vueAPlacer=true}
+function finirOuverture(garder){
+ if(garder){
+  // les bases sans prérequis sont toujours ouvertes, sinon tout l'arbre serait verrouillé
+  const bases=nodes.filter(n=>!n.deps.length).map(n=>n.id);
+  if(!tenter('profil',()=>{
+   state.profil.nom=ouverture.nom.slice(0,40);state.profil.age=ouverture.role!=='salle'&&ageValide(+ouverture.age)?+ouverture.age:null;state.role=ouverture.role;
+   state.acquis=[...new Set([...bases,...ouverture.figures])];recalculer();
+  },'Profil non enregistré : le stockage de cet appareil est plein ou bloqué. Réessaie, ou reviens en arrière et choisis « Essayer sans profil ».'))return;
+ }
+ // la visite guidée (?demo) garde son parcours ; coach, salle et organisateur arrivent sur leur accueil
+ const guider=garder&&state.role==='pratiquant'&&location.search!=='?demo';
+ try{localStorage.setItem(CLE_OUVERTURE,guider&&state.objectif===DEFAUTS.objectif?'objectif':'1')}catch{}
+ ouverture=null;$('#ouverture').hidden=true;$('#ouverture').innerHTML='';$('.app').inert=false;
+ histo.length=0;affiche=null; // nouveau départ : rien avant
+ if(guider){versChoix();go('tree')}else go('home');
+ if(garder)toast(`Bienvenue ${state.profil.nom} !`);
+}
+
+function render(){
+ const m={home,session:sessionPage,tree:treePage,events:eventsPage,progress:progressPage,pro:proPage,library:libraryPage};
+ const avant=photoEcran();aPoser=null;
+ profilPerime=null;$('#main').innerHTML=(m[state.page]||home)();
+ loadLegacy();
+ // l'adresse garde « Mon coach » : un rechargement y revient, sans nouvelle clé enregistrée
+ const ancre=state.page==='events'&&state.discoveryTab==='mycoach'&&state.role==='pratiquant'?'#mon-coach':'';
+ if(ancre!==location.hash&&(ancre||location.hash==='#mon-coach'))try{history.replaceState(null,'',ancre||location.pathname+location.search)}catch{}
+ placerCarte();
+ majEntete();$('#raz').hidden=state.page!=='pro';$('#jokoBtn').hidden=['tree','library'].includes(state.page);
+ $('#profil').classList.toggle('active',state.page==='pro');
+ $$('nav [data-page]').forEach(b=>{const on=b.dataset.page===state.page||(b.dataset.page==='pro'&&['progress','library'].includes(state.page));b.classList.toggle('active',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ noterEcran(avant);
+}
+function changerRole(id){if(!tenter('role',()=>{state.role=id}))return;state.proTab='';render()}
+$('#roleSwitch').onclick=()=>openModal(`${entete('JE SUIS','Choisis ton rôle')}<div class="t-questions">${Object.entries(ROLES).map(([id,r])=>`<button type="button" class="btn ${id===state.role?'primary':''}" aria-pressed="${id===state.role}" onclick="closeModal();changerRole('${id}')">${r.nom}</button>`).join('')}</div>`);
+$$('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+charger();
+recalculer();
+if(location.hash==='#mon-coach'){state.page='events';state.discoveryTab='mycoach'}
+else if(etapeChoix()==='objectif'){state.page='tree';versChoix()} // rechargée avant d'avoir choisi
+render();
+let dejaOuvert=null;try{dejaOuvert=localStorage.getItem(CLE_OUVERTURE)}catch{}
+if(!dejaOuvert)ouvrirPremiere();
+</script>
+</body></html>

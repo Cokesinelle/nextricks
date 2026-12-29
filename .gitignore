@@ -1,0 +1,29 @@
+# Fichiers fabriqués (ils se refont avec la construction)
+landit_app/index.html
+landit_app/site/index.html
+en_ligne/
+dist/
+bin/
+obj/
+node_modules/
+essai_4_figures.html
+*.exe
+*.zip
+
+# Réglages et caches locaux
+.wrangler/
+.dev.vars
+.env
+.env.*
+.vs/
+*.user
+Thumbs.db
+desktop.ini
+
+# Vidéos
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.webm

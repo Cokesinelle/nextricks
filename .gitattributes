@@ -1,0 +1,4 @@
+# Fins de ligne : toujours LF, même sous Windows. Sinon le index.html construit change.
+* text=auto eol=lf
+*.png binary
+*.ico binary
